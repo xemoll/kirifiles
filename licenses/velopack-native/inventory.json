@@ -1,0 +1,7391 @@
+[
+  {
+    "name": "ab_glyph",
+    "version": "0.2.32",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/alexheretic/ab-glyph",
+    "license": "Apache-2.0",
+    "authors": [
+      "Alex Butler <alexheretic@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "ab_glyph_rasterizer",
+    "version": "0.1.10",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/alexheretic/ab-glyph",
+    "license": "Apache-2.0",
+    "authors": [
+      "Alex Butler <alexheretic@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "adler2",
+    "version": "2.0.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/oyvindln/adler2",
+    "license": "0BSD OR MIT OR Apache-2.0",
+    "authors": [
+      "Jonas Schievink <jonasschievink@gmail.com>",
+      "oyvindln <oyvindln@users.noreply.github.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-0BSD",
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "ahash",
+    "version": "0.8.12",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/tkaitchuck/ahash",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Tom Kaitchuck <Tom.Kaitchuck@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "aho-corasick",
+    "version": "1.1.5",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/BurntSushi/aho-corasick",
+    "license": "Unlicense OR MIT",
+    "authors": [
+      "Andrew Gallant <jamslam@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "COPYING",
+      "LICENSE-MIT",
+      "UNLICENSE"
+    ]
+  },
+  {
+    "name": "aligned",
+    "version": "0.4.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-embedded-community/aligned",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "aligned-vec",
+    "version": "0.6.4",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/sarah-ek/aligned-vec/",
+    "license": "MIT",
+    "authors": [
+      "sarah <>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "anstream",
+    "version": "1.0.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-cli/anstyle.git",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "anstyle",
+    "version": "1.0.14",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-cli/anstyle.git",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "anstyle-parse",
+    "version": "1.0.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-cli/anstyle.git",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "anstyle-query",
+    "version": "1.1.5",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-cli/anstyle.git",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "anstyle-wincon",
+    "version": "3.0.11",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-cli/anstyle.git",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "anyhow",
+    "version": "1.0.104",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dtolnay/anyhow",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "arg_enum_proc_macro",
+    "version": "0.3.4",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/lu-zero/arg_enum_proc_macro",
+    "license": "MIT",
+    "authors": [
+      "Luca Barbato <lu_zero@gentoo.org>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "arrayref",
+    "version": "0.3.9",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/droundy/arrayref",
+    "license": "BSD-2-Clause",
+    "authors": [
+      "David Roundy <roundyd@physics.oregonstate.edu>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "arrayvec",
+    "version": "0.7.8",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/bluss/arrayvec",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "bluss"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "as-raw-xcb-connection",
+    "version": "1.0.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/psychon/as-raw-xcb-connection",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "as-slice",
+    "version": "0.2.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/japaric/as-slice",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Jorge Aparicio <jorge@japaric.io>",
+      "Emil Fresk <emil.fresk@gmail.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "async-broadcast",
+    "version": "0.7.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smol-rs/async-broadcast",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Stjepan Glavina <stjepang@gmail.com>",
+      "Yoshua Wuyts <yoshuawuyts@gmail.com>",
+      "Zeeshan Ali Khan <zeeshanak@gnome.org>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "async-channel",
+    "version": "2.5.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smol-rs/async-channel",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Stjepan Glavina <stjepang@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "async-executor",
+    "version": "1.14.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smol-rs/async-executor",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Stjepan Glavina <stjepang@gmail.com>",
+      "John Nunley <dev@notgull.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "async-io",
+    "version": "2.6.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smol-rs/async-io",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Stjepan Glavina <stjepang@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "async-lock",
+    "version": "3.4.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smol-rs/async-lock",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Stjepan Glavina <stjepang@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "async-process",
+    "version": "2.5.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smol-rs/async-process",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Stjepan Glavina <stjepang@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "async-recursion",
+    "version": "1.1.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dcchut/async-recursion",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Robert Usher <266585+dcchut@users.noreply.github.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "async-signal",
+    "version": "0.2.14",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smol-rs/async-signal",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "John Nunley <dev@notgull.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "async-task",
+    "version": "4.7.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smol-rs/async-task",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Stjepan Glavina <stjepang@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "async-trait",
+    "version": "0.1.92",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dtolnay/async-trait",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "atomic-waker",
+    "version": "1.1.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smol-rs/atomic-waker",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Stjepan Glavina <stjepang@gmail.com>",
+      "Contributors to futures-rs"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT",
+      "LICENSE-THIRD-PARTY"
+    ]
+  },
+  {
+    "name": "autocfg",
+    "version": "1.5.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/cuviper/autocfg",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Josh Stone <cuviper@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "av-scenechange",
+    "version": "0.14.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-av/av-scenechange",
+    "license": "MIT",
+    "authors": [
+      "Josh Holmer <jholmer.in@gmail.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "av1-grain",
+    "version": "0.2.5",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-av/av1-grain",
+    "license": "BSD-2-Clause",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "avif-serialize",
+    "version": "0.8.9",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/kornelski/avif-serialize",
+    "license": "BSD-3-Clause",
+    "authors": [
+      "Kornel Lesiński <kornel@geekhood.net>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "base64",
+    "version": "0.23.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/marshallpierce/rust-base64",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Marshall Pierce <marshall@mpierce.org>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "bit_field",
+    "version": "0.10.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/phil-opp/rust-bit-field",
+    "license": "Apache-2.0/MIT",
+    "authors": [
+      "Philipp Oppermann <dev@phil-opp.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "bitflags",
+    "version": "2.13.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/bitflags/bitflags",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "bitstream-io",
+    "version": "4.10.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/tuffy/bitstream-io",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Brian Langenberger <bjl@usa.net>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "block-buffer",
+    "version": "0.12.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/RustCrypto/utils",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "RustCrypto Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "blocking",
+    "version": "1.7.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smol-rs/blocking",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "built",
+    "version": "0.8.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/lukaslueg/built",
+    "license": "MIT",
+    "authors": [
+      "Lukas Lueg <lukas.lueg@gmail.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "bumpalo",
+    "version": "3.20.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/fitzgen/bumpalo",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Nick Fitzgerald <fitzgen@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "bytemuck",
+    "version": "1.25.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/Lokathor/bytemuck",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "authors": [
+      "Lokathor <zefria@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT",
+      "LICENSE-ZLIB"
+    ]
+  },
+  {
+    "name": "bytemuck_derive",
+    "version": "1.12.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/Lokathor/bytemuck",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "authors": [
+      "Lokathor <zefria@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT",
+      "LICENSE-ZLIB"
+    ]
+  },
+  {
+    "name": "byteorder-lite",
+    "version": "0.1.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/image-rs/byteorder-lite",
+    "license": "Unlicense OR MIT",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-MIT",
+      "UNLICENSE"
+    ]
+  },
+  {
+    "name": "bytes",
+    "version": "1.12.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/tokio-rs/bytes",
+    "license": "MIT",
+    "authors": [
+      "Carl Lerche <me@carllerche.com>",
+      "Sean McArthur <sean@seanmonstar.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "calloop",
+    "version": "0.13.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/Smithay/calloop",
+    "license": "MIT",
+    "authors": [
+      "Elinor Berger <elinor@safaradeg.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE.txt"
+    ]
+  },
+  {
+    "name": "calloop-wayland-source",
+    "version": "0.3.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smithay/calloop-wayland-source",
+    "license": "MIT",
+    "authors": [
+      "Kirill Chibisov <contact@kchibisov.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE.txt"
+    ]
+  },
+  {
+    "name": "cc",
+    "version": "1.4.7",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-lang/cc-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "cfg-if",
+    "version": "1.0.5",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-lang/cfg-if",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Alex Crichton <alex@alexcrichton.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "cfg_aliases",
+    "version": "0.2.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/katharostech/cfg_aliases",
+    "license": "MIT",
+    "authors": [
+      "Zicklag <zicklag@katharostech.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE",
+      "NOTICES.md"
+    ]
+  },
+  {
+    "name": "chacha20",
+    "version": "0.10.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/RustCrypto/stream-ciphers",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "RustCrypto Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "chrono",
+    "version": "0.4.45",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/chronotope/chrono",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE.txt"
+    ]
+  },
+  {
+    "name": "clap",
+    "version": "4.6.7",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/clap-rs/clap",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "clap_builder",
+    "version": "4.6.7",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/clap-rs/clap",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "clap_derive",
+    "version": "4.6.7",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/clap-rs/clap",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "clap_lex",
+    "version": "1.1.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/clap-rs/clap",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "color_quant",
+    "version": "1.1.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/image-rs/color_quant.git",
+    "license": "MIT",
+    "authors": [
+      "nwin <nwin@users.noreply.github.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "colorchoice",
+    "version": "1.0.5",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-cli/anstyle.git",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "concurrent-queue",
+    "version": "2.5.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smol-rs/concurrent-queue",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Stjepan Glavina <stjepang@gmail.com>",
+      "Taiki Endo <te316e89@gmail.com>",
+      "John Nunley <dev@notgull.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "const-oid",
+    "version": "0.10.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/RustCrypto/formats",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "RustCrypto Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "core_maths",
+    "version": "0.1.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/robertbastian/core_maths",
+    "license": "MIT",
+    "authors": [
+      "Robert Bastian <me@robertbastian.dev"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "cosmic-text",
+    "version": "0.19.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/pop-os/cosmic-text",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Jeremy Soller <jeremy@system76.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "cpufeatures",
+    "version": "0.3.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/RustCrypto/utils",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "RustCrypto Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "crc32fast",
+    "version": "1.5.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/srijs/rust-crc32fast",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Sam Rijs <srijs@airpost.net>",
+      "Alex Crichton <alex@alexcrichton.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "crossbeam-deque",
+    "version": "0.8.8",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/crossbeam-rs/crossbeam",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "crossbeam-epoch",
+    "version": "0.9.21",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/crossbeam-rs/crossbeam",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "crossbeam-utils",
+    "version": "0.8.23",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/crossbeam-rs/crossbeam",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "crypto-common",
+    "version": "0.2.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/RustCrypto/traits",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "RustCrypto Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "ctor",
+    "version": "0.10.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/mmastrac/rust-ctor",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Matt Mastracci <matthew@mastracci.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "cursor-icon",
+    "version": "1.2.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-windowing/cursor-icon",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "authors": [
+      "Kirill Chibisov <contact@kchibisov.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT",
+      "LICENSE-ZLIB"
+    ]
+  },
+  {
+    "name": "cvt",
+    "version": "0.1.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/marmistrz/cvt",
+    "license": "Apache-2.0",
+    "authors": [
+      "Marcin Mielniczuk <marmistrz.dev@zoho.eu>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "deranged",
+    "version": "0.5.8",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/jhpratt/deranged",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Jacob Pratt <jacob@jhpratt.dev>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-Apache",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "derivative",
+    "version": "2.2.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/mcarton/rust-derivative",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "mcarton <cartonmartin+git@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "digest",
+    "version": "0.11.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/RustCrypto/traits",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "RustCrypto Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "displaydoc",
+    "version": "0.2.7",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/yaahc/displaydoc",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Jane Lusby <jlusby@yaah.dev>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "dlib",
+    "version": "0.5.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/elinorbgr/dlib",
+    "license": "MIT",
+    "authors": [
+      "Elinor Berger <elinor@safaradeg.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE.txt"
+    ]
+  },
+  {
+    "name": "document-features",
+    "version": "0.2.12",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/slint-ui/document-features",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Slint Developers <info@slint.dev>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "downcast-rs",
+    "version": "1.2.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/marcianx/downcast-rs",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Ashish Myles <marcianx@gmail.com>",
+      "Runji Wang <wangrunji0408@163.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "dpi",
+    "version": "0.1.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-windowing/winit",
+    "license": "Apache-2.0 AND MIT",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE",
+      "LICENSE-LIBM-MIT"
+    ]
+  },
+  {
+    "name": "drm",
+    "version": "0.14.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/Smithay/drm-rs",
+    "license": "MIT",
+    "authors": [
+      "Tyler Slabinski <tslabinski@slabity.net>",
+      "Victoria Brekenfeld <crates-io@drakulix.de>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "drm-ffi",
+    "version": "0.9.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/Smithay/drm-rs",
+    "license": "MIT",
+    "authors": [
+      "Tyler Slabinski <tslabinski@slabity.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "drm-fourcc",
+    "version": "2.2.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/danielzfranklin/drm-fourcc-rs",
+    "license": "MIT",
+    "authors": [
+      "Daniel Franklin <daniel@danielzfranklin.org>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      ".cargo_vcs_info.json",
+      "Cargo.toml",
+      "Cargo.toml.orig",
+      "LICENSE-MIT",
+      "NOTICE.md",
+      "README.md"
+    ]
+  },
+  {
+    "name": "drm-sys",
+    "version": "0.8.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/Smithay/drm-rs",
+    "license": "MIT",
+    "authors": [
+      "Tyler Slabinski <tslabinski@slabity.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "dtor",
+    "version": "0.8.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/mmastrac/rust-ctor",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Matt Mastracci <matthew@mastracci.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "dyn-clone",
+    "version": "1.0.20",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dtolnay/dyn-clone",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "either",
+    "version": "1.18.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rayon-rs/either",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "endi",
+    "version": "1.1.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/zeenix/endi",
+    "license": "MIT",
+    "authors": [
+      "Zeeshan Ali Khan <zeenix@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "enum-map",
+    "version": "2.7.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://codeberg.org/xfix/enum-map",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Kamila Borowska <kamila@borowska.pw>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "Apache-2.0.txt",
+      "CC0-1.0.txt",
+      "MIT.txt"
+    ]
+  },
+  {
+    "name": "enum-map-derive",
+    "version": "0.17.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://codeberg.org/xfix/enum-map",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Kamila Borowska <kamila@borowska.pw>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "Apache-2.0.txt",
+      "CC0-1.0.txt",
+      "MIT.txt"
+    ]
+  },
+  {
+    "name": "enumflags2",
+    "version": "0.7.12",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/meithecatte/enumflags2",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "maik klein <maikklein@googlemail.com>",
+      "Maja Kądziołka <maya@compilercrim.es>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "enumflags2_derive",
+    "version": "0.7.12",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/meithecatte/enumflags2",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "maik klein <maikklein@googlemail.com>",
+      "Maja Kądziołka <maya@compilercrim.es>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "equator",
+    "version": "0.4.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/sarah-ek/equator/",
+    "license": "MIT",
+    "authors": [
+      "sarah <>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "equator-macro",
+    "version": "0.4.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/sarah-ek/equator/",
+    "license": "MIT",
+    "authors": [
+      "sarah <>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "equivalent",
+    "version": "1.0.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/indexmap-rs/equivalent",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "errno",
+    "version": "0.3.14",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/lambda-fairy/rust-errno",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Chris Wong <lambda.fairy@gmail.com>",
+      "Dan Gohman <dev@sunfishcode.online>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "euclid",
+    "version": "0.22.14",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/servo/euclid",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Servo Project Developers"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "COPYRIGHT",
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "event-listener",
+    "version": "5.4.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smol-rs/event-listener",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Stjepan Glavina <stjepang@gmail.com>",
+      "John Nunley <dev@notgull.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "event-listener-strategy",
+    "version": "0.5.4",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smol-rs/event-listener-strategy",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "John Nunley <dev@notgull.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "exr",
+    "version": "1.74.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/johannesvollmer/exrs",
+    "license": "BSD-3-Clause",
+    "authors": [
+      "johannesvollmer <contact@johannesvollmer.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "name": "fast_image_resize",
+    "version": "6.1.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/cykooz/fast_image_resize",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Kirill Kuzminykh <cykooz@gmail.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "fastrand",
+    "version": "2.5.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smol-rs/fastrand",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Stjepan Glavina <stjepang@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "fdeflate",
+    "version": "0.3.7",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/image-rs/fdeflate",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The image-rs Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "find-msvc-tools",
+    "version": "0.1.13",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-lang/cc-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "flate2",
+    "version": "1.1.10",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-lang/flate2-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Alex Crichton <alex@alexcrichton.com>",
+      "Josh Triplett <josh@joshtriplett.org>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "fluent",
+    "version": "0.17.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/projectfluent/fluent-rs",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Caleb Maclennan <caleb@alerque.com>",
+      "Bruce Mitchener <bruce.mitchener@gmail.com",
+      "Zibi Braniecki <zibi@unicode.org>",
+      "Staś Małolepszy <stas@mozilla.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "fluent-bundle",
+    "version": "0.16.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/projectfluent/fluent-rs",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Caleb Maclennan <caleb@alerque.com>",
+      "Bruce Mitchener <bruce.mitchener@gmail.com",
+      "Zibi Braniecki <zibi@unicode.org>",
+      "Staś Małolepszy <stas@mozilla.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "fluent-langneg",
+    "version": "0.13.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/projectfluent/fluent-langneg-rs",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Zibi Braniecki <gandalf@mozilla.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "fluent-langneg",
+    "version": "0.14.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/projectfluent/fluent-langneg-rs",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Zibi Braniecki <zibi@unicode.org>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "fluent-syntax",
+    "version": "0.12.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/projectfluent/fluent-rs",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Caleb Maclennan <caleb@alerque.com>",
+      "Bruce Mitchener <bruce.mitchener@gmail.com",
+      "Zibi Braniecki <zibi@unicode.org>",
+      "Staś Małolepszy <stas@mozilla.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "font-types",
+    "version": "0.11.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/googlefonts/fontations",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "font-types",
+    "version": "0.12.5",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/googlefonts/fontations",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "fontconfig-parser",
+    "version": "0.5.8",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/Riey/fontconfig-parser",
+    "license": "MIT",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "fontdb",
+    "version": "0.23.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/RazrFalcon/fontdb",
+    "license": "MIT",
+    "authors": [
+      "Yevhenii Reizner <razrfalcon@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "form_urlencoded",
+    "version": "1.2.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/servo/rust-url",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The rust-url developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "fs_at",
+    "version": "0.2.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rbtcollins/fs_at.git",
+    "license": "Apache-2.0",
+    "authors": [
+      "Robert Collins <robertc@robertcollins.net>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      ".cargo_vcs_info.json",
+      "Cargo.toml",
+      "Cargo.toml.orig",
+      "LICENSE-APACHE",
+      "NOTICE.md",
+      "README.md"
+    ]
+  },
+  {
+    "name": "fs_extra",
+    "version": "1.3.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/webdesus/fs_extra",
+    "license": "MIT",
+    "authors": [
+      "Denis Kurilenko <webdesus@gmail.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "futures-core",
+    "version": "0.3.34",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "futures-io",
+    "version": "0.3.34",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-lang/futures-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "futures-lite",
+    "version": "2.6.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smol-rs/futures-lite",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Stjepan Glavina <stjepang@gmail.com>",
+      "Contributors to futures-rs"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT",
+      "LICENSE-THIRD-PARTY"
+    ]
+  },
+  {
+    "name": "gethostname",
+    "version": "1.1.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://codeberg.org/swsnr/gethostname.rs.git",
+    "license": "Apache-2.0",
+    "authors": [
+      "Sebastian Wiesner <sebastian@swsnr.de>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "getrandom",
+    "version": "0.2.17",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-random/getrandom",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rand Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "getrandom",
+    "version": "0.3.4",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-random/getrandom",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rand Project Developers"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "getrandom",
+    "version": "0.4.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-random/getrandom",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rand Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "gif",
+    "version": "0.14.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/image-rs/image-gif",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The image-rs Developers"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "glob",
+    "version": "0.3.4",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-lang/glob",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "half",
+    "version": "2.7.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/VoidStarKat/half-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Kathryn Long <squeeself@gmail.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "harfrust",
+    "version": "0.5.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/harfbuzz/harfrust",
+    "license": "MIT",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "hashbrown",
+    "version": "0.17.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-lang/hashbrown",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "heck",
+    "version": "0.5.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/withoutboats/heck",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "hex",
+    "version": "0.4.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/KokaKiwi/rust-hex",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "KokaKiwi <kokakiwi@kokakiwi.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "http",
+    "version": "1.5.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/hyperium/http",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Alex Crichton <alex@alexcrichton.com>",
+      "Carl Lerche <me@carllerche.com>",
+      "Sean McArthur <sean@seanmonstar.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "httparse",
+    "version": "1.10.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/seanmonstar/httparse",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Sean McArthur <sean@seanmonstar.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "hybrid-array",
+    "version": "0.4.15",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/RustCrypto/hybrid-array",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "RustCrypto Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "iana-time-zone",
+    "version": "0.1.65",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/strawlab/iana-time-zone",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Andrew Straw <strawman@astraw.com>",
+      "René Kijewski <rene.kijewski@fu-berlin.de>",
+      "Ryan Lopopolo <rjl@hyperbo.la>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "icu_collections",
+    "version": "2.3.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "icu_locale_core",
+    "version": "2.3.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "icu_locid",
+    "version": "1.5.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "icu_locid_transform",
+    "version": "1.5.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "icu_locid_transform_data",
+    "version": "1.5.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "icu_normalizer",
+    "version": "2.3.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "icu_normalizer_data",
+    "version": "2.3.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "icu_properties",
+    "version": "2.3.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "icu_properties_data",
+    "version": "2.3.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "icu_provider",
+    "version": "1.5.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "icu_provider",
+    "version": "2.3.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "icu_provider_macros",
+    "version": "1.5.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "idna",
+    "version": "1.1.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/servo/rust-url/",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The rust-url developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "idna_adapter",
+    "version": "1.2.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/hsivonen/idna_adapter",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "The rust-url developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "image",
+    "version": "0.25.10",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/image-rs/image",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The image-rs Developers"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "imgref",
+    "version": "1.12.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/kornelski/imgref",
+    "license": "CC0-1.0 OR Apache-2.0",
+    "authors": [
+      "Kornel Lesiński <kornel@geekhood.net>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-CC0"
+    ]
+  },
+  {
+    "name": "indexmap",
+    "version": "2.14.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/indexmap-rs/indexmap",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "intl-memoizer",
+    "version": "0.5.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/projectfluent/fluent-rs",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Caleb Maclennan <caleb@alerque.com>",
+      "Bruce Mitchener <bruce.mitchener@gmail.com",
+      "Zibi Braniecki <zibi@unicode.org>",
+      "Staś Małolepszy <stas@mozilla.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "intl_pluralrules",
+    "version": "7.0.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/zbraniecki/pluralrules",
+    "license": "Apache-2.0/MIT",
+    "authors": [
+      "Kekoa Riggin <kekoariggin@gmail.com>",
+      "Zibi Braniecki <zbraniecki@mozilla.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "is_terminal_polyfill",
+    "version": "1.70.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/polyfill-rs/is_terminal_polyfill",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "itertools",
+    "version": "0.14.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-itertools/itertools",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "bluss"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "itoa",
+    "version": "1.0.18",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dtolnay/itoa",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "jobserver",
+    "version": "0.1.35",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-lang/jobserver-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Alex Crichton <alex@alexcrichton.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "lazy_static",
+    "version": "1.5.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-lang-nursery/lazy-static.rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Marvin Löbel <loebel.marvin@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "lebe",
+    "version": "0.5.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/johannesvollmer/lebe",
+    "license": "BSD-3-Clause",
+    "authors": [
+      "johannesvollmer <contact@johannesvollmer.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-BSD-3-Clause"
+    ]
+  },
+  {
+    "name": "libc",
+    "version": "0.2.189",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-lang/libc",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "libloading",
+    "version": "0.8.9",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/nagisa/rust_libloading/",
+    "license": "ISC",
+    "authors": [
+      "Simonas Kazlauskas <libloading@kazlauskas.me>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "libloading",
+    "version": "0.9.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/nagisa/rust_libloading/",
+    "license": "ISC",
+    "authors": [
+      "Simonas Kazlauskas <libloading@kazlauskas.me>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "libm",
+    "version": "0.2.16",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-lang/compiler-builtins",
+    "license": "MIT",
+    "authors": [
+      "Alex Crichton <alex@alexcrichton.com>",
+      "Amanieu d'Antras <amanieu@gmail.com>",
+      "Jorge Aparicio <japaricious@gmail.com>",
+      "Trevor Gross <tg@trevorgross.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE.txt"
+    ]
+  },
+  {
+    "name": "linebender_resource_handle",
+    "version": "0.1.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/linebender/raw_resource_handle",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "linux-raw-sys",
+    "version": "0.12.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/sunfishcode/linux-raw-sys",
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "authors": [
+      "Dan Gohman <dev@sunfishcode.online>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "COPYRIGHT",
+      "LICENSE-APACHE",
+      "LICENSE-Apache-2.0_WITH_LLVM-exception",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "linux-raw-sys",
+    "version": "0.4.15",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/sunfishcode/linux-raw-sys",
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "authors": [
+      "Dan Gohman <dev@sunfishcode.online>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "COPYRIGHT",
+      "LICENSE-APACHE",
+      "LICENSE-Apache-2.0_WITH_LLVM-exception",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "linux-raw-sys",
+    "version": "0.9.4",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/sunfishcode/linux-raw-sys",
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "authors": [
+      "Dan Gohman <dev@sunfishcode.online>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "COPYRIGHT",
+      "LICENSE-APACHE",
+      "LICENSE-Apache-2.0_WITH_LLVM-exception",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "litemap",
+    "version": "0.7.5",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "litemap",
+    "version": "0.8.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "litrs",
+    "version": "1.0.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/LukasKalbertodt/litrs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Lukas Kalbertodt <lukas.kalbertodt@gmail.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "log",
+    "version": "0.4.34",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-lang/log",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "log-panics",
+    "version": "2.1.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/sfackler/rust-log-panics",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Steven Fackler <sfackler@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "loop9",
+    "version": "0.1.5",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://gitlab.com/kornelski/loop9.git",
+    "license": "MIT",
+    "authors": [
+      "Kornel <kornel@geekhood.net>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "lyon_geom",
+    "version": "1.0.19",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/nical/lyon",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Nicolas Silva <nical@fastmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "maybe-rayon",
+    "version": "0.1.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/shssoichiro/maybe-rayon",
+    "license": "MIT",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "memchr",
+    "version": "2.8.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/BurntSushi/memchr",
+    "license": "Unlicense OR MIT",
+    "authors": [
+      "Andrew Gallant <jamslam@gmail.com>",
+      "bluss"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "COPYING",
+      "LICENSE-MIT",
+      "UNLICENSE"
+    ]
+  },
+  {
+    "name": "memmap2",
+    "version": "0.9.11",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/RazrFalcon/memmap2-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Dan Burkert <dan@danburkert.com>",
+      "Yevhenii Reizner <razrfalcon@gmail.com>",
+      "The Contributors"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "mina",
+    "version": "0.1.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/focustense/mina",
+    "license": "MIT",
+    "authors": [
+      "focustense <focustense@protonmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "mina_core",
+    "version": "0.1.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/focustense/mina",
+    "license": "MIT",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      ".cargo_vcs_info.json",
+      "Cargo.toml",
+      "Cargo.toml.orig",
+      "LICENSE-MIT",
+      "NOTICE.md",
+      "README.md"
+    ]
+  },
+  {
+    "name": "mina_macros",
+    "version": "0.1.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/focustense/mina",
+    "license": "MIT",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      ".cargo_vcs_info.json",
+      "Cargo.toml",
+      "Cargo.toml.orig",
+      "LICENSE-MIT",
+      "NOTICE.md",
+      "README.md"
+    ]
+  },
+  {
+    "name": "miniz_oxide",
+    "version": "0.8.9",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+    "license": "MIT OR Zlib OR Apache-2.0",
+    "authors": [
+      "Frommi <daniil.liferenko@gmail.com>",
+      "oyvindln <oyvindln@users.noreply.github.com>",
+      "Rich Geldreich richgel99@gmail.com"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE",
+      "LICENSE-APACHE.md",
+      "LICENSE-MIT.md",
+      "LICENSE-ZLIB.md"
+    ]
+  },
+  {
+    "name": "miniz_oxide",
+    "version": "0.9.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+    "license": "MIT OR Zlib OR Apache-2.0",
+    "authors": [
+      "Frommi <daniil.liferenko@gmail.com>",
+      "oyvindln <oyvindln@users.noreply.github.com>",
+      "Rich Geldreich richgel99@gmail.com"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE",
+      "LICENSE-APACHE.md",
+      "LICENSE-MIT.md",
+      "LICENSE-ZLIB.md"
+    ]
+  },
+  {
+    "name": "moxcms",
+    "version": "0.8.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/awxkee/moxcms.git",
+    "license": "BSD-3-Clause OR Apache-2.0",
+    "authors": [
+      "Radzivon Bartoshyk"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE.md",
+      "LICENSE.md"
+    ]
+  },
+  {
+    "name": "multiversion",
+    "version": "0.8.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/calebzulawski/multiversion",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Caleb Zulawski <caleb.zulawski@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "multiversion-macros",
+    "version": "0.8.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/calebzulawski/multiversion",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Caleb Zulawski <caleb.zulawski@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "new_debug_unreachable",
+    "version": "1.0.6",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/mbrubeck/rust-debug-unreachable",
+    "license": "MIT",
+    "authors": [
+      "Matt Brubeck <mbrubeck@limpet.net>",
+      "Jonathan Reem <jonathan.reem@gmail.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "nix",
+    "version": "0.29.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/nix-rust/nix",
+    "license": "MIT",
+    "authors": [
+      "The nix-rust Project Developers"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "nix",
+    "version": "0.31.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/nix-rust/nix",
+    "license": "MIT",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "no_std_io2",
+    "version": "0.9.4",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/wcampbell0x2a/no-std-io2",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "nom",
+    "version": "8.0.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-bakery/nom",
+    "license": "MIT",
+    "authors": [
+      "contact@geoffroycouprie.com"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "noop_proc_macro",
+    "version": "0.3.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/lu-zero/noop_proc_macro",
+    "license": "MIT",
+    "authors": [
+      "Luca Barbato <lu_zero@gentoo.org>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "normpath",
+    "version": "1.5.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dylni/normpath",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "dylni"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "COPYRIGHT",
+      "LICENSE-APACHE",
+      "LICENSE-MIT",
+      "LICENSE-THIRD-PARTY"
+    ]
+  },
+  {
+    "name": "num-bigint",
+    "version": "0.4.8",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-num/num-bigint",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "num-complex",
+    "version": "0.4.6",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-num/num-complex",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "num-conv",
+    "version": "0.2.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/jhpratt/num-conv",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Jacob Pratt <jacob@jhpratt.dev>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-Apache",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "num-derive",
+    "version": "0.4.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-num/num-derive",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "num-integer",
+    "version": "0.1.47",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-num/num-integer",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "num-rational",
+    "version": "0.4.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-num/num-rational",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "num-traits",
+    "version": "0.2.19",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-num/num-traits",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "num_threads",
+    "version": "0.1.7",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/jhpratt/num_threads",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Jacob Pratt <open-source@jhpratt.dev>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-Apache",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "once_cell",
+    "version": "1.21.4",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/matklad/once_cell",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Aleksey Kladov <aleksey.kladov@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "once_cell_polyfill",
+    "version": "1.70.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/polyfill-rs/once_cell_polyfill",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "oneshot",
+    "version": "0.2.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/faern/oneshot",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Linus Färnstrand <faern@faern.net>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "ordered-stream",
+    "version": "0.2.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/danieldg/ordered-stream",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Daniel De Graaf <code@danieldg.net>",
+      "Zeeshan Ali Khan <zeeshanak@gnome.org>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "os_info",
+    "version": "3.15.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/stanislav-tkach/os_info",
+    "license": "MIT",
+    "authors": [
+      "Jan Schulte <hello@unexpected-co.de>",
+      "Stanislav Tkach <stanislav.tkach@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "owned_ttf_parser",
+    "version": "0.25.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/alexheretic/owned-ttf-parser",
+    "license": "Apache-2.0",
+    "authors": [
+      "Alex Butler <alexheretic@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "parking",
+    "version": "2.2.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smol-rs/parking",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Stjepan Glavina <stjepang@gmail.com>",
+      "The Rust Project Developers"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT",
+      "LICENSE-THIRD-PARTY"
+    ]
+  },
+  {
+    "name": "paste",
+    "version": "1.0.15",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dtolnay/paste",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "pastey",
+    "version": "0.1.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/as1100k/pastey",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Aditya Kumar <git@adityais.dev>",
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "percent-encoding",
+    "version": "2.3.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/servo/rust-url/",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The rust-url developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "pin-project-lite",
+    "version": "0.2.17",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/taiki-e/pin-project-lite",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "piper",
+    "version": "0.2.5",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smol-rs/piper",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Stjepan Glavina <stjepang@gmail.com>",
+      "John Nunley <dev@notgull.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "pkg-config",
+    "version": "0.3.34",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-lang/pkg-config-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Alex Crichton <alex@alexcrichton.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "png",
+    "version": "0.18.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/image-rs/image-png",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The image-rs Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "polling",
+    "version": "3.11.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smol-rs/polling",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Stjepan Glavina <stjepang@gmail.com>",
+      "John Nunley <dev@notgull.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "potential_utf",
+    "version": "0.1.6",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "powerfmt",
+    "version": "0.2.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/jhpratt/powerfmt",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Jacob Pratt <jacob@jhpratt.dev>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-Apache",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "pretty-bytes-rust",
+    "version": "0.3.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/MrDesjardins/pretty-bytes",
+    "license": "Apache-2.0",
+    "authors": [
+      "Patrick Desjardins <mrdesjardins@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "proc-macro-crate",
+    "version": "3.5.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/bkchr/proc-macro-crate",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Bastian Köcher <git@kchr.de>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "proc-macro2",
+    "version": "1.0.107",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dtolnay/proc-macro2",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>",
+      "Alex Crichton <alex@alexcrichton.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "profiling",
+    "version": "1.0.18",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/aclysma/profiling",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Philip Degarmo <aclysma@gmail.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "profiling-procmacros",
+    "version": "1.0.18",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/aclysma/profiling",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Philip Degarmo <aclysma@gmail.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "progress-streams",
+    "version": "1.1.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/pop-os/progress-streams",
+    "license": "MIT",
+    "authors": [
+      "Michael Aaron Murphy <mmstickman@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "pulp",
+    "version": "0.22.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/sarah-quinones/pulp/",
+    "license": "MIT",
+    "authors": [
+      "sarah quiñones <sarah@veganb.tw>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "pulp-wasm-simd-flag",
+    "version": "0.1.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/sarah-quinones/pulp/",
+    "license": "MIT",
+    "authors": [
+      "sarah quiñones <sarah@veganb.tw>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "pxfm",
+    "version": "0.1.30",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/awxkee/pxfm",
+    "license": "BSD-3-Clause OR Apache-2.0",
+    "authors": [
+      "Radzivon Bartoshyk"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE.md",
+      "LICENSE.md"
+    ]
+  },
+  {
+    "name": "quick-error",
+    "version": "2.0.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "http://github.com/tailhook/quick-error",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Paul Colomiets <paul@colomiets.name>",
+      "Colin Kiegel <kiegel@gmx.de>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "quick-xml",
+    "version": "0.41.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/tafia/quick-xml",
+    "license": "MIT",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-MIT.md"
+    ]
+  },
+  {
+    "name": "quote",
+    "version": "1.0.47",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dtolnay/quote",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "rand",
+    "version": "0.10.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-random/rand",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rand Project Developers",
+      "The Rust Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "COPYRIGHT",
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "rand_core",
+    "version": "0.10.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-random/rand_core",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rand Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "COPYRIGHT",
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "rangemap",
+    "version": "1.8.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/jeffparsons/rangemap",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Jeff Parsons <jeff@parsons.io>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "rav1e",
+    "version": "0.8.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/xiph/rav1e/",
+    "license": "BSD-2-Clause",
+    "authors": [
+      "Thomas Daede <tdaede@xiph.org>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "ravif",
+    "version": "0.13.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/kornelski/cavif-rs",
+    "license": "BSD-3-Clause",
+    "authors": [
+      "Kornel Lesiński <kornel@geekhood.net>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "raw-cpuid",
+    "version": "11.6.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/gz/rust-cpuid",
+    "license": "MIT",
+    "authors": [
+      "Gerd Zellweger <mail@gerdzellweger.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "name": "raw-window-handle",
+    "version": "0.6.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-windowing/raw-window-handle",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "authors": [
+      "Osspial <osspial@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE.md",
+      "LICENSE-MIT.md",
+      "LICENSE-ZLIB.md"
+    ]
+  },
+  {
+    "name": "rayon",
+    "version": "1.12.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rayon-rs/rayon",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "rayon-core",
+    "version": "1.13.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rayon-rs/rayon",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "read-fonts",
+    "version": "0.37.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/googlefonts/fontations",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "read-fonts",
+    "version": "0.41.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/googlefonts/fontations",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "reborrow",
+    "version": "0.5.5",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/sarah-ek/reborrow/",
+    "license": "MIT",
+    "authors": [
+      "sarah <>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "regex",
+    "version": "1.13.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-lang/regex",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers",
+      "Andrew Gallant <jamslam@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "regex-automata",
+    "version": "0.4.18",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-lang/regex",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers",
+      "Andrew Gallant <jamslam@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "regex-syntax",
+    "version": "0.8.11",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-lang/regex",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Rust Project Developers",
+      "Andrew Gallant <jamslam@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "remove_dir_all",
+    "version": "1.0.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/XAMPPRocky/remove_dir_all.git",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Erin P. <xampprocky@gmail.com>",
+      "Robert C. <robertc@robertcollins.net>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENCE-APACHE",
+      "LICENCE-MIT"
+    ]
+  },
+  {
+    "name": "rgb",
+    "version": "0.8.53",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/kornelski/rust-rgb",
+    "license": "MIT",
+    "authors": [
+      "Kornel Lesiński <kornel@geekhood.net>",
+      "James Forster <james.forsterer@gmail.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "ring",
+    "version": "0.17.14",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/briansmith/ring",
+    "license": "Apache-2.0 AND ISC",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE",
+      "LICENSE-BoringSSL",
+      "LICENSE-other-bits"
+    ]
+  },
+  {
+    "name": "roxmltree",
+    "version": "0.20.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/RazrFalcon/roxmltree",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Yevhenii Reizner <razrfalcon@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "rustc-hash",
+    "version": "2.1.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-lang/rustc-hash",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "rustix",
+    "version": "0.38.44",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/bytecodealliance/rustix",
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "authors": [
+      "Dan Gohman <dev@sunfishcode.online>",
+      "Jakub Konka <kubkon@jakubkonka.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "COPYRIGHT",
+      "LICENSE-APACHE",
+      "LICENSE-Apache-2.0_WITH_LLVM-exception",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "rustix",
+    "version": "1.1.5",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/bytecodealliance/rustix",
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "authors": [
+      "Dan Gohman <dev@sunfishcode.online>",
+      "Jakub Konka <kubkon@jakubkonka.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "COPYRIGHT",
+      "LICENSE-APACHE",
+      "LICENSE-Apache-2.0_WITH_LLVM-exception",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "rustls",
+    "version": "0.23.45",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rustls/rustls",
+    "license": "Apache-2.0 OR ISC OR MIT",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-ISC",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "rustls-pki-types",
+    "version": "1.15.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rustls/pki-types",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "rustls-webpki",
+    "version": "0.103.15",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rustls/webpki",
+    "license": "ISC",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "rustversion",
+    "version": "1.0.23",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dtolnay/rustversion",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "same-file",
+    "version": "1.0.6",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/BurntSushi/same-file",
+    "license": "Unlicense/MIT",
+    "authors": [
+      "Andrew Gallant <jamslam@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "COPYING",
+      "LICENSE-MIT",
+      "UNLICENSE"
+    ]
+  },
+  {
+    "name": "scoped-tls",
+    "version": "1.0.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/alexcrichton/scoped-tls",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Alex Crichton <alex@alexcrichton.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "sctk-adwaita",
+    "version": "0.10.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/PolyMeilex/sctk-adwaita",
+    "license": "MIT",
+    "authors": [
+      "Poly <marynczak.bartlomiej@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "self_cell",
+    "version": "1.3.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/Voultapher/self_cell",
+    "license": "Apache-2.0 OR GPL-2.0-only",
+    "authors": [
+      "Lukas Bergdoll <lukas.bergdoll@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-GPLv2"
+    ]
+  },
+  {
+    "name": "semver",
+    "version": "1.0.28",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dtolnay/semver",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "serde",
+    "version": "1.0.229",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/serde-rs/serde",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Erick Tryzelaar <erick.tryzelaar@gmail.com>",
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "serde_core",
+    "version": "1.0.229",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/serde-rs/serde",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Erick Tryzelaar <erick.tryzelaar@gmail.com>",
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "serde_derive",
+    "version": "1.0.229",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/serde-rs/serde",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Erick Tryzelaar <erick.tryzelaar@gmail.com>",
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "serde_json",
+    "version": "1.0.151",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/serde-rs/json",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Erick Tryzelaar <erick.tryzelaar@gmail.com>",
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "serde_repr",
+    "version": "0.1.21",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dtolnay/serde-repr",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "sha1",
+    "version": "0.11.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/RustCrypto/hashes",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "RustCrypto Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "sha1_smol",
+    "version": "1.0.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/mitsuhiko/sha1-smol",
+    "license": "BSD-3-Clause",
+    "authors": [
+      "Armin Ronacher <armin.ronacher@active-4.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "sha2",
+    "version": "0.11.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/RustCrypto/hashes",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "RustCrypto Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "shlex",
+    "version": "2.0.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/comex/rust-shlex",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "comex <comexk@gmail.com>",
+      "Fenhl <fenhl@fenhl.net>",
+      "Adrian Taylor <adetaylor@chromium.org>",
+      "Alex Touchet <alextouchet@outlook.com>",
+      "Daniel Parks <dp+git@oxidized.org>",
+      "Garrett Berg <googberg@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "signal-hook-registry",
+    "version": "1.4.8",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/vorner/signal-hook",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Michal 'vorner' Vaner <vorner@vorner.cz>",
+      "Masaki Hara <ackie.h.gmai@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "simd-adler32",
+    "version": "0.3.10",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/mcountryman/simd-adler32",
+    "license": "MIT",
+    "authors": [
+      "Marvin Countryman <me@maar.vin>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE.md"
+    ]
+  },
+  {
+    "name": "simd_helpers",
+    "version": "0.1.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/lu-zero/simd_helpers",
+    "license": "MIT",
+    "authors": [
+      "Luca Barbato <lu_zero@gentoo.org>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      ".cargo_vcs_info.json",
+      "Cargo.toml",
+      "Cargo.toml.orig",
+      "LICENSE-MIT",
+      "NOTICE.md",
+      "README.md"
+    ]
+  },
+  {
+    "name": "simple-stopwatch",
+    "version": "0.1.4",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/huwb/rust-simple-stopwatch",
+    "license": "MIT",
+    "authors": [
+      "Huw Bowles <huw.bowles@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "simplelog",
+    "version": "0.12.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/drakulix/simplelog.rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Drakulix <github@drakulix.de>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE.APACHE2",
+      "LICENSE.MIT"
+    ]
+  },
+  {
+    "name": "skrifa",
+    "version": "0.40.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/googlefonts/fontations",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "skrifa",
+    "version": "0.44.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/googlefonts/fontations",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "slab",
+    "version": "0.4.12",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/tokio-rs/slab",
+    "license": "MIT",
+    "authors": [
+      "Carl Lerche <me@carllerche.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "slotmap",
+    "version": "1.1.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/orlp/slotmap",
+    "license": "Zlib",
+    "authors": [
+      "Orson Peters <orsonpeters@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "smallvec",
+    "version": "1.16.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/servo/rust-smallvec",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Servo Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "smithay-client-toolkit",
+    "version": "0.19.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smithay/client-toolkit",
+    "license": "MIT",
+    "authors": [
+      "Elinor Berger <elinor@safaradeg.net>",
+      "i509VCB <mail@i509.me>",
+      "Ashley Wulber <ashley@system76.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE.txt"
+    ]
+  },
+  {
+    "name": "smol_str",
+    "version": "0.2.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-analyzer/smol_str",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Aleksey Kladov <aleksey.kladov@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "smol_str",
+    "version": "0.3.6",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-lang/rust-analyzer/tree/master/lib/smol_str",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Aleksey Kladov <aleksey.kladov@gmail.com>",
+      "Lukas Wirth <lukastw97@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "softbuffer",
+    "version": "0.4.8",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-windowing/softbuffer",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "stable_deref_trait",
+    "version": "1.2.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/storyyeller/stable_deref_trait",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Robert Grosse <n210241048576@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "strict-num",
+    "version": "0.1.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/RazrFalcon/strict-num",
+    "license": "MIT",
+    "authors": [
+      "Yevhenii Reizner <razrfalcon@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "strsim",
+    "version": "0.11.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rapidfuzz/strsim-rs",
+    "license": "MIT",
+    "authors": [
+      "Danny Guo <danny@dannyguo.com>",
+      "maxbachmann <oss@maxbachmann.de>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "strum",
+    "version": "0.28.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/Peternator7/strum",
+    "license": "MIT",
+    "authors": [
+      "Peter Glotfelty <peter.glotfelty@microsoft.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "strum_macros",
+    "version": "0.28.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/Peternator7/strum",
+    "license": "MIT",
+    "authors": [
+      "Peter Glotfelty <peter.glotfelty@microsoft.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "subtle",
+    "version": "2.6.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dalek-cryptography/subtle",
+    "license": "BSD-3-Clause",
+    "authors": [
+      "Isis Lovecruft <isis@patternsinthevoid.net>",
+      "Henry de Valence <hdevalence@hdevalence.ca>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "swash",
+    "version": "0.2.10",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dfrg/swash",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Chad Brokaw <cbrokaw@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "syn",
+    "version": "1.0.109",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dtolnay/syn",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "syn",
+    "version": "2.0.119",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dtolnay/syn",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "syn",
+    "version": "3.0.6",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dtolnay/syn",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "synstructure",
+    "version": "0.13.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/mystor/synstructure",
+    "license": "MIT",
+    "authors": [
+      "Nika Layzell <nika@thelayzells.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "synstructure",
+    "version": "0.14.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/mystor/synstructure",
+    "license": "MIT",
+    "authors": [
+      "Nika Layzell <nika@thelayzells.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "sys-locale",
+    "version": "0.3.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/1Password/sys-locale",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "1Password"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "target-features",
+    "version": "0.1.6",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/calebzulawski/target-features",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Caleb Zulawski <caleb.zulawski@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "termcolor",
+    "version": "1.4.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/BurntSushi/termcolor",
+    "license": "Unlicense OR MIT",
+    "authors": [
+      "Andrew Gallant <jamslam@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "COPYING",
+      "LICENSE-MIT",
+      "UNLICENSE"
+    ]
+  },
+  {
+    "name": "thiserror",
+    "version": "1.0.69",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dtolnay/thiserror",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "thiserror",
+    "version": "2.0.20",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dtolnay/thiserror",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "thiserror-impl",
+    "version": "1.0.69",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dtolnay/thiserror",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "thiserror-impl",
+    "version": "2.0.20",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dtolnay/thiserror",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "time",
+    "version": "0.1.45",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/time-rs/time",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "The Rust Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "time",
+    "version": "0.3.55",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/time-rs/time",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Jacob Pratt <open-source@jhpratt.dev>",
+      "Time contributors"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-Apache",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "time-core",
+    "version": "0.1.9",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/time-rs/time",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Jacob Pratt <open-source@jhpratt.dev>",
+      "Time contributors"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-Apache",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "time-macros",
+    "version": "0.2.32",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/time-rs/time",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Jacob Pratt <open-source@jhpratt.dev>",
+      "Time contributors"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-Apache",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "tiny-skia",
+    "version": "0.11.4",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/RazrFalcon/tiny-skia",
+    "license": "BSD-3-Clause",
+    "authors": [
+      "Yevhenii Reizner <razrfalcon@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "tiny-skia",
+    "version": "0.12.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/linebender/tiny-skia",
+    "license": "BSD-3-Clause",
+    "authors": [
+      "Yevhenii Reizner <razrfalcon@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "tiny-skia-path",
+    "version": "0.11.4",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/RazrFalcon/tiny-skia/tree/master/path",
+    "license": "BSD-3-Clause",
+    "authors": [
+      "Yevhenii Reizner <razrfalcon@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "tiny-skia-path",
+    "version": "0.12.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/linebender/tiny-skia/tree/master/path",
+    "license": "BSD-3-Clause",
+    "authors": [
+      "Yevhenii Reizner <razrfalcon@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "tiny-xlib",
+    "version": "0.2.5",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-windowing/tiny-xlib",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "authors": [
+      "John Nunley <dev@notgull.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE.md",
+      "LICENSE-MIT.md",
+      "LICENSE-ZLIB.md"
+    ]
+  },
+  {
+    "name": "tinystr",
+    "version": "0.7.6",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "tinystr",
+    "version": "0.8.4",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "tinyvec",
+    "version": "1.13.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/Lokathor/tinyvec",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "authors": [
+      "Lokathor <zefria@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE.md",
+      "LICENSE-MIT.md",
+      "LICENSE-ZLIB.md"
+    ]
+  },
+  {
+    "name": "toml",
+    "version": "0.5.11",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/toml-rs/toml",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Alex Crichton <alex@alexcrichton.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "toml_datetime",
+    "version": "1.1.1+spec-1.1.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/toml-rs/toml",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "toml_edit",
+    "version": "0.25.15+spec-1.1.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/toml-rs/toml",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "toml_parser",
+    "version": "1.1.3+spec-1.1.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/toml-rs/toml",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "tracing",
+    "version": "0.1.44",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/tokio-rs/tracing",
+    "license": "MIT",
+    "authors": [
+      "Eliza Weisman <eliza@buoyant.io>",
+      "Tokio Contributors <team@tokio.rs>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "tracing-attributes",
+    "version": "0.1.31",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/tokio-rs/tracing",
+    "license": "MIT",
+    "authors": [
+      "Tokio Contributors <team@tokio.rs>",
+      "Eliza Weisman <eliza@buoyant.io>",
+      "David Barsky <dbarsky@amazon.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "tracing-core",
+    "version": "0.1.36",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/tokio-rs/tracing",
+    "license": "MIT",
+    "authors": [
+      "Tokio Contributors <team@tokio.rs>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "ttf-parser",
+    "version": "0.25.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/harfbuzz/ttf-parser",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Caleb Maclennan <caleb@alerque.com>",
+      "Laurenz Stampfl <laurenz.stampfl@gmail.com>",
+      "Yevhenii Reizner <razrfalcon@gmail.com>",
+      "خالد حسني (Khaled Hosny) <khaled@aliftype.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "type-map",
+    "version": "0.5.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/kardeiz/type-map",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Jacob Brown <kardeiz@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "typed-path",
+    "version": "0.12.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/chipsenkbeil/typed-path",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Chip Senkbeil <chip@senkbeil.org>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "typenum",
+    "version": "1.20.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/paholg/typenum",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE",
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "unic-langid",
+    "version": "0.9.6",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/zbraniecki/unic-locale",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Zibi Braniecki <gandalf@mozilla.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "unic-langid-impl",
+    "version": "0.9.6",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/zbraniecki/unic-locale",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Zibi Braniecki <gandalf@mozilla.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "unicode-bidi",
+    "version": "0.3.18",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/servo/unicode-bidi",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The Servo Project Developers"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "COPYRIGHT",
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "unicode-ident",
+    "version": "1.0.26",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dtolnay/unicode-ident",
+    "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT",
+      "LICENSE-UNICODE"
+    ]
+  },
+  {
+    "name": "unicode-linebreak",
+    "version": "0.1.5",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/axelf4/unicode-linebreak",
+    "license": "Apache-2.0",
+    "authors": [
+      "Axel Forsman <axelsfor@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "unicode-script",
+    "version": "0.5.8",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-rs/unicode-script",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Manish Goregaokar <manishsmail@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "unicode-segmentation",
+    "version": "1.13.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-rs/unicode-segmentation",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "kwantam <kwantam@gmail.com>",
+      "Manish Goregaokar <manishsmail@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "COPYRIGHT",
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "untrusted",
+    "version": "0.9.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/briansmith/untrusted",
+    "license": "ISC",
+    "authors": [
+      "Brian Smith <brian@briansmith.org>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE.txt"
+    ]
+  },
+  {
+    "name": "ureq",
+    "version": "3.4.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/algesten/ureq",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Martin Algesten <martin@algesten.se>",
+      "Jacob Hoffman-Andrews <ureq@hoffman-andrews.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "ureq-proto",
+    "version": "0.6.4",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/algesten/ureq-proto",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Martin Algesten <martin@algesten.se>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE.txt",
+      "LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "name": "url",
+    "version": "2.5.8",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/servo/rust-url",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The rust-url developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "utf8-zero",
+    "version": "0.8.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/algesten/utf8-zero",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Simon Sapin <simon.sapin@exyr.org>",
+      "Martin Algesten <martin@algesten.se>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "utf8_iter",
+    "version": "1.0.4",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/hsivonen/utf8_iter",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Henri Sivonen <hsivonen@hsivonen.fi>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "COPYRIGHT",
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "utf8parse",
+    "version": "0.2.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/alacritty/vte",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Joe Wilm <joe@jwilm.com>",
+      "Christian Duerr <contact@christianduerr.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "uuid",
+    "version": "1.26.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/uuid-rs/uuid",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Ashley Mannix<ashleymannix@live.com.au>",
+      "Dylan DPC<dylan.dpc@gmail.com>",
+      "Hunar Roop Kahlon<hunar.roop@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "v_frame",
+    "version": "0.3.9",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-av/v_frame",
+    "license": "BSD-2-Clause",
+    "authors": [
+      "Luca Barbato <lu_zero@gentoo.org>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "velopack",
+    "version": "0.0.0-local",
+    "source": null,
+    "repository": "https://github.com/velopack/velopack",
+    "license": "MIT",
+    "authors": [
+      "Velopack Ltd, Caelan Sayler <git@caesay.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "velopack_bins",
+    "version": "0.0.0-local",
+    "source": null,
+    "repository": "https://github.com/velopack/velopack",
+    "license": "MIT",
+    "authors": [
+      "Velopack Ltd, Caelan Sayler <git@caesay.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "velopack_l18n",
+    "version": "0.0.0-local",
+    "source": null,
+    "repository": null,
+    "license": "MIT",
+    "authors": [
+      "Velopack Ltd, Caelan Sayler <git@caesay.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "version_check",
+    "version": "0.9.5",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/SergioBenitez/version_check",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Sergio Benitez <sb@sergio.bz>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "wait-timeout",
+    "version": "0.2.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/alexcrichton/wait-timeout",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Alex Crichton <alex@alexcrichton.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "waitpid-any",
+    "version": "0.3.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/oxalica/waitpid-any",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "walkdir",
+    "version": "2.5.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/BurntSushi/walkdir",
+    "license": "Unlicense/MIT",
+    "authors": [
+      "Andrew Gallant <jamslam@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "COPYING",
+      "LICENSE-MIT",
+      "UNLICENSE"
+    ]
+  },
+  {
+    "name": "wasm-bindgen",
+    "version": "0.2.128",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The wasm-bindgen Developers"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "wasm-bindgen-macro",
+    "version": "0.2.128",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/macro",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The wasm-bindgen Developers"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "wasm-bindgen-macro-support",
+    "version": "0.2.128",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/main/crates/macro-support",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The wasm-bindgen Developers"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "wasm-bindgen-shared",
+    "version": "0.2.128",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/shared",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The wasm-bindgen Developers"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "wayland-backend",
+    "version": "0.3.17",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smithay/wayland-rs",
+    "license": "MIT",
+    "authors": [
+      "Elinor Berger <elinor@safaradeg.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE.txt"
+    ]
+  },
+  {
+    "name": "wayland-client",
+    "version": "0.31.15",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smithay/wayland-rs",
+    "license": "MIT",
+    "authors": [
+      "Elinor Berger <elinor@safaradeg.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE.txt"
+    ]
+  },
+  {
+    "name": "wayland-csd-frame",
+    "version": "0.3.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-windowing/wayland-csd-frame",
+    "license": "MIT",
+    "authors": [
+      "Kirill Chibisov <contact@kchibisov.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "wayland-cursor",
+    "version": "0.31.14",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smithay/wayland-rs",
+    "license": "MIT",
+    "authors": [
+      "Elinor Berger <elinor@safaradeg.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE.txt"
+    ]
+  },
+  {
+    "name": "wayland-protocols",
+    "version": "0.32.13",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smithay/wayland-rs",
+    "license": "MIT",
+    "authors": [
+      "Elinor Berger <elinor@safaradeg.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE.txt"
+    ]
+  },
+  {
+    "name": "wayland-protocols-plasma",
+    "version": "0.3.12",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smithay/wayland-rs",
+    "license": "MIT",
+    "authors": [
+      "Elinor Berger <elinor@safaradeg.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE.txt"
+    ]
+  },
+  {
+    "name": "wayland-protocols-wlr",
+    "version": "0.3.12",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smithay/wayland-rs",
+    "license": "MIT",
+    "authors": [
+      "Elinor Berger <elinor@safaradeg.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE.txt"
+    ]
+  },
+  {
+    "name": "wayland-scanner",
+    "version": "0.31.11",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smithay/wayland-rs",
+    "license": "MIT",
+    "authors": [
+      "Elinor Berger <elinor@safaradeg.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE.txt"
+    ]
+  },
+  {
+    "name": "wayland-sys",
+    "version": "0.31.11",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/smithay/wayland-rs",
+    "license": "MIT",
+    "authors": [
+      "Elinor Berger <elinor@safaradeg.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE.txt"
+    ]
+  },
+  {
+    "name": "webpki-roots",
+    "version": "1.0.9",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rustls/webpki-roots",
+    "license": "CDLA-Permissive-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "webview2-com-sys",
+    "version": "0.39.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/wravery/webview2-rs",
+    "license": "MIT",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "weezl",
+    "version": "0.1.12",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/image-rs/weezl",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "The image-rs Developers"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "widestring",
+    "version": "1.2.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/VoidStarKat/widestring-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "winapi",
+    "version": "0.3.9",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/retep998/winapi-rs",
+    "license": "MIT/Apache-2.0",
+    "authors": [
+      "Peter Atashian <retep998@gmail.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "winapi-util",
+    "version": "0.1.11",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/BurntSushi/winapi-util",
+    "license": "Unlicense OR MIT",
+    "authors": [
+      "Andrew Gallant <jamslam@gmail.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "COPYING",
+      "LICENSE-MIT",
+      "UNLICENSE"
+    ]
+  },
+  {
+    "name": "windows",
+    "version": "0.62.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "license-apache-2.0",
+      "license-mit"
+    ]
+  },
+  {
+    "name": "windows-collections",
+    "version": "0.3.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "license-apache-2.0",
+      "license-mit"
+    ]
+  },
+  {
+    "name": "windows-core",
+    "version": "0.62.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "license-apache-2.0",
+      "license-mit"
+    ]
+  },
+  {
+    "name": "windows-future",
+    "version": "0.3.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "license-apache-2.0",
+      "license-mit"
+    ]
+  },
+  {
+    "name": "windows-implement",
+    "version": "0.60.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "license-apache-2.0",
+      "license-mit"
+    ]
+  },
+  {
+    "name": "windows-interface",
+    "version": "0.59.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "license-apache-2.0",
+      "license-mit"
+    ]
+  },
+  {
+    "name": "windows-link",
+    "version": "0.2.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "license-apache-2.0",
+      "license-mit"
+    ]
+  },
+  {
+    "name": "windows-numerics",
+    "version": "0.3.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "license-apache-2.0",
+      "license-mit"
+    ]
+  },
+  {
+    "name": "windows-result",
+    "version": "0.4.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "license-apache-2.0",
+      "license-mit"
+    ]
+  },
+  {
+    "name": "windows-strings",
+    "version": "0.5.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "license-apache-2.0",
+      "license-mit"
+    ]
+  },
+  {
+    "name": "windows-sys",
+    "version": "0.52.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Microsoft"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "license-apache-2.0",
+      "license-mit"
+    ]
+  },
+  {
+    "name": "windows-sys",
+    "version": "0.59.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Microsoft"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "license-apache-2.0",
+      "license-mit"
+    ]
+  },
+  {
+    "name": "windows-sys",
+    "version": "0.61.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "license-apache-2.0",
+      "license-mit"
+    ]
+  },
+  {
+    "name": "windows-targets",
+    "version": "0.52.6",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Microsoft"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "license-apache-2.0",
+      "license-mit"
+    ]
+  },
+  {
+    "name": "windows-threading",
+    "version": "0.2.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "license-apache-2.0",
+      "license-mit"
+    ]
+  },
+  {
+    "name": "windows_x86_64_msvc",
+    "version": "0.52.6",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/microsoft/windows-rs",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Microsoft"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "license-apache-2.0",
+      "license-mit"
+    ]
+  },
+  {
+    "name": "winit",
+    "version": "0.30.13",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-windowing/winit",
+    "license": "Apache-2.0",
+    "authors": [
+      "The winit contributors",
+      "Pierre Krieger <pierre.krieger1708@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "winnow",
+    "version": "1.0.4",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/winnow-rs/winnow",
+    "license": "MIT",
+    "authors": [],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "winreg",
+    "version": "0.56.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/gentoo90/winreg-rs",
+    "license": "MIT",
+    "authors": [
+      "Igor Shaula <gentoo90@gmail.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "winres",
+    "version": "0.1.12",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/mxre/winres",
+    "license": "MIT",
+    "authors": [
+      "Max Resch <resch.max@gmail.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "writeable",
+    "version": "0.5.5",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "writeable",
+    "version": "0.6.4",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "x11-dl",
+    "version": "2.21.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/AltF02/x11-rs.git",
+    "license": "MIT",
+    "authors": [
+      "daggerbot <daggerbot@gmail.com>",
+      "Erle Pereira <erle@erlepereira.com>",
+      "AltF02 <contact@altf2.dev>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "x11rb",
+    "version": "0.13.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/psychon/x11rb",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Uli Schlachter <psychon@znc.in>",
+      "Eduardo Sánchez Muñoz <eduardosm-dev@e64.io>",
+      "notgull <jtnunley01@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "x11rb-protocol",
+    "version": "0.13.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/psychon/x11rb",
+    "license": "MIT OR Apache-2.0",
+    "authors": [
+      "Uli Schlachter <psychon@znc.in>",
+      "Eduardo Sánchez Muñoz <eduardosm-dev@e64.io>",
+      "notgull <jtnunley01@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "xcursor",
+    "version": "0.3.11",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/esposm03/xcursor-rs",
+    "license": "MIT",
+    "authors": [
+      "Samuele Esposito"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "xdialog",
+    "version": "3.1.9",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/velopack/xdialog",
+    "license": "MIT",
+    "authors": [
+      "Caelan Sayler <git@caesay.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "xkbcommon-dl",
+    "version": "0.4.2",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/rust-windowing/xkbcommon-dl",
+    "license": "MIT",
+    "authors": [
+      "Francesca Frangipane <francesca@comfysoft.net>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "xkeysym",
+    "version": "0.2.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/notgull/xkeysym",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "authors": [
+      "John Nunley <jtnunley01@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT",
+      "LICENSE-ZLIB"
+    ]
+  },
+  {
+    "name": "xml",
+    "version": "1.4.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/kornelski/xml-rs",
+    "license": "MIT",
+    "authors": [
+      "Vladimir Matveev <vmatveev@citrine.cc>",
+      "Kornel (https://github.com/kornelski)"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "y4m",
+    "version": "0.8.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/image-rs/y4m.git",
+    "license": "MIT",
+    "authors": [
+      "Kagami Hiiragi <kagami@genshiken.org>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "yazi",
+    "version": "0.2.1",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dfrg/yazi",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Chad Brokaw <cbrokaw@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "yoke",
+    "version": "0.7.5",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "Manish Goregaokar <manishsmail@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "yoke",
+    "version": "0.8.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "Manish Goregaokar <manishsmail@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "yoke-derive",
+    "version": "0.7.5",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "Manish Goregaokar <manishsmail@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "yoke-derive",
+    "version": "0.8.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "Manish Goregaokar <manishsmail@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "zbus",
+    "version": "5.19.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/z-galaxy/zbus/",
+    "license": "MIT",
+    "authors": [
+      "Zeeshan Ali Khan <zeeshanak@gnome.org>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "zbus_macros",
+    "version": "5.19.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/z-galaxy/zbus/",
+    "license": "MIT",
+    "authors": [
+      "Marc-André Lureau <marcandre.lureau@redhat.com>",
+      "Zeeshan Ali Khan <zeeshanak@gnome.org>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "zbus_names",
+    "version": "4.3.4",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/z-galaxy/zbus/",
+    "license": "MIT",
+    "authors": [
+      "Zeeshan Ali Khan <zeeshanak@gnome.org>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "zcheapstr",
+    "version": "1.1.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/z-galaxy/zcheapstr/",
+    "license": "MIT",
+    "authors": [
+      "Zeeshan Ali Khan <zeeshanak@gnome.org>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "zeno",
+    "version": "0.3.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dfrg/zeno",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "Chad Brokaw <cbrokaw@gmail.com>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "zerocopy",
+    "version": "0.8.57",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/google/zerocopy",
+    "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-BSD",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "zerocopy-derive",
+    "version": "0.8.57",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/google/zerocopy",
+    "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-BSD",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "zerofrom",
+    "version": "0.1.8",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "zerofrom-derive",
+    "version": "0.1.8",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "Manish Goregaokar <manishsmail@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "zeroize",
+    "version": "1.9.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/RustCrypto/utils",
+    "license": "Apache-2.0 OR MIT",
+    "authors": [
+      "The RustCrypto Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "zerotrie",
+    "version": "0.2.5",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "zerovec",
+    "version": "0.10.4",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "zerovec",
+    "version": "0.11.8",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "The ICU4X Project Developers"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "zerovec-derive",
+    "version": "0.10.4",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "Manish Goregaokar <manishsmail@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "zerovec-derive",
+    "version": "0.11.6",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/unicode-org/icu4x",
+    "license": "Unicode-3.0",
+    "authors": [
+      "Manish Goregaokar <manishsmail@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "zip",
+    "version": "8.6.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/zip-rs/zip2",
+    "license": "MIT",
+    "authors": [
+      "Mathijs van de Nes <git@mathijs.vd-nes.nl>",
+      "Marli Frost <marli@frost.red>",
+      "Ryan Levick <ryan.levick@gmail.com>",
+      "Chris Hennick <hennickc@amazon.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "zlib-rs",
+    "version": "0.6.8",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/trifectatechfoundation/zlib-rs",
+    "license": "Zlib",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "zmij",
+    "version": "1.0.23",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/dtolnay/zmij",
+    "license": "MIT",
+    "authors": [
+      "David Tolnay <dtolnay@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE-MIT"
+    ]
+  },
+  {
+    "name": "zopfli",
+    "version": "0.8.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/zopfli-rs/zopfli",
+    "license": "Apache-2.0",
+    "authors": [],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "COPYING"
+    ]
+  },
+  {
+    "name": "zstd",
+    "version": "0.14.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/gyscos/zstd-rs",
+    "license": "BSD-3-Clause",
+    "authors": [
+      "Alexandre Bury <alexandre.bury@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "zstd-safe",
+    "version": "8.0.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/gyscos/zstd-rs",
+    "license": "BSD-3-Clause",
+    "authors": [
+      "Alexandre Bury <alexandre.bury@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "zstd-sys",
+    "version": "2.1.0+zstd.1.5.7",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/gyscos/zstd-rs",
+    "license": "BSD-3-Clause",
+    "authors": [
+      "Alexandre Bury <alexandre.bury@gmail.com>"
+    ],
+    "platforms": [
+      "linux",
+      "windows"
+    ],
+    "files": [
+      "LICENSE",
+      "LICENSE.BSD-3-Clause"
+    ]
+  },
+  {
+    "name": "zune-core",
+    "version": "0.5.3",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/etemesi254/zune-image",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT",
+      "LICENSE-ZLIB"
+    ]
+  },
+  {
+    "name": "zune-inflate",
+    "version": "0.2.54",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": null,
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "authors": [],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-ZLIB",
+      "LICENSE.md"
+    ]
+  },
+  {
+    "name": "zune-jpeg",
+    "version": "0.5.15",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "authors": [
+      "caleb <etemesicaleb@gmail.com>"
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "files": [
+      "LICENSE-APACHE",
+      "LICENSE-MIT",
+      "LICENSE-ZLIB"
+    ]
+  },
+  {
+    "name": "zvariant",
+    "version": "5.15.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/z-galaxy/zbus/",
+    "license": "MIT",
+    "authors": [
+      "Zeeshan Ali Khan <zeeshanak@gnome.org>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "zvariant_derive",
+    "version": "5.15.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/z-galaxy/zbus/",
+    "license": "MIT",
+    "authors": [
+      "Zeeshan Ali Khan <zeeshanak@gnome.org>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  },
+  {
+    "name": "zvariant_utils",
+    "version": "4.2.0",
+    "source": "registry+https://github.com/rust-lang/crates.io-index",
+    "repository": "https://github.com/z-galaxy/zbus/",
+    "license": "MIT",
+    "authors": [
+      "Zeeshan Ali Khan <zeeshanak@gnome.org>",
+      "turbocooler <turbocooler@cocaine.ninja>"
+    ],
+    "platforms": [
+      "linux"
+    ],
+    "files": [
+      "LICENSE"
+    ]
+  }
+]

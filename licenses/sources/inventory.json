@@ -1,0 +1,85 @@
+[
+  {
+    "package": "option-ext-0.2.0",
+    "source": "sources/option-ext-0.2.0.crate",
+    "modified": false,
+    "sha256": "04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d"
+  },
+  {
+    "package": "symphonia-0.5.5",
+    "source": "sources/symphonia-0.5.5.crate",
+    "modified": false,
+    "sha256": "5773a4c030a19d9bfaa090f49746ff35c75dfddfa700df7a5939d5e076a57039"
+  },
+  {
+    "package": "symphonia-bundle-flac-0.5.5",
+    "source": "sources/symphonia-bundle-flac-0.5.5.crate",
+    "modified": false,
+    "sha256": "c91565e180aea25d9b80a910c546802526ffd0072d0b8974e3ebe59b686c9976"
+  },
+  {
+    "package": "symphonia-bundle-mp3-0.5.5",
+    "source": "sources/symphonia-bundle-mp3-0.5.5.crate",
+    "modified": false,
+    "sha256": "4872dd6bb56bf5eac799e3e957aa1981086c3e613b27e0ac23b176054f7c57ed"
+  },
+  {
+    "package": "symphonia-codec-aac-0.5.5",
+    "source": "sources/symphonia-codec-aac-0.5.5",
+    "modified": true
+  },
+  {
+    "package": "symphonia-codec-alac-0.5.5",
+    "source": "sources/symphonia-codec-alac-0.5.5.crate",
+    "modified": false,
+    "sha256": "8413fa754942ac16a73634c9dfd1500ed5c61430956b33728567f667fdd393ab"
+  },
+  {
+    "package": "symphonia-codec-pcm-0.5.5",
+    "source": "sources/symphonia-codec-pcm-0.5.5.crate",
+    "modified": false,
+    "sha256": "4e89d716c01541ad3ebe7c91ce4c8d38a7cf266a3f7b2f090b108fb0cb031d95"
+  },
+  {
+    "package": "symphonia-codec-vorbis-0.5.5",
+    "source": "sources/symphonia-codec-vorbis-0.5.5.crate",
+    "modified": false,
+    "sha256": "f025837c309cd69ffef572750b4a2257b59552c5399a5e49707cc5b1b85d1c73"
+  },
+  {
+    "package": "symphonia-core-0.5.5",
+    "source": "sources/symphonia-core-0.5.5.crate",
+    "modified": false,
+    "sha256": "ea00cc4f79b7f6bb7ff87eddc065a1066f3a43fe1875979056672c9ef948c2af"
+  },
+  {
+    "package": "symphonia-format-isomp4-0.5.5",
+    "source": "sources/symphonia-format-isomp4-0.5.5.crate",
+    "modified": false,
+    "sha256": "243739585d11f81daf8dac8d9f3d18cc7898f6c09a259675fc364b382c30e0a5"
+  },
+  {
+    "package": "symphonia-format-ogg-0.5.5",
+    "source": "sources/symphonia-format-ogg-0.5.5.crate",
+    "modified": false,
+    "sha256": "2b4955c67c1ed3aa8ae8428d04ca8397fbef6a19b2b051e73b5da8b1435639cb"
+  },
+  {
+    "package": "symphonia-format-riff-0.5.5",
+    "source": "sources/symphonia-format-riff-0.5.5.crate",
+    "modified": false,
+    "sha256": "c2d7c3df0e7d94efb68401d81906eae73c02b40d5ec1a141962c592d0f11a96f"
+  },
+  {
+    "package": "symphonia-metadata-0.5.5",
+    "source": "sources/symphonia-metadata-0.5.5.crate",
+    "modified": false,
+    "sha256": "36306ff42b9ffe6e5afc99d49e121e0bd62fe79b9db7b9681d48e29fa19e6b16"
+  },
+  {
+    "package": "symphonia-utils-xiph-0.5.5",
+    "source": "sources/symphonia-utils-xiph-0.5.5.crate",
+    "modified": false,
+    "sha256": "ee27c85ab799a338446b68eec77abf42e1a6f1bb490656e121c6e27bfbab9f16"
+  }
+]

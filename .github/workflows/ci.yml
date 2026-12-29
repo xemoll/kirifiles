@@ -1,0 +1,139 @@
+name: CI and releases
+"on":
+  pull_request:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_BUILD_JOBS: 2
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: 0
+  CARGO_PROFILE_TEST_DEBUG: 0
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: System dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends git build-essential pkg-config libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev libfreetype-dev libfontconfig1-dev squashfs-tools
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
+        with:
+          toolchain: 1.100.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+      - name: Tests
+        run: |
+          scripts/cargo-guard.sh test --locked -p rf-app -p rf-core -p rf-linux -p rf-settings -p rf-i18n -p rf-archive -p rf-convert -p rf-nearby -p rf-player -p rf-jxl -p rustdecoder -p rf-ui
+          scripts/cargo-guard.sh test --manifest-path vendor/velopack/Cargo.toml --lib private_cache_tests
+      - name: Translations and packaging checks
+        run: |
+          python3 scripts/i18n_source.py --check
+          python3 scripts/i18n_check.py
+          python3 scripts/test_emoji_data.py
+          python3 -m unittest discover -s packaging -p 'test_*.py'
+      - name: Release build
+        run: scripts/cargo-guard.sh build --release --locked -p rf-app --bin kirifiles
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with:
+          dotnet-version: 10.0.x
+      - name: Package AppImage and update feed
+        env:
+          KIRI_FILES_BINARY: target/release/kirifiles
+          KIRI_FILES_RELEASE_DIR: dist/releases
+        run: |
+          dotnet tool install --tool-path "$RUNNER_TEMP/vpk" vpk --version 1.2.161
+          VPK="$RUNNER_TEMP/vpk/vpk" packaging/linux/build-appimage.sh
+      - name: Package Debian and tar archive
+        env:
+          KIRI_FILES_BINARY: target/release/kirifiles
+        run: |
+          packaging/linux/build-deb.sh
+          cp target/linux-deb/*.deb dist/releases/
+          mkdir -p dist/KiriFiles
+          cp target/release/kirifiles packaging/linux/kirifiles.desktop crates/rf-app/assets/kirifiles.png LICENSE THIRD-PARTY-NOTICES.md README.md UPSTREAM.md PRIVACY.md SECURITY.md dist/KiriFiles/
+          cp -R licenses dist/KiriFiles/
+          tar -czf dist/releases/KiriFiles-linux-x86_64.tar.gz -C dist KiriFiles
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kirifiles-linux-x86_64
+          if-no-files-found: error
+          path: dist/releases/*
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca
+        with:
+          toolchain: 1.100.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+      - name: Tests
+        run: scripts/cargo-guard.cmd test --workspace --locked
+      - name: Release build
+        run: scripts/cargo-guard.cmd build --release --locked -p rf-app -p rf-dialog -p rf-shellguard -p rf-elevate -p rf-launcher
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with:
+          dotnet-version: 10.0.x
+      - name: Package Setup, portable ZIP and update feed
+        shell: pwsh
+        run: |
+          dotnet tool install --tool-path "$env:RUNNER_TEMP/vpk" vpk --version 1.2.161
+          ./packaging/windows/build-release.ps1 -OutputDirectory dist/releases -Vpk "$env:RUNNER_TEMP/vpk/vpk.exe"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kirifiles-windows-x86_64
+          if-no-files-found: error
+          path: dist/releases/*
+  reports:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.24.0
+          cache: npm
+          cache-dependency-path: services/reports/package-lock.json
+      - name: Receiver tests and dry run
+        working-directory: services/reports
+        run: |
+          npm ci
+          npm test
+          npx wrangler deploy --dry-run --outdir .build
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, windows, reports]
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: kirifiles-*
+          merge-multiple: true
+          path: release
+      - name: Publish verified packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)"
+          test "$TAG" = "v$VERSION"
+          python3 packaging/verify_release.py release linux "$VERSION"
+          python3 packaging/verify_release.py release win "$VERSION"
+          git archive --format=tar.gz --prefix=KiriFiles-source/ HEAD -o "release/KiriFiles-$VERSION-source.tar.gz"
+          (cd release && sha256sum * > SHA256SUMS)
+          gh release create "$TAG" release/* --verify-tag --title "Kiri Files $VERSION" --notes-file RELEASE_NOTES.md

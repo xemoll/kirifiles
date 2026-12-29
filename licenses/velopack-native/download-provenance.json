@@ -1,0 +1,50 @@
+[
+  {
+    "package": "fluent-langneg-0.13.1",
+    "file": "LICENSE-APACHE",
+    "url": "https://raw.githubusercontent.com/projectfluent/fluent-langneg-rs/7fdc590466ea63ca2367ac10fb1b881fe561f1a8/LICENSE-APACHE",
+    "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+  },
+  {
+    "package": "fluent-langneg-0.13.1",
+    "file": "LICENSE-MIT",
+    "url": "https://raw.githubusercontent.com/projectfluent/fluent-langneg-rs/7fdc590466ea63ca2367ac10fb1b881fe561f1a8/LICENSE-MIT",
+    "sha256": "016fcc02048817d628b04b140c54db290fd9d29a5e8a55b77871194e810716ac"
+  },
+  {
+    "package": "fluent-langneg-0.14.2",
+    "file": "LICENSE-APACHE",
+    "url": "https://raw.githubusercontent.com/projectfluent/fluent-langneg-rs/a161fed4c028436d5584ccadf77c799a65c16232/LICENSE-APACHE",
+    "sha256": "5db2b182453ff32ed40f7da63589c9667a3f8bd8b16b1471b152caae56f77e45"
+  },
+  {
+    "package": "fluent-langneg-0.14.2",
+    "file": "LICENSE-MIT",
+    "url": "https://raw.githubusercontent.com/projectfluent/fluent-langneg-rs/a161fed4c028436d5584ccadf77c799a65c16232/LICENSE-MIT",
+    "sha256": "016fcc02048817d628b04b140c54db290fd9d29a5e8a55b77871194e810716ac"
+  },
+  {
+    "package": "lyon_geom-1.0.19",
+    "file": "LICENSE-APACHE",
+    "url": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-APACHE",
+    "sha256": "216486f29671a4262efe32af6d84a75bef398127f8c5f369b5c8305983887a06"
+  },
+  {
+    "package": "lyon_geom-1.0.19",
+    "file": "LICENSE-MIT",
+    "url": "https://raw.githubusercontent.com/nical/lyon/56219c95c658d4f39de7b190d98e57d5773ba241/LICENSE-MIT",
+    "sha256": "80f275e90d799911ed3830a7f242a2ef5a4ade2092fe0aa07bfb2d2cf2f2b95e"
+  },
+  {
+    "package": "pulp-wasm-simd-flag-0.1.1",
+    "file": "LICENSE",
+    "url": "https://raw.githubusercontent.com/sarah-quinones/pulp/5eb07fd7b68edf0a5e19f71737d315f72a510295/LICENSE",
+    "sha256": "d64f878c89bd5f1e5ada7e4aad57690b122727cf5229b7b87ea1980c188da1d9"
+  },
+  {
+    "package": "webview2-com-sys-0.39.1",
+    "file": "LICENSE",
+    "url": "https://raw.githubusercontent.com/wravery/webview2-rs/edc2caf886175ccaebe86078c9cfe1ae2a187328/LICENSE",
+    "sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73"
+  }
+]

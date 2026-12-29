@@ -1,0 +1,19 @@
+{
+  "velopack_version": "1.2.161",
+  "source_revision": "92d6a1c",
+  "package_sha256": "2b56ce117f803fc70c103cb423bd040e395e40370f6ff6e10818e9ff9c26a323",
+  "binaries": {
+    "UpdateNix_x64": {
+      "sha256": "ed6562046b7497aec0ea8f3cede091c580b64ebd7d5716255dd3834f9540481d",
+      "bytes": 10395824
+    },
+    "update_x64.exe": {
+      "sha256": "acefb4a2cb46cc77ed3c2364db17f8bd2a25e2197cfeae56cd85e88a7ac21ac5",
+      "bytes": 5208576
+    },
+    "stub_x64.exe": {
+      "sha256": "405517cdd4fb8d106ada4ce1fd834b583b46c3a3e2a9da12b2d3c4b6d69999b5",
+      "bytes": 465920
+    }
+  }
+}

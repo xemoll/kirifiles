@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Kiri Files
+Comment=Browse, organize and preview your files
+Exec=kirifiles %U
+Icon=kirifiles
+Terminal=false
+Categories=System;FileTools;FileManager;
+MimeType=inode/directory;
+Keywords=file;manager;explorer;files;
+StartupNotify=true
+StartupWMClass=kirifiles
+Name[ru]=Kiri Files
+Comment[ru]=Файлы, вкладки, две панели и быстрый просмотр

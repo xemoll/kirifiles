@@ -1,0 +1,14 @@
+{
+  "name": "kirifiles-private-reports",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node worker.test.mjs",
+    "deploy": "wrangler deploy",
+    "check": "wrangler deploy --dry-run --outdir .build"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}
