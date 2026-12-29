@@ -32,8 +32,8 @@ cp "$APPDIR/kirifiles.png" "$APPDIR/usr/share/icons/hicolor/256x256/apps/kirifil
 install -m 644 crates/rf-app/assets/kirifiles.svg "$APPDIR/usr/share/icons/hicolor/scalable/apps/kirifiles.svg"
 install -m 644 packaging/linux/kirifiles.desktop "$APPDIR/kirifiles.desktop"
 cp "$APPDIR/kirifiles.desktop" "$APPDIR/usr/share/applications/kirifiles.desktop"
-install -m 644 packaging/linux/copyright LICENSE README.md UPSTREAM.md PRIVACY.md SECURITY.md THIRD-PARTY-NOTICES.md "$APPDIR/usr/share/doc/kirifiles/"
-cp -R licenses "$APPDIR/usr/share/doc/kirifiles/"
+install -m 644 packaging/linux/copyright LICENSE README.md UPSTREAM.md PRIVACY.md SECURITY.md CONTRIBUTING.md THIRD-PARTY-NOTICES.md "$APPDIR/usr/share/doc/kirifiles/"
+cp -R licenses docs "$APPDIR/usr/share/doc/kirifiles/"
 cat > "$APPDIR/AppRun" <<'EOF'
 #!/bin/sh
 HERE="$(dirname "$(readlink -f "$0")")"

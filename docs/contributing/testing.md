@@ -33,23 +33,15 @@ Read an ignored test before selecting it. [`open_100k`](../../crates/rf-app/src/
 
 ### Wider checks
 
-On Windows, run `.\scripts\cargo-guard.cmd test -p rf-app -p rf-win -p rf-core` for a change across those crates. [CI](../../.github/workflows/ci.yml) runs these broader commands through Cargo. With a shared machine use the guard as shown.
+The [build guide](../building.md) lists the supported Linux and Windows commands. [CI](../../.github/workflows/ci.yml) runs the platform test suites, release builds, translation checks and package checks. The reports service has a separate Node test job.
+
+On Windows, run the complete workspace before submitting shared changes.
 
 ```powershell
-.\scripts\cargo-guard.cmd test --workspace
-.\scripts\cargo-guard.cmd build --release -p rf-app -p rf-dialog
-.\scripts\cargo-guard.cmd build --release --locked --target aarch64-pc-windows-msvc -p rf-app -p rf-dialog -p rf-shellguard -p rf-elevate -p rf-launcher
+.\scripts\cargo-guard.cmd test --workspace --locked
 ```
 
-The ARM64 job cross-compiles with the target installed and clang available. It does not run ARM64 tests. CI also checks dependency advisories, licences, sources and bans. On Linux use the development packages listed in the Linux app job and run the corresponding checks there.
-
-```sh
-scripts/cargo-guard.sh check --locked -p rf-linux --target x86_64-unknown-linux-gnu
-scripts/cargo-guard.sh test --locked -p rf-linux --target x86_64-unknown-linux-gnu
-scripts/cargo-guard.sh check --locked -p rf-app --target x86_64-unknown-linux-gnu
-```
-
-The last job is advisory. Report a failure even if CI remains green. For shared changes check [the Mac bridge](architecture.md#check-other-platforms) separately.
+Linux uses the package list in the build guide because the workspace includes Windows-only components. macOS code is retained from upstream and is outside the published Kiri Files builds.
 
 ## Start a test copy
 
@@ -61,13 +53,13 @@ $root = Join-Path $env:TEMP "rf-test-$tag"
 $cfg = Join-Path $root 'settings'
 $files = Join-Path $root 'files'
 New-Item -ItemType Directory -Path $cfg,$files -Force | Out-Null
-$env:RUSTYFILES_CONFIG_DIR = $cfg
-$env:RUSTYFILES_MULTI_INSTANCE = '1'
-$env:RUSTYFILES_LOOK_INSTANCE = $tag
-$env:RUSTYFILES_NO_DOCK = '1'
-$env:RUSTYFILES_MUTE = '1'
+$env:KIRI_FILES_CONFIG_DIR = $cfg
+$env:KIRI_FILES_MULTI_INSTANCE = '1'
+$env:KIRI_FILES_LOOK_INSTANCE = $tag
+$env:KIRI_FILES_NO_DOCK = '1'
+$env:KIRI_FILES_MUTE = '1'
 $files
-.\scripts\cargo-guard.cmd run -p rf-app --bin rustyfiles -- "$files"
+.\scripts\cargo-guard.cmd run -p rf-app --bin kirifiles -- "$files"
 ```
 
 For release measurements use `run --release` in the last line. To open the add-on store instead, replace `"$files"` after `--` with `--settings=addons`. Close the test copy and use a fresh shell for normal work.
@@ -80,39 +72,39 @@ Set only the controls needed for the run. Many flags check presence, so a value 
 
 | Variable | What changes |
 |---|---|
-| `RUSTYFILES_CONFIG_DIR` | A nonempty folder redirects [settings and local data](../../crates/rf-settings/src/lib.rs). Ordinary app update checks are skipped. Installed test add-ons still have their own checks. |
-| `RUSTYFILES_MULTI_INSTANCE=1` | Skips normal forwarding and automatic DirectLook startup. Extra instances normally skip indexing. |
-| `RUSTYFILES_INSTANCE` | A unique suffix gives launches their own [single-instance group](../../crates/rf-win/src/single_instance.rs). For handover tests omit `RUSTYFILES_MULTI_INSTANCE` and reuse the same suffix and configuration in both launches. |
-| `RUSTYFILES_LOOK_INSTANCE` | Separate suffix for [DirectLook](../../crates/rf-app/src/look/ipc.rs). `RUSTYFILES_MUTE=1` mutes playback for tests. |
-| `RUSTYFILES_NO_DOCK=1` | Keeps this file manager from starting or stopping a Dock. |
-| `RUSTYFILES_INDEX=1`, `RUSTYFILES_INDEX_ROOTS`, `RUSTYFILES_NO_INDEX=1` | Allow the indexer in an extra instance, restrict it to semicolon-separated scratch roots, or suppress it. The [normal settings](../../crates/rf-app/src/settings.rs) still apply. |
-| `RUSTYFILES_ADDONS_MANIFEST`, `RUSTYFILES_THEMES_MANIFEST` | Supply a local catalogue path. Referenced pictures and downloads may still use the network. |
-| `RUSTYFILES_FAKE_UPDATE=1` or `important`, `RUSTYFILES_WHATS_NEW_VERSION` | Simulate an [update](../../crates/rf-app/src/installer.rs) or select a version for [What's new](../../crates/rf-app/src/whats_new.rs) in a test configuration. |
-| `RUSTYFILES_RENDERER` | Compare `auto`, `gpu` and `cpu`. `RUSTYFILES_FAST_START` accepts `1` or `0` to pin the startup choice. |
-| `RUSTYFILES_GLASS=1`, `RUSTYFILES_NO_BACKDROP=1` | Request glass for a run or simulate missing system backdrops. Try them separately. |
-| `RUST_LOG`, `RUSTYFILES_TRACE_START`, `RUSTYFILES_TRACE_LIVE`, `RUSTYFILES_TRACE_STALL`, `RUSTYFILES_GPU_LOG`, `RUSTYFILES_GLASS_STATS` | [Time startup, lists and stalls or sample GPU use](performance-and-memory.md). |
-| `RUSTYFILES_TRACE_HANDOVER=1`, `RUSTYFILES_TRACE_OPEN=1` | Trace [handover](../../crates/rf-win/src/handover.rs) or [desktop open](../../crates/rf-app/src/shell/desktop/open.rs) in both processes. |
-| `RUSTYFILES_PREVIEW_TRACE=1`, `RUSTYFILES_LOOK_TRACE=1`, `RUSTYFILES_NO_PREFETCH=1` | Write `preview-trace.log` in the test config, time DirectLook on stderr or disable JPEG preview prefetch. |
-| `RUSTYFILES_RUSTDECODER=1`, `RUSTYFILES_VIDEO_TRACE=1` | Try the DirectLook decoder route or log completed video thumbnails to stderr. |
-| `RUSTYFILES_VIDEO_HELPERS`, `RUSTYFILES_VIDEO_PRIORITY`, `RUSTYFILES_VIDEO_GPU` | Compare 1–4 [thumbnail helpers](../../crates/rf-app/src/video_thumb.rs), CPU priority `normal` or `background`, or GPU priority `normal`. |
-| `RUSTYFILES_GLASS_BG_FPS`, `RUSTYFILES_GLASS_MAX_FPS` | Compare [background glass rates](../../crates/rf-glass/src/rest.rs) or override the [capture session rate](../../crates/rf-glass/src/wgc.rs). Zero disables the background rate rules for the first option. |
+| `KIRI_FILES_CONFIG_DIR` | A nonempty folder redirects [settings and local data](../../crates/rf-settings/src/lib.rs). Ordinary app update checks are skipped. Installed test add-ons still have their own checks. |
+| `KIRI_FILES_MULTI_INSTANCE=1` | Skips normal forwarding and automatic KiriLook startup. Extra instances normally skip indexing. |
+| `KIRI_FILES_INSTANCE` | A unique suffix gives launches their own [single-instance group](../../crates/rf-win/src/single_instance.rs). For handover tests omit `KIRI_FILES_MULTI_INSTANCE` and reuse the same suffix and configuration in both launches. |
+| `KIRI_FILES_LOOK_INSTANCE` | Separate suffix for [KiriLook](../../crates/rf-app/src/look/ipc.rs). `KIRI_FILES_MUTE=1` mutes playback for tests. |
+| `KIRI_FILES_NO_DOCK=1` | Keeps this file manager from starting or stopping a Dock. |
+| `KIRI_FILES_INDEX=1`, `KIRI_FILES_INDEX_ROOTS`, `KIRI_FILES_NO_INDEX=1` | Allow the indexer in an extra instance, restrict it to semicolon-separated scratch roots, or suppress it. The [normal settings](../../crates/rf-app/src/settings.rs) still apply. |
+| `KIRI_FILES_ADDONS_MANIFEST`, `KIRI_FILES_THEMES_MANIFEST` | Supply a local catalogue path. Referenced pictures and downloads may still use the network. |
+| `KIRI_FILES_FAKE_UPDATE=1` or `important`, `KIRI_FILES_WHATS_NEW_VERSION` | Simulate an [update](../../crates/rf-app/src/installer.rs) or select a version for [What's new](../../crates/rf-app/src/whats_new.rs) in a test configuration. |
+| `KIRI_FILES_RENDERER` | Compare `auto`, `gpu` and `cpu`. `KIRI_FILES_FAST_START` accepts `1` or `0` to pin the startup choice. |
+| `KIRI_FILES_GLASS=1`, `KIRI_FILES_NO_BACKDROP=1` | Request glass for a run or simulate missing system backdrops. Try them separately. |
+| `RUST_LOG`, `KIRI_FILES_TRACE_START`, `KIRI_FILES_TRACE_LIVE`, `KIRI_FILES_TRACE_STALL`, `KIRI_FILES_GPU_LOG`, `KIRI_FILES_GLASS_STATS` | [Time startup, lists and stalls or sample GPU use](performance-and-memory.md). |
+| `KIRI_FILES_TRACE_HANDOVER=1`, `KIRI_FILES_TRACE_OPEN=1` | Trace [handover](../../crates/rf-win/src/handover.rs) or [desktop open](../../crates/rf-app/src/shell/desktop/open.rs) in both processes. |
+| `KIRI_FILES_PREVIEW_TRACE=1`, `KIRI_FILES_LOOK_TRACE=1`, `KIRI_FILES_NO_PREFETCH=1` | Write `preview-trace.log` in the test config, time KiriLook on stderr or disable JPEG preview prefetch. |
+| `KIRI_FILES_RUSTDECODER=1`, `KIRI_FILES_VIDEO_TRACE=1` | Try the KiriLook decoder route or log completed video thumbnails to stderr. |
+| `KIRI_FILES_VIDEO_HELPERS`, `KIRI_FILES_VIDEO_PRIORITY`, `KIRI_FILES_VIDEO_GPU` | Compare 1–4 [thumbnail helpers](../../crates/rf-app/src/video_thumb.rs), CPU priority `normal` or `background`, or GPU priority `normal`. |
+| `KIRI_FILES_GLASS_BG_FPS`, `KIRI_FILES_GLASS_MAX_FPS` | Compare [background glass rates](../../crates/rf-glass/src/rest.rs) or override the [capture session rate](../../crates/rf-glass/src/wgc.rs). Zero disables the background rate rules for the first option. |
 
 ### Specialised controls
 
 Use fakes first. These controls affect individual parts. A fake tray does not make the rest of a live shell safe.
 
-- [Desktop cover](../../crates/rf-app/src/shell/cover.rs) uses `RUSTYFILES_DESKTOP_DIR` for a scratch desktop. Leave `RUSTYFILES_COVER_REAL_DESKTOP` unset. `RUSTYFILES_SWITCHER_DRY_CLOSE=1` suppresses real close requests in the switcher.
-- [Tray source](../../crates/rf-app/src/dock/tray_source.rs) takes `RUSTYFILES_TRAY_FAKE=1` and `RUSTYFILES_TRAY_FAKE_FOCUS_MS` for a delayed focus request. [Notifications](../../crates/rf-win/src/toasts/mod.rs) take `RUSTYFILES_TOASTS_FAKE` with `many`, `arriving`, `empty`, `denied` or `notasked`. `RUSTYFILES_TOASTS_REMOVE=0` disables removal.
-- `RUSTYFILES_EJECT_FAKE=1` exercises simulated eject paths. `RUSTYFILES_DOCK_LANG=ENG` substitutes a keyboard label. `RUSTYFILES_CC_WITHOUT` takes comma-separated `media`, `sound`, `brightness`, `wifi`, `bluetooth` or `network` for missing [control centre](../../crates/rf-app/src/dock/control_centre.rs) parts.
-- `RUSTYFILES_DOCK_SHADOW=1`, `RUSTYFILES_PREVIEW_RIM` (1–44) and `RUSTYFILES_PREVIEW_THUMB_ORIGIN=0` compare island shadows and [preview geometry](../../crates/rf-app/src/dock/hover_preview.rs).
-- `RUSTYFILES_KEYS_LOG_ONLY=1` logs decisions without swallowing keys. [Tray host](../../crates/rf-app/src/shell/trayhost.rs) probes include `RUSTYFILES_TRAY_LOG_ONLY`, `RUSTYFILES_TRAY_NO_START_BROADCAST`, `RUSTYFILES_TRAY_RECT_PACKING`, `RUSTYFILES_TRAY_VISIBLE` and `RUSTYFILES_TRAY_ANSWER_AS_EXPLORER`. Log-only mode can still create a window or hook. [Shell controls](../../crates/rf-app/src/shell/live.rs) `RUSTYFILES_SET_WORKAREA=0` and `RUSTYFILES_KEEP_MINIMIZED=1` leave those behaviours alone.
-- `RUSTYFILES_QUICK_SEARCH_NOACTIVATE` shows search without taking foreground. Leave integration overrides `RUSTYFILES_QUICK_HOTKEY`, `RUSTYFILES_STATE_API` and Linux `RUSTYFILES_DBUS_FILEMANAGER1` unset for ordinary tests. `RUSTYFILES_WINDOWS_DIALOG` and `RUSTYFILES_DIALOG_OFF` are read by the [dialog DLL](../../crates/rf-dialog/src/lib.rs). `RUSTYFILES_TRY_PART` is a debug preview input for [hyperdownload](../../crates/rf-app/src/hyperdownload.rs).
+- [Desktop cover](../../crates/rf-app/src/shell/cover.rs) uses `KIRI_FILES_DESKTOP_DIR` for a scratch desktop. Leave `KIRI_FILES_COVER_REAL_DESKTOP` unset. `KIRI_FILES_SWITCHER_DRY_CLOSE=1` suppresses real close requests in the switcher.
+- [Tray source](../../crates/rf-app/src/dock/tray_source.rs) takes `KIRI_FILES_TRAY_FAKE=1` and `KIRI_FILES_TRAY_FAKE_FOCUS_MS` for a delayed focus request. [Notifications](../../crates/rf-win/src/toasts/mod.rs) take `KIRI_FILES_TOASTS_FAKE` with `many`, `arriving`, `empty`, `denied` or `notasked`. `KIRI_FILES_TOASTS_REMOVE=0` disables removal.
+- `KIRI_FILES_EJECT_FAKE=1` exercises simulated eject paths. `KIRI_FILES_DOCK_LANG=ENG` substitutes a keyboard label. `KIRI_FILES_CC_WITHOUT` takes comma-separated `media`, `sound`, `brightness`, `wifi`, `bluetooth` or `network` for missing [control centre](../../crates/rf-app/src/dock/control_centre.rs) parts.
+- `KIRI_FILES_DOCK_SHADOW=1`, `KIRI_FILES_PREVIEW_RIM` (1–44) and `KIRI_FILES_PREVIEW_THUMB_ORIGIN=0` compare island shadows and [preview geometry](../../crates/rf-app/src/dock/hover_preview.rs).
+- `KIRI_FILES_KEYS_LOG_ONLY=1` logs decisions without swallowing keys. [Tray host](../../crates/rf-app/src/shell/trayhost.rs) probes include `KIRI_FILES_TRAY_LOG_ONLY`, `KIRI_FILES_TRAY_NO_START_BROADCAST`, `KIRI_FILES_TRAY_RECT_PACKING`, `KIRI_FILES_TRAY_VISIBLE` and `KIRI_FILES_TRAY_ANSWER_AS_EXPLORER`. Log-only mode can still create a window or hook. [Shell controls](../../crates/rf-app/src/shell/live.rs) `KIRI_FILES_SET_WORKAREA=0` and `KIRI_FILES_KEEP_MINIMIZED=1` leave those behaviours alone.
+- `KIRI_FILES_QUICK_SEARCH_NOACTIVATE` shows search without taking foreground. Leave integration overrides `KIRI_FILES_QUICK_HOTKEY`, `KIRI_FILES_STATE_API` and Linux `KIRI_FILES_DBUS_FILEMANAGER1` unset for ordinary tests. `KIRI_FILES_WINDOWS_DIALOG` and `KIRI_FILES_DIALOG_OFF` are read by the [dialog DLL](../../crates/rf-dialog/src/lib.rs). `KIRI_FILES_TRY_PART` is a debug preview input for [hyperdownload](../../crates/rf-app/src/hyperdownload.rs).
 
 ### Names to leave alone
 
-The app supplies `RUSTYFILES_LOOK` to [add-ons](../addons/look.md). `RUSTYFILES_AFTER_EXIT`, `RUSTYFILES_ISLAND_SELECT` and `RUSTYFILES_SHELL_READY_EVENT` carry restart, selection and shell readiness messages. Leave these to the caller.
+The app supplies `KIRI_FILES_LOOK` to [add-ons](../addons/look.md). `KIRI_FILES_AFTER_EXIT`, `KIRI_FILES_ISLAND_SELECT` and `KIRI_FILES_SHELL_READY_EVENT` carry restart, selection and shell readiness messages. Leave these to the caller.
 
-The PDF and internet shortcut tests set `RUSTYFILES_PDF_END_TEST` and `RUSTYFILES_URL_TEST_READER` for their own children. `RUSTYFILES_BUILT`, `RUSTYFILES_COMMIT` and `RUSTYFILES_STAMP_BUILD` belong to the build. None of these selects a test configuration.
+The PDF and internet shortcut tests set `KIRI_FILES_PDF_END_TEST` and `KIRI_FILES_URL_TEST_READER` for their own children. `KIRI_FILES_BUILT`, `KIRI_FILES_COMMIT` and `KIRI_FILES_STAMP_BUILD` belong to the build. None of these selects a test configuration.
 
 ## Try the real window
 

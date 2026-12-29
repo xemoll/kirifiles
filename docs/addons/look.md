@@ -1,10 +1,10 @@
 # Following look.json
 
-[Making an add-on](../addons.md) explains when your program starts. Use the [appearance file](../../crates/rf-app/src/addon_look.rs) for windows. Leave rustyfiles' private settings file alone.
+[Making an add-on](../addons.md) explains when your program starts. Use the [appearance file](../../crates/rf-app/src/addon_look.rs) for windows. Leave Kiri Files' private settings file alone.
 
 ## Find and follow the file
 
-1. Read the path in `RUSTYFILES_LOOK`. For a direct start, go up two directories from the executable's directory. From `<root>/<id>/<version>/<id>.exe` that gives `<root>/look.json`. Resolve assets relative to the executable, never the caller's working directory.
+1. Read the path in `KIRI_FILES_LOOK`. For a direct start, go up two directories from the executable's directory. From `<root>/<id>/<version>/<id>.exe` that gives `<root>/look.json`. Resolve assets relative to the executable, never the caller's working directory.
 2. Read a snapshot before drawing if available. The main process writes in the background. The file can arrive after launch. With no usable snapshot, use the launch preferences or system appearance and a readable fallback font.
 3. Watch the containing directory for replacement of `look.json`, or check its modification time occasionally. The writer creates `look.json.tmp` and renames it. Reopen by name after a change. Parse off the window thread, keep the last good snapshot on failure and apply a complete change together.
 4. Reapply colours and materials to open windows. Remeasure text after font, scale or language changes. Drop the watch when the last consumer goes away.
@@ -47,7 +47,7 @@ These values illustrate the shape. Use the actual file for colours.
 | `theme_setting` | Preference including `system`. Use `theme` for the current drawing. |
 | `language` | Resolved interface code. Follow it when supported, otherwise use English. The launch argument can still say `system`. |
 | `accent` | Resolved accent, also in `colors.accent`. Use it for the primary action and selection marker. |
-| `font` | Interface family name. Fall back if empty or unavailable. A font loaded privately in rustyfiles may be unavailable in your process. |
+| `font` | Interface family name. Fall back if empty or unavailable. A font loaded privately in Kiri Files may be unavailable in your process. |
 | `text_percent` | Stored size percentage. Multiply the base text size by this value divided by 100. The picker offers 87, 93, 100, 112 and 125. A theme folder's own size can override the host's drawing without changing this exported field. |
 | `material` | `mica`, `mica_alt`, `acrylic`, `solid` or `glass`. Follow the value supplied. System materials and GPU glass have different availability checks. |
 | `glass` | Object only for `glass`, otherwise `null`. See the five controls below. |
@@ -61,7 +61,7 @@ Use `accent_text` on `accent`. Use `hover` and `pressed` for interaction, `selec
 
 ## HyperGlass
 
-Use [rf-glass](../../crates/rf-glass/src/lib.rs) on Windows. It can be a standalone Git dependency pinned to a rustyfiles commit. Use the same four 0–100 values, as floats, in `rf_glass::LookParams`. `frost` controls blur, `tint` applies the theme tone, `refraction` bends the edges and `saturation` changes colour strength. `set_look` affects every attached window in your process.
+Use [rf-glass](../../crates/rf-glass/src/lib.rs) on Windows. It can be a standalone Git dependency pinned to a Kiri Files commit. Use the same four 0–100 values, as floats, in `rf_glass::LookParams`. `frost` controls blur, `tint` applies the theme tone, `refraction` bends the edges and `saturation` changes colour strength. `set_look` affects every attached window in your process.
 
 ```rust
 fn start_glass(hwnd: isize, dark: bool, params: rf_glass::LookParams) -> bool {

@@ -23,8 +23,29 @@ class ReleaseTests(unittest.TestCase):
             'SHA256': hashlib.sha256(self.package.read_bytes()).hexdigest(),
         }
 
-    def write_feed(self):
-        (self.root / 'releases.linux.json').write_text(json.dumps({'Assets': [self.asset]}))
+    def write_feed(self, channel='linux'):
+        (self.root / f'releases.{channel}.json').write_text(json.dumps({'Assets': [self.asset]}))
+
+    def windows_package(self, with_docs):
+        files = ['kirifiles.exe', 'kirilook.exe', 'kirifiles_dialog.dll', 'LICENSE', 'PRIVACY.md', 'README.md']
+        if with_docs:
+            files += ['docs/installation.md', 'docs/updates.md', 'docs/screenshots/kirifiles.svg', 'docs/screenshots/preview-linux.png']
+        with zipfile.ZipFile(self.package, 'w') as package:
+            package.writestr('kirifiles.nuspec', '<package/>')
+            for name in files:
+                package.writestr('lib/app/' + name, b'test payload')
+        self.asset['Size'] = self.package.stat().st_size
+        self.asset['SHA256'] = hashlib.sha256(self.package.read_bytes()).hexdigest()
+        self.write_feed('win')
+
+    def test_windows_package_includes_readme_dependencies(self):
+        self.windows_package(True)
+        verify(self.root, 'win', '1.3.5')
+
+    def test_windows_package_without_user_guide_is_rejected(self):
+        self.windows_package(False)
+        with self.assertRaisesRegex(AssertionError, 'docs/installation.md'):
+            verify(self.root, 'win', '1.3.5')
 
     def test_complete_package_is_accepted(self):
         self.write_feed()

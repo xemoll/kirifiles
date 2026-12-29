@@ -1,39 +1,42 @@
-name: Bug report
-description: Something doesn't work or looks wrong
+name: Ошибка
+description: Сообщить о проблеме в Kiri Files
 labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: Thanks for taking the time! A screenshot and the steps to make it happen help the most.
+      value: |
+        Для уязвимостей используйте приватную форму в разделе Security.
+        Перед публикацией удалите личные данные из журналов и скриншотов.
   - type: textarea
     id: what
     attributes:
-      label: What happened?
-      description: What did you expect, and what did Kiri Files do instead?
+      label: Что произошло
+      description: Ожидаемый результат и фактическое поведение.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Steps to reproduce
-      placeholder: |
-        1. Open a folder with …
-        2. Press …
-        3. …
+      label: Как воспроизвести
+      description: Последовательность действий и небольшой пример на временных файлах.
+    validations:
+      required: true
   - type: input
     id: version
     attributes:
-      label: Kiri Files version
-      description: Settings → About shows the version and build.
+      label: Версия Kiri Files
+      description: Версия указана в настройках приложения.
     validations:
       required: true
   - type: input
     id: platform
     attributes:
-      label: Operating system and desktop
-      placeholder: Windows 11 24H2, or Ubuntu 24.04 with GNOME on Wayland
+      label: Система и окружение
+      placeholder: Windows 11 24H2 или Ubuntu 24.04, GNOME, Wayland
+    validations:
+      required: true
   - type: textarea
-    id: log
+    id: evidence
     attributes:
-      label: Log or screenshot
-      description: Settings → About → "Open log and settings folder" has the log. Paste the relevant lines or attach a screenshot.
+      label: Скриншот или выдержка из журнала
+      description: Проверьте текст на личные пути и секреты. Полный приватный отчёт можно подготовить в разделе диагностики приложения.

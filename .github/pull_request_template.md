@@ -1,13 +1,11 @@
-<!-- One change per pull request. Written with an AI tool? It should have read AGENTS.md first. -->
+## Изменение
 
-**What was wrong and why** (link the issue)
+Что исправлено или добавлено. Ссылка на Issue, если он есть.
 
-**What this changes**
+## Проверка
 
-**How I tried it** (operating system, desktop, steps and relevant test commands, with a screenshot for interface changes)
+Система, команды тестов и результат. Для интерфейса приложите скриншот, для производительности — измерения до и после.
 
-**Leak check** (for long-lived resources, give the [counts](../docs/contributing/performance-and-memory.md) before, after N rounds and after rest)
+## Ограничения
 
-**What I did not try**
-
-**For the update notes** (one line for a user-visible change, following the [guide](../docs/release-notes.md))
+Что осталось непроверенным и на какие сценарии влияет изменение.

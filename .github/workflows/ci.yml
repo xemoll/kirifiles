@@ -30,7 +30,7 @@ jobs:
       - name: Tests
         run: |
           scripts/cargo-guard.sh test --locked -p rf-app -p rf-core -p rf-linux -p rf-settings -p rf-i18n -p rf-archive -p rf-convert -p rf-nearby -p rf-player -p rf-jxl -p rustdecoder -p rf-ui
-          scripts/cargo-guard.sh test --manifest-path vendor/velopack/Cargo.toml --lib private_cache_tests
+          scripts/cargo-guard.sh test --locked --manifest-path vendor/velopack/Cargo.toml --lib private_cache_tests
       - name: Translations and packaging checks
         run: |
           python3 scripts/i18n_source.py --check
@@ -56,8 +56,8 @@ jobs:
           packaging/linux/build-deb.sh
           cp target/linux-deb/*.deb dist/releases/
           mkdir -p dist/KiriFiles
-          cp target/release/kirifiles packaging/linux/kirifiles.desktop crates/rf-app/assets/kirifiles.png LICENSE THIRD-PARTY-NOTICES.md README.md UPSTREAM.md PRIVACY.md SECURITY.md dist/KiriFiles/
-          cp -R licenses dist/KiriFiles/
+          cp target/release/kirifiles packaging/linux/kirifiles.desktop crates/rf-app/assets/kirifiles.png LICENSE THIRD-PARTY-NOTICES.md README.md UPSTREAM.md PRIVACY.md SECURITY.md CONTRIBUTING.md dist/KiriFiles/
+          cp -R licenses docs dist/KiriFiles/
           tar -czf dist/releases/KiriFiles-linux-x86_64.tar.gz -C dist KiriFiles
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

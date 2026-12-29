@@ -74,7 +74,7 @@ window and starts nothing.
 
 ## Wallpaper Engine at sign-in
 
-With rustyfiles as the shell and its live wallpaper host running, enabled
+With Kiri Files as the shell and its live wallpaper host running, enabled
 `wallpaper32.exe` and `wallpaper64.exe` startup entries join the early launch
 group. They avoid the ordinary two-second settle and half-second per-app gaps.
 This does not change CPU priority, create startup entries, or schedule Steam,

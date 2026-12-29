@@ -27,7 +27,7 @@ def verify(directory, channel, version):
         if channel == 'linux':
             assert any(name.endswith('.AppImage') for name in names), 'Missing AppImage payload'
         else:
-            for suffix in ['kirifiles.exe', 'kirilook.exe', 'kirifiles_dialog.dll', 'LICENSE', 'PRIVACY.md']:
+            for suffix in ['kirifiles.exe', 'kirilook.exe', 'kirifiles_dialog.dll', 'LICENSE', 'PRIVACY.md', 'README.md', 'docs/installation.md', 'docs/updates.md', 'docs/screenshots/kirifiles.svg', 'docs/screenshots/preview-linux.png']:
                 assert any(name.endswith('/' + suffix) for name in names), f'Missing {suffix}'
     print(f'Update feed verified for {channel} {version}, {len(assets)} package(s)')
 

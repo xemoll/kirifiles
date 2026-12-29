@@ -1,11 +1,47 @@
-# Troubleshooting
+# Решение проблем
 
-## An FPS overlay is drawn over rustyfiles (RivaTuner, MSI Afterburner)
+## Linux AppImage не запускается
 
-RivaTuner Statistics Server (RTSS) draws its overlay into every program that uses Direct3D, and rustyfiles is one of them. You can
-switch it off for rustyfiles only; it keeps working in your games:
+Убедитесь, что у файла есть право исполнения. Если недоступен FUSE, используйте режим извлечения.
 
-1. Open RivaTuner Statistics Server and press **Add** (the + at the bottom left).
-2. Pick `rustyfiles.exe` from `%LOCALAPPDATA%\rustyfiles\current` (the portable copy: from its own `current` folder).
-3. With that profile selected, set **Application detection level** to **None**.
-4. Restart rustyfiles, the Dock included.
+```bash
+chmod +x kirifiles.AppImage
+./kirifiles.AppImage --appimage-extract-and-run
+```
+
+Готовая сборка требует glibc 2.35 или новее, графический сеанс и рабочий драйвер Vulkan. Ошибка отсутствующей библиотеки в tar.gz обычно означает, что в системе не установлен соответствующий пакет. Перечень зависимостей DEB указан в метаданных пакета.
+
+## Неверно отображается текст
+
+Установите системный шрифт DejaVu Sans или Noto Sans и обновите кэш Fontconfig обычным способом для своего дистрибутива. Поддержка отдельных письменностей зависит от установленных шрифтов.
+
+## Обновление недоступно
+
+Встроенные обновления работают у Windows Setup, поставляемого Portable ZIP и Linux AppImage. DEB, tar.gz и отдельный исполняемый файл обновляются вручную.
+
+Сохраните структуру Portable ZIP. Linux AppImage разместите в каталоге пользователя с правом записи. Профиль `KIRI_FILES_CONFIG_DIR`, используемый для тестирования, отключает фоновые проверки.
+
+При ошибке сети повторите проверку позже или скачайте пакет со [страницы релиза](https://github.com/xemoll/kirifiles/releases/latest). Подробности находятся в [описании обновлений](updates.md).
+
+## В отчёте отсутствует кнопка отправки
+
+Кнопка доступна, когда опубликован и включён приватный приёмник. При недоступном приёмнике JSON можно просмотреть, отредактировать и сохранить локально. Отчёт не отправляется автоматически.
+
+## Поверх окна Windows появился счётчик FPS
+
+RivaTuner Statistics Server и похожие программы могут добавлять оверлей к приложениям Direct3D.
+
+1. В RivaTuner нажмите **Add**.
+2. Выберите `current/kirifiles.exe` из каталога установленной или переносимой программы.
+3. Для этого профиля задайте **Application detection level → None**.
+4. Перезапустите Kiri Files.
+
+## Ошибка после замены файлов на Linux
+
+Если приложение сообщает о неудаче восстановления и показывает путь `.kirifiles-replace-…`, не удаляйте этот каталог. Скопируйте сохранённое содержимое в безопасное место и проверьте исходную и целевую папки.
+
+Слияние может завершиться частично. При важных данных остановите дальнейшие операции до проверки результата и резервной копии.
+
+## Сообщить о другой проблеме
+
+Откройте [Issue](https://github.com/xemoll/kirifiles/issues) и укажите версию, систему и шаги воспроизведения. Для Linux добавьте окружение рабочего стола и X11 или Wayland. Не публикуйте секреты и личные файлы.

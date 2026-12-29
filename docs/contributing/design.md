@@ -1,4 +1,4 @@
-# Designing a rustyfiles window
+# Designing a Kiri Files window
 
 Start with the nearest working control. For a switch, open the [Settings rows](../../crates/rf-app/src/settings_view.rs). For a command, open the [menu](../../crates/rf-app/src/fluent_menu.rs). Keep the same spacing, keyboard behaviour and feedback when the window changes size or theme.
 
@@ -57,7 +57,7 @@ Try a narrow pane before adding another column. Settings changes to an icon stri
 
 ## Commands and questions
 
-Build menus with rustyfiles' own `fluent_menu`. Use `Item::action` for a command. Add `.enabled(...)`, `.checked(...)` or `.hint(...)` when appropriate. Use `.side(icon, tip, magic, run)` for one closely related action, such as the administrator variant of Open in terminal. Give the side action its own verb and use `.side_keys(...)` for its shortcut. Keep `magic` false for an ordinary button. Group several choices with `Item::sub`. Avoid a long run of nearly identical commands.
+Build menus with Kiri Files' own `fluent_menu`. Use `Item::action` for a command. Add `.enabled(...)`, `.checked(...)` or `.hint(...)` when appropriate. Use `.side(icon, tip, magic, run)` for one closely related action, such as the administrator variant of Open in terminal. Give the side action its own verb and use `.side_keys(...)` for its shortcut. Keep `magic` false for an ordinary button. Group several choices with `Item::sub`. Avoid a long run of nearly identical commands.
 
 Use `menu_hover_fill()` and `menu_hover_ink()` for both mouse and keyboard highlight. Leave disabled text dim. Let the menu handle movement between panels. Its submenu delay is 220 ms and its leave delay is 300 ms. A Dock preview has separate [open, switch and close delays](../../crates/rf-app/src/dock/hover_preview.rs) with defaults of 80, 200 and 300 ms. Cancel a pending hover when its target changes. A click should work immediately.
 
@@ -80,7 +80,7 @@ Keep focus inside the question. Check Tab, Shift+Tab, arrows, Enter, Space and E
 | Failed | Name the failed action and keep a way to retry or go back. Preserve input. | Replacing a failed read with an empty successful result |
 | Ready | Apply the result to the request that still owns the view. | Letting a late result replace the next folder |
 
-Use short verbs and the words already used for the same action. Explain the consequence of a switch in the description. Keep paths and user text separate from translated words. See [interface text](../../CONTRIBUTING.md#texts-in-the-interface).
+Use short verbs and the words already used for the same action. Explain the consequence of a switch in the description. Keep paths and user text separate from translated words. See [interface text](../wording.md).
 
 ## Try the same task several ways
 

@@ -22,10 +22,11 @@ $Payload = Join-Path $Stage 'app'
 New-Item -ItemType Directory -Path $Payload | Out-Null
 try {
     foreach ($Name in $Binaries) { Copy-Item -LiteralPath (Join-Path $BinaryDirectory $Name) -Destination $Payload }
-    foreach ($Name in @('LICENSE', 'README.md', 'UPSTREAM.md', 'PRIVACY.md', 'SECURITY.md', 'THIRD-PARTY-NOTICES.md')) {
+    foreach ($Name in @('LICENSE', 'README.md', 'UPSTREAM.md', 'PRIVACY.md', 'SECURITY.md', 'CONTRIBUTING.md', 'THIRD-PARTY-NOTICES.md')) {
         Copy-Item -LiteralPath (Join-Path $Root $Name) -Destination $Payload
     }
     Copy-Item -LiteralPath (Join-Path $Root 'licenses') -Destination $Payload -Recurse
+    Copy-Item -LiteralPath (Join-Path $Root 'docs') -Destination $Payload -Recurse
     Copy-Item -LiteralPath (Join-Path $Root 'scripts/install.ps1') -Destination $Payload
     Copy-Item -LiteralPath (Join-Path $Root 'scripts/vpk-sign.ps1') -Destination $Stage
     Copy-Item -LiteralPath $Launcher -Destination (Join-Path $Stage 'launcher.exe')

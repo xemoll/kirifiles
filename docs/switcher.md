@@ -1,4 +1,4 @@
-# The window switcher (`rf_win::switcher`, `rustyfiles --switcher-preview`)
+# The window switcher (`rf_win::switcher`, `kirifiles --switcher-preview`)
 
 Windows' own Alt+Tab, Task View and Snap flyout live in `explorer.exe` and go with it, so a shell has to bring a switcher. This one
 is a model (what is listed, in what order), a chord (the keys), a layout (where the cards go), a window (a glass panel with one card
@@ -15,9 +15,9 @@ Use a disposable desktop with test windows. Follow [Start a test copy](contribut
 through the environment lines. Replace the launch line with the following commands.
 
 ```powershell
-$env:RUSTYFILES_SWITCHER_DRY_CLOSE = '1'
+$env:KIRI_FILES_SWITCHER_DRY_CLOSE = '1'
 $env:RUST_LOG = 'warn,rf_app::shell::switcher=info'
-.\scripts\cargo-guard.cmd run -p rf-app --bin rustyfiles -- --switcher-preview
+.\scripts\cargo-guard.cmd run -p rf-app --bin kirifiles -- --switcher-preview
 ```
 
 A card's menu can move the window to another monitor or close it. Dry close suppresses the close request.

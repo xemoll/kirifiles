@@ -52,7 +52,6 @@ const PICTURE_H: u32 = 712;
 #[cfg(test)]
 const PICTURE_MAX_BYTES: usize = 100 * 1024;
 
-const NOTES_URL: &str = "https://github.com/gelenmedya/rustyfiles/releases/tag/v";
 
 /// A text in English and Turkish, and in the other languages somebody wrote it in.
 #[derive(Debug, Deserialize)]
@@ -327,9 +326,18 @@ fn picture_named(name: &str) -> Option<Arc<Image>> {
     all.get(at).cloned()
 }
 
+fn notes_url(version: &str) -> String {
+    let repo = if core_of(version).is_some_and(|core| core >= (1, 3, 5, 1, 0)) {
+        "xemoll/kirifiles"
+    } else {
+        "gelenmedya/rustyfiles"
+    };
+    format!("https://github.com/{repo}/releases/tag/v{version}")
+}
+
 fn open_notes(version: String) {
     std::thread::spawn(move || {
-        let _ = rf_win::shell::open(std::path::Path::new(&format!("{NOTES_URL}{version}")));
+        let _ = rf_win::shell::open(std::path::Path::new(&notes_url(&version)));
     });
 }
 
@@ -511,6 +519,14 @@ fn older_release(p: &Palette, index: usize, release: &Release, lang: &str) -> An
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn release_notes_keep_upstream_history_separate() {
+        assert_eq!(super::notes_url("1.3.5"), "https://github.com/xemoll/kirifiles/releases/tag/v1.3.5");
+        assert_eq!(super::notes_url("1.3.6-beta.1"), "https://github.com/xemoll/kirifiles/releases/tag/v1.3.6-beta.1");
+        assert_eq!(super::notes_url("1.3.5-beta.3"), "https://github.com/gelenmedya/rustyfiles/releases/tag/v1.3.5-beta.3");
+        assert_eq!(super::notes_url("1.3.4"), "https://github.com/gelenmedya/rustyfiles/releases/tag/v1.3.4");
+    }
+
     // Explicit imports keep GPUI's test attribute from shadowing #[test].
     use super::{BTreeMap, FILES, ITEM_MS, NEW_INSTALL_MS, PICTURES, PICTURE_H, PICTURE_MAX_BYTES, PICTURE_W, Release, TOTAL_MS, Text, Decision, action_place, core_of, decide, entrance, icon_named, is_existing_install, pages, releases};
 

@@ -47,7 +47,7 @@ fn build_info() {
 ///
 /// WHY (issue 3304). Unoptimized, three frames of the first render (`Workspace::render` and the sidebar's two) take about 0.9 MB
 /// between them, so the debug program overflowed its stack while drawing the first frame and ended before a window showed: the
-/// command in AGENTS.md for trying a change did nothing. It is not a recursion, and the optimized builds keep those frames small,
+/// development launch ended without a window. It is not a recursion, and optimized builds keep those frames small,
 /// so they are left as they are.
 fn debug_stack() {
     if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") && std::env::var("OPT_LEVEL").as_deref() == Ok("0") {

@@ -2,15 +2,15 @@
 
 Kiri Files uses the `KIRI_FILES_*` environment prefix and a separate add-on directory. The launcher also supplies the upstream `RUSTYFILES_LOOK` variable for existing add-ons. HyperDownload's `host.json` keeps the `rustyfiles` protocol field and places the Kiri Files executable path in it. The upstream protocol examples below remain applicable with these compatibility details.
 
-An add-on is a separate program. **Settings › Add-ons › Add-on store** lists it, downloads a pinned package, starts it and manages updates and removal. It runs with the user's rights. The catalogue gives it no access to rustyfiles' internal views or Settings controls.
+An add-on is a separate program. **Settings › Add-ons › Add-on store** lists it, downloads a pinned package, starts it and manages updates and removal. It runs with the user's rights. The catalogue gives it no access to Kiri Files' internal views or Settings controls.
 
-Use an add-on for a command, window or tray helper that can work independently. For colours, fonts and file icons alone, make a [theme folder](themes.md). For a command inside the file manager itself, discuss a [change to rustyfiles](../CONTRIBUTING.md). Questions are welcome in an issue or the development channel on [Discord](https://discord.gg/rustyfiles).
+Use an add-on for a command, window or tray helper that can work independently. For colours, fonts and file icons alone, make a [theme folder](themes.md). For a command inside the file manager itself, discuss a [change to Kiri Files](../CONTRIBUTING.md). Questions and proposals go to [Issues](https://github.com/xemoll/kirifiles/issues).
 
 ## The rules for the list
 
 - Publish the source in its own repository with a licence that lets people read and build it. Name the licence in the entry.
 - Build from a `vX.Y.Z` tag in public CI. Have the repository's workflow attach the ZIP to that tag's release as `github-actions[bot]`. Use the exact released ZIP for the byte count and SHA-256. A hand-uploaded archive breaks that chain. See [an example release workflow](https://github.com/k1rkman/rustygroups/blob/main/.github/workflows/release.yml).
-- Leave updates to rustyfiles. Do not replace the pinned binary yourself. Start at sign-in only when the user asks. Ask for administrator rights only for a user action that requires them.
+- Leave updates to Kiri Files. Do not replace the pinned binary yourself. Start at sign-in only when the user asks. Ask for administrator rights only for a user action that requires them.
 - State what leaves the machine, where it goes and what triggers it. Include background connections and downloads. Send only what you describe. If everything stays local, say so. Explain where settings and data remain after removal.
 - Undo changes outside your folder and settings with an [uninstall argument](#updates-and-removal).
 - Follow the [live appearance file](addons/look.md) by default. Users can override the appearance in your settings. Since 24 December 2026 this rule applies to new listings and to existing entries at their next update. A windowless command has no window to style.
@@ -33,10 +33,10 @@ fn main() -> io::Result<()> {
     }
     let exe = env::current_exe()?;
     let root = exe.ancestors().nth(3);
-    let source = env::var_os("RUSTYFILES_LOOK").map(PathBuf::from)
+    let source = env::var_os("KIRI_FILES_LOOK").map(PathBuf::from)
         .or_else(|| root.map(|p| p.join("look.json")))
         .ok_or_else(|| io::Error::other("No look file path"))?;
-    let data = env::var_os("RUSTYFILES_CONFIG_DIR")
+    let data = env::var_os("KIRI_FILES_CONFIG_DIR")
         .or_else(|| env::var_os("APPDATA"))
         .ok_or_else(|| io::Error::other("No data folder"))?;
     let folder = PathBuf::from(data).join("lookcopy");
@@ -78,10 +78,10 @@ $entry = @{
 $list = @{ addons = @($entry) } | ConvertTo-Json -Depth 6
 $manifest = Join-Path $zip.DirectoryName 'local-addons.json'
 [IO.File]::WriteAllText($manifest, $list, [Text.UTF8Encoding]::new($false))
-$env:RUSTYFILES_ADDONS_MANIFEST = $manifest
+$env:KIRI_FILES_ADDONS_MANIFEST = $manifest
 ```
 
-In the same session, go to the rustyfiles repository root. Follow [Start a test copy](contributing/testing.md#start-a-test-copy) from the `$tag` line and use `--settings=addons` in place of `"$files"`. Keep the manifest variable set. The store can still request other catalogue data.
+In the same session, go to the Kiri Files repository root. Follow [Start a test copy](contributing/testing.md#start-a-test-copy) from the `$tag` line and use `--settings=addons` in place of `"$files"`. Keep the manifest variable set. The store can still request other catalogue data.
 
 Choose **Install** and **Open**. Compare `lookcopy\snapshot.json` with `addons\look.json` under the test configuration. Change the theme, wait for the file to change, open again and compare. Remove the add-on. Its installation folder should be gone. The saved snapshot remains. Before publishing a command like this, make its destination and any failure visible to the user.
 
@@ -96,13 +96,13 @@ lookcopy-0.1.0-x64.zip
 
 Follow the [catalogue field reference](addons/catalogue.md) to turn the local entry into a public one. It covers every field, translated text, pictures, browser extensions and version ordering.
 
-rustyfiles extracts the program into `<root>\<id>\<version>\`. It records the version, executable and name in `<root>\<id>\installed.json`. Installed copies normally use `%LOCALAPPDATA%\rustyfiles-addons`. Portable copies and copies with `RUSTYFILES_CONFIG_DIR` use `addons` under their data folder.
+Kiri Files extracts the program into `<root>\<id>\<version>\`. It records the version, executable and name in `<root>\<id>\installed.json`. Installed copies normally use `%LOCALAPPDATA%\kirifiles-addons`. Portable copies and copies with `KIRI_FILES_CONFIG_DIR` use `addons` under their data folder.
 
 Keep settings and user files outside the version and installation directories. An installed copy can maintain a Start menu shortcut under the entry's `name`. The user can switch this off. Portable and test copies skip that synchronisation. Avoid a second shortcut of your own.
 
 ## Start and run
 
-**Open** supplies `--theme` with `system`, `light`, `dark` or `black`, and `--lang` with the language preference, which can be `system`. `RUSTYFILES_LOOK` points to the appearance file when available. Some integrated cards pass extra arguments, such as `--snip` or `--settings` for hypersnip. Ignore unknown arguments and support a direct shortcut launch with none.
+**Open** supplies `--theme` with `system`, `light`, `dark` or `black`, and `--lang` with the language preference, which can be `system`. `KIRI_FILES_LOOK` points to the appearance file when available. Some integrated cards pass extra arguments, such as `--snip` or `--settings` for hypersnip. Ignore unknown arguments and support a direct shortcut launch with none.
 
 Read the [appearance guide](addons/look.md) before drawing a window. A command can exit as soon as it finishes. For a resident tool, handle repeated launches yourself. The [launcher](../crates/rf-app/src/addons_page.rs) starts the executable again. A typical single-instance design uses a per-user lock and a local channel. Forward the request to the existing process, show the requested window and let the second process exit. Handle cleanup before the “already running” exit. Keep test and normal instances separate.
 
@@ -114,7 +114,7 @@ At rest, stop drawing hidden windows and suspend unused timers. Reuse a watcher 
 
 For an update, publish a new tag and raise the entry's version. Replace each changed URL, byte count and hash together. Test an upgrade from the previous listed build. Check that settings survive, old processes let go of files and the next launch runs the new code.
 
-With an installed add-on, rustyfiles checks after about 30 seconds and then every six hours. **Update add-ons automatically** starts off. The [installer](../crates/rf-app/src/addons.rs) verifies the hash, stages the archive and checks the program before switching `installed.json`. It tries to remove earlier versions. Locked files can remain. Update is not an uninstall callback.
+With an installed add-on, Kiri Files checks after about 30 seconds and then every six hours. **Update add-ons automatically** starts off. The [installer](../crates/rf-app/src/addons.rs) verifies the hash, stages the archive and checks the program before switching `installed.json`. It tries to remove earlier versions. Locked files can remain. Update is not an uninstall callback.
 
 If you change anything outside your installation and settings, provide one argument such as `"--uninstall"`. **Remove** starts the installed program with that argument alone when available. It waits up to 120 seconds, then proceeds with stopping remaining programs in that directory and removing the installation. Do not depend on a nonzero exit code cancelling removal.
 

@@ -35,8 +35,8 @@ install -m 644 packaging/linux/kirifiles.desktop "$STAGE/usr/share/applications/
 install -m 644 crates/rf-app/assets/kirifiles.png "$STAGE/usr/share/icons/hicolor/256x256/apps/kirifiles.png"
 install -m 644 crates/rf-app/assets/kirifiles.svg "$STAGE/usr/share/icons/hicolor/scalable/apps/kirifiles.svg"
 install -m 644 packaging/linux/copyright "$STAGE/usr/share/doc/kirifiles/copyright"
-install -m 644 LICENSE README.md UPSTREAM.md PRIVACY.md SECURITY.md THIRD-PARTY-NOTICES.md "$STAGE/usr/share/doc/kirifiles/"
-cp -R licenses "$STAGE/usr/share/doc/kirifiles/"
+install -m 644 LICENSE README.md UPSTREAM.md PRIVACY.md SECURITY.md CONTRIBUTING.md THIRD-PARTY-NOTICES.md "$STAGE/usr/share/doc/kirifiles/"
+cp -R licenses docs "$STAGE/usr/share/doc/kirifiles/"
 
 SIZE="$(du -sk "$STAGE/usr" | cut -f1)"
 GLIBC_MIN="$(readelf --version-info "$BINARY" | grep -o 'GLIBC_[0-9.]*' | sort -Vu | tail -n1)"
@@ -54,7 +54,7 @@ Priority: optional
 Homepage: https://github.com/xemoll/kirifiles
 Description: Kiri Files file manager for Linux and Windows
   Tabs, dual panes, archives that open like folders and a preview on Space.
-  A personal fork of RustyFiles with separate settings and manual updates.
+  Based on RustyFiles, with separate settings and private diagnostics.
 EOF
 
 dpkg-deb --root-owner-group --build "$STAGE" "$OUT_DIR/kirifiles_${DEBVER}_${DEBARCH}.deb"
