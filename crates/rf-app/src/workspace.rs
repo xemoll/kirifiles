@@ -14023,10 +14023,14 @@ mod recycle_pin_order_tests {
 
     #[test]
     fn a_drop_on_the_bin_takes_local_items_only() {
+        #[cfg(windows)]
+        let binned = PathBuf::from(r"C:\$Recycle.Bin\S-1-5-21\$RABC123.txt");
+        #[cfg(not(windows))]
+        let binned = rf_core::freedesktop_trash::Trash::from_env().unwrap().files_dir().join("report.txt");
         let paths = vec![
             PathBuf::from(r"C:\Users\a\Desktop\report.txt"),
             PathBuf::from("ftp://example.com/report.txt"),
-            if cfg!(windows) { PathBuf::from(r"C:\$Recycle.Bin\S-1-5-21\$RABC123.txt") } else { rf_core::freedesktop_trash::Trash::from_env().unwrap().files_dir().join("report.txt") },
+            binned,
         ];
         assert_eq!(recycle_drop_items(&paths), [PathBuf::from(r"C:\Users\a\Desktop\report.txt")]);
         assert!(recycle_drop_items(&[]).is_empty());
