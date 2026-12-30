@@ -83,6 +83,22 @@ pub fn group_folder_title(path: &std::path::Path, names: &[(PathBuf, String)]) -
 mod pin_label_tests {
     use std::path::Path;
 
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn linux_system_folders_use_translatable_labels() {
+        use super::KnownFolder;
+        rf_i18n::set(rf_i18n::Lang::from_code("ru-RU"));
+        let pin = super::Pinned {
+            title: KnownFolder::Profile.title().into(),
+            path: "/home/kiri".into(),
+            icon: super::L::House,
+            shell_icon: None,
+        };
+        assert_eq!(super::pin_title(&pin, &[]), "Папка пользователя");
+        assert_eq!(super::pin_title(&pin, &[(pin.path.clone(), "Home".into())]), "Home");
+        assert_eq!(rf_i18n::td(KnownFolder::Downloads.title()), "Загрузки");
+    }
+
     /// Network folders' addresses read as names, and the server's without the user or a password (issue 6358).
     #[test]
     fn two_network_pins_of_one_name_get_their_parent() {

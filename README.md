@@ -16,43 +16,41 @@
 ![Kiri Files на Linux — список файлов и панель предварительного просмотра](docs/screenshots/preview-linux.png)
 
 <details>
-<summary>Светлая тема</summary>
+<summary>Две панели в светлой теме</summary>
 
-![Kiri Files на Linux в светлой теме](docs/screenshots/files-light-linux.png)
+![Папка и открытый ZIP-архив в соседних панелях на Linux](docs/screenshots/files-light-linux.png)
 
 </details>
 
 ## Что умеет Kiri Files
 
-- **Две панели.** Откройте исходную папку слева, папку назначения справа и переключайтесь между ними клавишей `F6`. В каждой панели можно работать с вкладками.
+- **Две панели.** Нажмите `Ctrl+Shift+D`, чтобы открыть вторую панель. Клавиша `F6` переключает фокус между панелями.
 - **Просмотр файлов.** Листайте изображения и читайте текст прямо в папке. Для просмотра в отдельном окне есть KiriLook.
 - **Архивы.** Откройте ZIP, проверьте содержимое и извлеките нужные файлы в выбранную папку.
 - **Навигация.** Введите путь в адресную строку, отфильтруйте список или найдите действие в палитре команд.
 - **Оформление.** Переключайтесь между светлой и тёмной темами, отмечайте файлы и папки цветом.
 
-В [первом выпуске 0.1.0](https://github.com/xemoll/kirifiles/releases/tag/v0.1.0) у Kiri Files появились собственный профиль и канал обновлений. Дополнен русский перевод, исправлены ошибки при замене файлов в Linux и обработке имён в Windows.
-
 ## Скачать
 
-Готовые сборки предназначены для **x86_64**. Все файлы, исходники и `SHA256SUMS` находятся в [релизах](https://github.com/xemoll/kirifiles/releases/latest).
+[Kiri Files 0.1.0](https://github.com/xemoll/kirifiles/releases/tag/v0.1.0) для **x86_64** · [Исходный код](https://github.com/xemoll/kirifiles/releases/download/v0.1.0/KiriFiles-0.1.0-source.tar.gz) · [Контрольные суммы](https://github.com/xemoll/kirifiles/releases/download/v0.1.0/SHA256SUMS)
 
 | Система | Пакет | Как использовать |
 |---|---|---|
-| Windows | [Setup](https://github.com/xemoll/kirifiles/releases/latest/download/kirifiles-win-Setup.exe) | Установить для текущего пользователя |
-| Windows | [Portable ZIP](https://github.com/xemoll/kirifiles/releases/latest/download/kirifiles-win-Portable.zip) | Распаковать и запустить `Kiri Files.exe` |
-| Linux | [AppImage](https://github.com/xemoll/kirifiles/releases/latest/download/kirifiles.AppImage) | Разрешить исполнение и запустить |
-| Linux | [DEB](https://github.com/xemoll/kirifiles/releases/latest) | Установить через APT в Debian или Ubuntu |
-| Linux | [tar.gz](https://github.com/xemoll/kirifiles/releases/latest/download/KiriFiles-linux-x86_64.tar.gz) | Распаковать и запустить `KiriFiles/kirifiles` |
+| Windows | [Setup](https://github.com/xemoll/kirifiles/releases/download/v0.1.0/kirifiles-win-Setup.exe) | Установить для текущего пользователя |
+| Windows | [Portable ZIP](https://github.com/xemoll/kirifiles/releases/download/v0.1.0/kirifiles-win-Portable.zip) | Распаковать и запустить `Kiri Files.exe` |
+| Linux | [AppImage](https://github.com/xemoll/kirifiles/releases/download/v0.1.0/kirifiles.AppImage) | Разрешить исполнение и запустить |
+| Linux | [DEB](https://github.com/xemoll/kirifiles/releases/download/v0.1.0/kirifiles_0.1.0_amd64.deb) | Установить через APT в Debian или Ubuntu |
+| Linux | [tar.gz](https://github.com/xemoll/kirifiles/releases/download/v0.1.0/KiriFiles-linux-x86_64.tar.gz) | Распаковать и запустить `KiriFiles/kirifiles` |
 
-Windows Setup, поставляемый Portable ZIP и Linux AppImage поддерживают обновления из этого репозитория. Автоматическую загрузку можно выключить в настройках. DEB, tar.gz и отдельно скопированный исполняемый файл обновляются вручную.
+Для встроенных обновлений выбирайте Setup, Portable ZIP или AppImage. Пакеты DEB, tar.gz и отдельный EXE обновляются вручную.
 
 Windows-сборки пока не имеют подписи издателя. SmartScreen может показывать предупреждение. Требования к Linux, запуск без FUSE и проверка контрольных сумм описаны в [руководстве по установке](docs/installation.md).
 
 ## Сразу после запуска
 
-Kiri Files использует отдельный профиль и может работать рядом с RustyFiles. Глобальный поиск по Alt+Space, фоновый индекс имён и работа после закрытия окна изначально выключены. Удаление требует подтверждения.
+Kiri Files использует отдельный профиль и может работать рядом с RustyFiles. Глобальный поиск по `Alt+Space`, фоновый индекс имён и работа после закрытия окна изначально выключены. Удаление требует подтверждения.
 
-Назначение файловым менеджером по умолчанию и системные интеграции Windows включаются отдельно в настройках. Возможности платформ различаются. В частности, док-панель, организатор файлов по правилам, замена системных диалогов и режим оболочки относятся к Windows.
+В настройках можно назначить Kiri Files файловым менеджером по умолчанию. В Windows также доступны док-панель, сортировка файлов по правилам, замена системных диалогов и режим оболочки.
 
 | Действие | Клавиши |
 |---|---|
@@ -68,9 +66,9 @@ Kiri Files использует отдельный профиль и может 
 
 ## Обновления и отчёты
 
-Обновления загружаются только из [релизов Kiri Files](https://github.com/xemoll/kirifiles/releases). Применение запускается кнопкой перезапуска. На Windows загруженная версия также может примениться при следующем обычном запуске.
+Приложение проверяет [релизы Kiri Files](https://github.com/xemoll/kirifiles/releases) и загружает новую версию в фоне. Для установки нажмите кнопку перезапуска. На Windows обновление также может установиться при следующем запуске. Автоматическую загрузку можно отключить в настройках.
 
-Отчёты не отправляются автоматически. В настройках откройте диагностику, просмотрите текст и сохраните JSON. Приватная отправка подготовлена в коде, но пока выключена в поставляемой конфигурации. Автоматическое скрытие личных данных имеет ограниченное покрытие, поэтому проверьте содержимое перед передачей сопровождающему.
+После сбоя Rust приложение предложит открыть отчёт при следующем запуске. В разделе диагностики можно прочитать отчёт, исправить текст и сохранить JSON без подключения к сети. В версии 0.1.0 отправка отключена. Проверьте, остались ли в тексте имена и пути к личным файлам, прежде чем делиться отчётом.
 
 Подробнее о [данных и сетевых подключениях](PRIVACY.md), [безопасности](SECURITY.md) и [устройстве обновлений](docs/updates.md).
 

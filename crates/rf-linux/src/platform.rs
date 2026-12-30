@@ -4587,13 +4587,13 @@ pub mod known {
 
         pub fn title(self) -> &'static str {
             match self {
-                Self::Desktop => "Desktop",
-                Self::Downloads => "Downloads",
-                Self::Documents => "Documents",
-                Self::Pictures => "Pictures",
-                Self::Music => "Music",
-                Self::Videos => "Videos",
-                Self::Profile => "Home",
+                Self::Desktop => "Masaüstü",
+                Self::Downloads => "İndirilenler",
+                Self::Documents => "Belgeler",
+                Self::Pictures => "Resimler",
+                Self::Music => "Müzik",
+                Self::Videos => "Videolar",
+                Self::Profile => "Kullanıcı klasörü",
             }
         }
 
