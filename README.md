@@ -1,90 +1,56 @@
-<p align="center">
-  <img src="docs/screenshots/kirifiles.svg" width="88" height="88" alt="Логотип Kiri Files">
-</p>
+# <img src="docs/screenshots/kirifiles.svg" width="36" height="36" alt=""> Kiri Files
 
-<h1 align="center">Kiri Files</h1>
+Файловый менеджер для Linux и Windows. Можно просматривать фотографии прямо в папке, открыть ZIP в соседней панели или сравнить две копии проекта перед переносом файлов.
 
-<p align="center">Файловый менеджер для Linux и Windows с вкладками, двумя панелями и быстрым просмотром.</p>
+**[Скачать для Linux](https://github.com/xemoll/kirifiles/releases/latest/download/kirifiles.AppImage)** (AppImage) · **[Скачать для Windows](https://github.com/xemoll/kirifiles/releases/latest/download/kirifiles-win-Setup.exe)** (Setup) · [Все сборки и контрольные суммы](https://github.com/xemoll/kirifiles/releases/latest)
 
-<p align="center">
-  <a href="https://github.com/xemoll/kirifiles/releases/latest"><strong>Скачать</strong></a> ·
-  <a href="docs/installation.md">Установка</a> ·
-  <a href="docs/building.md">Сборка</a> ·
-  <a href="https://github.com/xemoll/kirifiles/issues">Сообщить об ошибке</a>
-</p>
+![В папке «Киото» выделена фотография Фудзи. Справа видны снимок, размер и разрешение](docs/screenshots/preview-linux.png)
 
-![Kiri Files на Linux — список файлов и панель предварительного просмотра](docs/screenshots/preview-linux.png)
+## Какие файлы стоит скопировать?
+
+Слева — папка «Отбор», справа — «В печать». Нужно передать новые материалы и при этом сохранить правки, которые уже внесли в типографии.
+
+![Сравнение папок. Слева выделены «Заметки.md», «Каталог.csv» и «京都.txt». Файл «Съёмка.txt» новее справа](docs/screenshots/compare-linux.png)
+
+1. Нажмите `Ctrl+Shift+D` и откройте вторую папку. Между панелями можно переходить по `F6`.
+2. Нажмите `Shift+F2`. Плюс означает, что файла нет с другой стороны. Стрелка вверх отмечает более свежую копию, вниз — более старую.
+3. Вернитесь в «Отбор». В палитре команд (`Ctrl+Shift+P`) выберите **«Выделить различия»**. На снимке выделены два новых файла и обновлённый каталог. Свежая версия `Съёмка.txt` уже справа.
+4. Проверьте выделение. Нажмите `Shift+F5`, чтобы скопировать файлы в соседнюю панель.
 
 <details>
-<summary>Две панели в светлой теме</summary>
+<summary>Как достать несколько файлов из ZIP</summary>
 
-![Папка и открытый ZIP-архив в соседних панелях на Linux](docs/screenshots/files-light-linux.png)
+Откройте архив во второй панели и выделите нужные файлы. Нажмите `Ctrl+C`, перейдите в папку назначения по `F6` и нажмите `Ctrl+V`.
+
+![Из архива справа скопированы два текста. Обложка из ZIP осталась нетронутой](docs/screenshots/files-light-linux.png)
 
 </details>
 
-## Что умеет Kiri Files
+## Установка
 
-- **Две панели.** Нажмите `Ctrl+Shift+D`, чтобы открыть вторую панель. Клавиша `F6` переключает фокус между панелями.
-- **Просмотр файлов.** Листайте изображения и читайте текст прямо в папке. Для просмотра в отдельном окне есть KiriLook.
-- **Архивы.** Откройте ZIP, проверьте содержимое и извлеките нужные файлы в выбранную папку.
-- **Навигация.** Введите путь в адресную строку, отфильтруйте список или найдите действие в палитре команд.
-- **Оформление.** Переключайтесь между светлой и тёмной темами, отмечайте файлы и папки цветом.
+Готовые сборки рассчитаны на x86-64. В Windows для установки достаточно прав текущего пользователя. В Linux нужны glibc 2.35 или новее и графический драйвер с поддержкой Vulkan.
 
-## Скачать
+| Система | Со встроенным обновлением | Обновление вручную |
+| --- | --- | --- |
+| Linux | [AppImage](https://github.com/xemoll/kirifiles/releases/latest/download/kirifiles.AppImage) | [DEB](https://github.com/xemoll/kirifiles/releases/download/v0.1.1/kirifiles_0.1.1_amd64.deb) · [tar.gz](https://github.com/xemoll/kirifiles/releases/latest/download/KiriFiles-linux-x86_64.tar.gz) |
+| Windows | [Установщик](https://github.com/xemoll/kirifiles/releases/latest/download/kirifiles-win-Setup.exe) · [Portable ZIP](https://github.com/xemoll/kirifiles/releases/latest/download/kirifiles-win-Portable.zip) | — |
 
-[Kiri Files 0.1.1](https://github.com/xemoll/kirifiles/releases/tag/v0.1.1) для **x86_64** · [Исходный код](https://github.com/xemoll/kirifiles/releases/download/v0.1.1/KiriFiles-0.1.1-source.tar.gz) · [Контрольные суммы](https://github.com/xemoll/kirifiles/releases/download/v0.1.1/SHA256SUMS)
+Для AppImage выполните `chmod +x kirifiles.AppImage` и запустите файл. Для Portable ZIP распакуйте весь архив и откройте `Kiri Files.exe` в корне папки. Сборки Windows пока без подписи издателя, поэтому SmartScreen может показать предупреждение.
 
-| Система | Пакет | Как использовать |
-|---|---|---|
-| Windows | [Setup](https://github.com/xemoll/kirifiles/releases/download/v0.1.1/kirifiles-win-Setup.exe) | Установить для текущего пользователя |
-| Windows | [Portable ZIP](https://github.com/xemoll/kirifiles/releases/download/v0.1.1/kirifiles-win-Portable.zip) | Распаковать и запустить `Kiri Files.exe` |
-| Linux | [AppImage](https://github.com/xemoll/kirifiles/releases/download/v0.1.1/kirifiles.AppImage) | Разрешить исполнение и запустить |
-| Linux | [DEB](https://github.com/xemoll/kirifiles/releases/download/v0.1.1/kirifiles_0.1.1_amd64.deb) | Установить через APT в Debian или Ubuntu |
-| Linux | [tar.gz](https://github.com/xemoll/kirifiles/releases/download/v0.1.1/KiriFiles-linux-x86_64.tar.gz) | Распаковать и запустить `KiriFiles/kirifiles` |
+Kiri Files загружает обновления в фоне и предлагает перезапустить приложение. Автоматическую загрузку можно отключить. [Как устроены обновления](docs/updates.md) · [Установка и удаление](docs/installation.md) · [Что изменилось в 0.1.1](https://github.com/xemoll/kirifiles/releases/tag/v0.1.1)
 
-Для встроенных обновлений выбирайте Setup, Portable ZIP или AppImage. Пакеты DEB, tar.gz и отдельный EXE обновляются вручную.
+## Настройки и диагностика
 
-Windows-сборки пока не имеют подписи издателя. SmartScreen может показывать предупреждение. Требования к Linux, запуск без FUSE и проверка контрольных сумм описаны в [руководстве по установке](docs/installation.md).
+У Kiri Files свой профиль. Можно оставить RustyFiles рядом. При первом запуске фоновый индекс имён, глобальный поиск по `Alt+Space` и работа после закрытия окна выключены. Удаление файлов требует подтверждения.
 
-## Сразу после запуска
+После сбоя Rust при следующем запуске можно открыть отчёт, убрать личные данные и сохранить JSON. Отправка из приложения пока отключена. [Заявки об ошибках](https://github.com/xemoll/kirifiles/issues/new?template=bug_report.yml) публичны. Проверьте содержимое скриншотов и журналов перед публикацией.
 
-Kiri Files использует отдельный профиль и может работать рядом с RustyFiles. Глобальный поиск по `Alt+Space`, фоновый индекс имён и работа после закрытия окна изначально выключены. Удаление требует подтверждения.
+[Решение проблем](docs/troubleshooting.md) · [Какие данные хранятся на компьютере](PRIVACY.md) · [Сообщить об уязвимости](SECURITY.md)
 
-В настройках можно назначить Kiri Files файловым менеджером по умолчанию. В Windows также доступны док-панель, сортировка файлов по правилам, замена системных диалогов и режим оболочки.
+## Исходники
 
-| Действие | Клавиши |
-|---|---|
-| Новая вкладка | `Ctrl+T` |
-| Закрыть вкладку | `Ctrl+W` |
-| Вернуть закрытую вкладку | `Ctrl+Shift+T` |
-| Перейти к адресу | `Ctrl+L` |
-| Открыть родительскую папку | `Alt+↑` |
-| Включить две панели | `Ctrl+Shift+D` |
-| Переключить панель | `F6` |
-| Переименовать | `F2` |
-| Открыть палитру команд | `Ctrl+Shift+P` |
+Kiri Files основан на [RustyFiles 1.3.5](https://github.com/gelenmedya/rustyfiles/tree/649e7bf07622f8a759fc0c946ab09e857e3161b4) и выходит отдельно. Интерфейс написан на Rust с GPUI в `crates/rf-app`. Общие операции находятся в `rf-core`, работа с системой — в `rf-linux` и `rf-win`.
 
-## Обновления и отчёты
+[Собрать из исходников](docs/building.md) · [Устройство проекта](docs/contributing/architecture.md) · [Предложить изменение](CONTRIBUTING.md) · [Документация](docs/README.md)
 
-Приложение проверяет [релизы Kiri Files](https://github.com/xemoll/kirifiles/releases) и загружает новую версию в фоне. Для установки нажмите кнопку перезапуска. На Windows обновление также может установиться при следующем запуске. Автоматическую загрузку можно отключить в настройках.
-
-После сбоя Rust приложение предложит открыть отчёт при следующем запуске. В разделе диагностики можно прочитать отчёт, исправить текст и сохранить JSON без подключения к сети. В версии 0.1.1 отправка отключена. Проверьте, остались ли в тексте имена и пути к личным файлам, прежде чем делиться отчётом.
-
-Подробнее о [данных и сетевых подключениях](PRIVACY.md), [безопасности](SECURITY.md) и [устройстве обновлений](docs/updates.md).
-
-## Разработка
-
-Приложение написано на Rust и использует GPUI. Общий интерфейс находится в `crates/rf-app`, платформенные операции — в `rf-linux` и `rf-win`.
-
-- [Сборка и тесты](docs/building.md)
-- [Как предложить изменение](CONTRIBUTING.md)
-- [Структура проекта](docs/contributing/architecture.md)
-- [Документация](docs/README.md)
-
-## Лицензия и происхождение
-
-[MIT](LICENSE). Авторство RustyFiles и уведомления сторонних компонентов сохранены. База этой версии — RustyFiles 1.3.5, ревизия [`649e7bf`](https://github.com/gelenmedya/rustyfiles/commit/649e7bf07622f8a759fc0c946ab09e857e3161b4). Kiri Files выпускается отдельно от исходного проекта.
-
-[Происхождение и изменения](UPSTREAM.md) · [Сторонние компоненты](THIRD-PARTY-NOTICES.md)
-
-Kiri (霧) по-японски означает «туман».
+[Отличия от RustyFiles](UPSTREAM.md) · [Лицензия MIT](LICENSE) · [Сторонние компоненты](THIRD-PARTY-NOTICES.md)
