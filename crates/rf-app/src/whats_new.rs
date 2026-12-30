@@ -37,13 +37,12 @@ use crate::t;
 use crate::theme::{self, Palette};
 
 /// The bundled pages, one file per release. A new release's file is listed here (a test fails for a file in the folder that is not).
-const FILES: &[&str] = &[include_str!("../whats_new/1.3.3.toml"), include_str!("../whats_new/1.3.4-beta.3.toml"), include_str!("../whats_new/1.3.4.toml"), include_str!("../whats_new/1.3.5-beta.1.toml"), include_str!("../whats_new/1.3.5-beta.2.toml"), include_str!("../whats_new/1.3.5-beta.3.toml"), include_str!("../whats_new/1.3.5.toml")];
+const FILES: &[&str] = &[include_str!("../whats_new/0.1.0.toml")];
 
 /// The pictures a card can name (`picture`), WebP and [`PICTURE_W`] x [`PICTURE_H`]. They are compiled into the program, so only a few
 /// cards of a release have one and a test holds each to [`PICTURE_MAX_BYTES`].
 const PICTURES: &[(&str, &[u8])] = &[
-    ("1.3.4-emoji-panel", include_bytes!("../whats_new/pictures/1.3.4-emoji-panel.webp")),
-    ("1.3.4-hyperisland", include_bytes!("../whats_new/pictures/1.3.4-hyperisland.webp")),
+    ("0.1.0-preview", include_bytes!("../whats_new/pictures/0.1.0-preview.webp")),
 ];
 
 /// A picture's size in pixels: twice the width a card is drawn at, for a 2x screen.
@@ -327,12 +326,7 @@ fn picture_named(name: &str) -> Option<Arc<Image>> {
 }
 
 fn notes_url(version: &str) -> String {
-    let repo = if core_of(version).is_some_and(|core| core >= (1, 3, 5, 1, 0)) {
-        "xemoll/kirifiles"
-    } else {
-        "gelenmedya/rustyfiles"
-    };
-    format!("https://github.com/{repo}/releases/tag/v{version}")
+    format!("{}/releases/tag/v{version}", crate::installer::REPO)
 }
 
 fn open_notes(version: String) {
@@ -520,11 +514,11 @@ fn older_release(p: &Palette, index: usize, release: &Release, lang: &str) -> An
 #[cfg(test)]
 mod tests {
     #[test]
-    fn release_notes_keep_upstream_history_separate() {
-        assert_eq!(super::notes_url("1.3.5"), "https://github.com/xemoll/kirifiles/releases/tag/v1.3.5");
-        assert_eq!(super::notes_url("1.3.6-beta.1"), "https://github.com/xemoll/kirifiles/releases/tag/v1.3.6-beta.1");
-        assert_eq!(super::notes_url("1.3.5-beta.3"), "https://github.com/gelenmedya/rustyfiles/releases/tag/v1.3.5-beta.3");
-        assert_eq!(super::notes_url("1.3.4"), "https://github.com/gelenmedya/rustyfiles/releases/tag/v1.3.4");
+    fn release_notes_follow_the_kiri_update_channel() {
+        let first = releases().iter().find(|r| r.version == "0.1.0").unwrap();
+        assert_eq!(super::notes_url(&first.version), "https://github.com/xemoll/kirifiles/releases/tag/v0.1.0");
+        assert_eq!(super::notes_url("0.1.1-beta.1"), "https://github.com/xemoll/kirifiles/releases/tag/v0.1.1-beta.1");
+        assert!(releases().iter().all(|r| core_of(&r.version) <= core_of(env!("CARGO_PKG_VERSION"))));
     }
 
     // Explicit imports keep GPUI's test attribute from shadowing #[test].

@@ -1,14 +1,26 @@
-version = "1.3.5"
+version = "0.1.0"
 
 [title]
-en = "Kiri Files 1.3.5"
-tr = "Kiri Files 1.3.5"
-ru-RU = "Kiri Files 1.3.5"
+en = "Kiri Files 0.1.0"
+tr = "Kiri Files 0.1.0"
+ru-RU = "Kiri Files 0.1.0"
 
 [subtitle]
 en = "The first Kiri Files release for Linux and Windows, based on RustyFiles."
 tr = "RustyFiles tabanlı Kiri Files'ın Linux ve Windows için ilk sürümü."
 ru-RU = "Первый выпуск Kiri Files для Linux и Windows на основе RustyFiles."
+
+[[card]]
+icon = "eye"
+picture = "0.1.0-preview"
+[card.title]
+en = "See the file without leaving the folder"
+tr = "Klasörden çıkmadan dosyayı görün"
+ru-RU = "Просмотр прямо в папке"
+[card.text]
+en = "Open the preview pane and select a file. Use the arrow keys to browse text and images while keeping the folder in view."
+tr = "Önizleme bölmesini açın ve bir dosya seçin. Klasörü açık tutarak ok tuşlarıyla metin ve resimlere göz atın."
+ru-RU = "Откройте панель просмотра и выберите файл. Перемещайтесь по списку стрелками, чтобы читать текст и просматривать изображения, оставаясь в папке."
 
 [[card]]
 icon = "sparkles"
@@ -22,7 +34,7 @@ tr = "Kiri Files ve KiriLook kendi simgelerini, ayarlarını, önbelleklerini ve
 ru-RU = "У Kiri Files и KiriLook свои значки, настройки, кэши и системные имена. RustyFiles можно оставить установленным рядом."
 
 [[card]]
-icon = "eye"
+icon = "keyboard"
 [card.title]
 en = "Fewer background tasks at first launch"
 tr = "İlk açılışta daha az arka plan işi"

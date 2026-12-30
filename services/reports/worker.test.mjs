@@ -4,7 +4,7 @@ import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
 import worker from "./worker.mjs";
 
-const sample = () => ({ schema: 1, app: "Kiri Files", version: "1.3.5+abcdef0", platform: "linux", arch: "x86_64", created_at: new Date().toISOString(), crash_id: null, logs: "ERROR decoder failed" });
+const sample = () => ({ schema: 1, app: "Kiri Files", version: "0.1.0+abcdef0", platform: "linux", arch: "x86_64", created_at: new Date().toISOString(), crash_id: null, logs: "ERROR decoder failed" });
 
 function fixture() {
   const database = new DatabaseSync(":memory:");
@@ -49,7 +49,7 @@ test("a valid report is private, stored once and returns a receipt", async () =>
     assert.match(id, /^[0-9a-f-]{36}$/);
     const row = f.database.prepare("SELECT * FROM reports").get();
     assert.equal(row.id, id);
-    assert.equal(JSON.parse(row.payload).version, "1.3.5+abcdef0");
+    assert.equal(JSON.parse(row.payload).version, "0.1.0+abcdef0");
     assert.equal(JSON.parse(row.payload).logs, "ERROR decoder failed");
     assert.equal(row.telegram_status, "disabled");
     assert.equal(row.payload.includes("192.0.2.10"), false);

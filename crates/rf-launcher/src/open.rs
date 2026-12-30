@@ -148,7 +148,7 @@ fn ours(text: &str, me: &Path) -> bool {
     let me = me.to_string_lossy().to_lowercase();
     (!me.is_empty() && t.contains(&me))
         || t.contains(r"\microsoft\windowsapps\kirifiles.exe")
-        || t.contains(r"\windowsapps\gelenmedya.kirifiles_")
+        || t.contains(&format!(r"\windowsapps\{}", PACKAGE_NAME.to_ascii_lowercase()))
         || t.contains(r"\kirifiles\store\kirifiles-open.exe")
 }
 
@@ -312,7 +312,9 @@ mod tests {
         let me = Path::new(r"C:\Users\u\AppData\Local\kirifiles\store\kirifiles-open.exe");
         assert!(ours(r#""C:\Users\u\AppData\Local\kirifiles\store\kirifiles-open.exe" "%1""#, me));
         assert!(ours(r#""C:\Users\u\AppData\Local\Microsoft\WindowsApps\kirifiles.exe" "%1""#, me));
-        assert!(ours(r"C:\Program Files\WindowsApps\KiriFiles.Personal_1.3.0.0_x64__3p6vatfpyx9c6\kirifiles.exe", me));
+        assert!(ours(r"C:\Program Files\WindowsApps\KiriFiles.Personal_0.1.0.0_x64__3p6vatfpyx9c6\kirifiles.exe", me));
+        assert!(!ours(r"C:\Program Files\WindowsApps\KiriFiles.PersonalPreview_0.1.0.0_x64__3p6vatfpyx9c6\kirifiles.exe", me));
+        assert!(!ours(r"C:\Program Files\WindowsApps\gelenmedya.rustyfiles_1.3.5.0_x64__3p6vatfpyx9c6\rustyfiles.exe", me));
         // the GitHub edition's own, Scoop's, another file manager's: not ours
         assert!(!ours(r#""C:\Users\u\AppData\Local\kirifiles\current\kirifiles.exe" "%1""#, me));
         assert!(!ours(r#""C:\Users\u\scoop\apps\kirifiles\current\current\kirifiles.exe" "%1""#, me));
