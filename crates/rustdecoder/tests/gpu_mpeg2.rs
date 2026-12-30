@@ -38,7 +38,9 @@ fn make_clip(c: &Clip) -> PathBuf {
     let status = Command::new("ffmpeg")
         .args(["-y", "-v", "error", "-f", "lavfi", "-i"])
         .arg(format!("testsrc2=size={}:rate=25", c.size))
-        .args(["-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000", "-t", &c.secs.to_string(), "-vf", "noise=alls=5:allf=t", "-pix_fmt", "yuv420p", "-c:v"])
+        .args(["-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000", "-t", &c.secs.to_string(), "-vf"])
+        .arg(if c.args.contains(&"+ilme+ildct") { "noise=alls=5:allf=t,setfield=tff" } else { "noise=alls=5:allf=t" })
+        .args(["-pix_fmt", "yuv420p", "-c:v"])
         .args(c.args)
         .args(["-c:a", "mp2", "-b:a", "128k", "-ac", "2"])
         .args(c.mux)
@@ -170,7 +172,7 @@ fn mpeg2_progressive_ps_b_frames() {
 
 #[test]
 fn mpeg2_interlaced_ps_b_frames() {
-    check(Clip { name: "m2_int_b.mpg", size: "720x576", secs: 2, args: &["mpeg2video", "-b:v", "6M", "-g", "12", "-bf", "2", "-flags", "+ilme+ildct", "-top", "1"], mux: &["-f", "vob"] }, 50, 12);
+    check(Clip { name: "m2_int_b.mpg", size: "720x576", secs: 2, args: &["mpeg2video", "-b:v", "6M", "-g", "12", "-bf", "2", "-flags", "+ilme+ildct"], mux: &["-f", "vob"] }, 50, 12);
 }
 
 #[test]

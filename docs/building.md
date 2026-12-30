@@ -77,6 +77,7 @@ $env:KIRI_FILES_MULTI_INSTANCE = '1'
 python3 scripts/i18n_source.py --check
 python3 scripts/i18n_check.py
 python3 scripts/test_emoji_data.py
+python3 scripts/check_docs.py
 python3 -m unittest discover -s packaging -p 'test_*.py'
 ```
 

@@ -807,7 +807,7 @@ mod tests {
         std::fs::create_dir(d.join("out")).unwrap();
         std::fs::write(d.join("out/item"), b"old").unwrap();
         let source = d.join("source/item");
-        std::fs::set_permissions(&source, std::fs::Permissions::from_mode(0)).unwrap();
+        std::fs::set_permissions(&source, std::fs::Permissions::from_mode(0o0)).unwrap();
         let result = transfer(Transfer::Copy, &[source.clone()], &d.join("out"), &tracker());
         std::fs::set_permissions(source, std::fs::Permissions::from_mode(0o700)).unwrap();
         assert!(result.is_err());

@@ -4979,19 +4979,21 @@ impl FolderView {
             let Ok(Some(tried)) = tried else { return };
             // What changed while nothing watched is read now that the watch is in place, so that nothing falls between the two. (A
             // listing under way may have read the folder before that: once more after it. Changes meanwhile wait in `rx`.)
-            while tried.reread {
-                let done = this.update(cx, |v, cx| {
-                    if v.loading {
-                        return false;
+            if tried.reread {
+                loop {
+                    let done = this.update(cx, |v, cx| {
+                        if v.loading {
+                            return false;
+                        }
+                        v.overlay_again.files_changed_unnamed(Instant::now());
+                        v.soft_reload(cx);
+                        true
+                    });
+                    if done.unwrap_or(true) {
+                        break;
                     }
-                    v.overlay_again.files_changed_unnamed(Instant::now());
-                    v.soft_reload(cx);
-                    true
-                });
-                if done.unwrap_or(true) {
-                    break;
+                    cx.background_executor().timer(Duration::from_millis(200)).await;
                 }
-                cx.background_executor().timer(Duration::from_millis(200)).await;
             }
             while let Some(patch) = rx.next().await {
                 let r = this.update(cx, |v, cx| match patch {
