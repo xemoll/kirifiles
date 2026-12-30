@@ -24,6 +24,7 @@
 //! what it keeps of what is found.
 
 use std::collections::HashMap;
+use std::path::MAIN_SEPARATOR;
 
 use crate::panecompare::{self, ContentChecks, ContentPair, Item, Mark, name_key};
 
@@ -48,8 +49,7 @@ pub struct TreeItem {
 
 /// Where the walk gets its listings and, when asked to, the answer to whether two files have the same contents.
 pub trait TreeSource {
-    /// The items of the folder at `rel` on `side`: `rel` is the path under that side's root, that side's own names joined by `\`
-    /// ("" for the root itself).
+    /// The items at the native relative path `rel` on `side` ("" for the root itself).
     fn list(&mut self, side: Side, rel: &str) -> std::io::Result<Vec<TreeItem>>;
 
     /// Whether the file at `left` (under the left root) and the one at `right` have the same bytes; `None` when the reading was
@@ -84,7 +84,7 @@ impl Default for Options {
 /// An item that differs: its marks as [`panecompare`] gives them, on the side or sides that have it.
 #[derive(Clone, Copy, Debug)]
 pub struct Found<'a> {
-    /// The path under the roots made of the names' [`name_key`]s joined by `\`: the same on both sides.
+    /// The relative path of [`name_key`]s joined by the native separator, the same on both sides.
     pub key: &'a str,
     /// The path under the left root, in the left side's own names; `None` when the left side has no such item.
     pub left: Option<&'a str>,
@@ -157,7 +157,7 @@ struct Frame {
 }
 
 fn join(parent: &str, name: &str) -> String {
-    if parent.is_empty() { name.to_string() } else { format!("{parent}\\{name}") }
+    if parent.is_empty() { name.to_string() } else { format!("{parent}{MAIN_SEPARATOR}{name}") }
 }
 
 /// The key (as [`Found::key`] has it) of the item `name` in the folder whose key is `parent`.
@@ -318,6 +318,7 @@ mod tests {
     use super::*;
     use std::cell::Cell;
     use std::collections::HashSet;
+    use std::path::MAIN_SEPARATOR_STR;
 
     const T: i64 = 1_700_000_000_000;
     const DIR: u64 = u64::MAX;
@@ -332,7 +333,7 @@ mod tests {
             let path = path.trim_end_matches('\\');
             let parts: Vec<&str> = path.split('\\').collect();
             for i in 0..parts.len() {
-                let parent = parts[..i].join("\\");
+                let parent = parts[..i].join(MAIN_SEPARATOR_STR);
                 let name = parts[i];
                 let last = i + 1 == parts.len();
                 let dir = !last || size == DIR || size == LINK;
@@ -348,7 +349,7 @@ mod tests {
                     list.push(item);
                 }
                 if dir && !(last && size == LINK) {
-                    map.entry(parts[..=i].join("\\")).or_default();
+                    map.entry(parts[..=i].join(MAIN_SEPARATOR_STR)).or_default();
                 }
             }
         }
@@ -401,7 +402,8 @@ mod tests {
     }
 
     fn find<'a>(rows: &'a [Row], key: &str) -> Option<&'a Row> {
-        rows.iter().find(|r| r.0 == key)
+        let path = key.replace('\\', MAIN_SEPARATOR_STR);
+        rows.iter().find(|r| r.0 == path)
     }
 
     fn marks(rows: &[Row], key: &str) -> (Option<Mark>, Option<Mark>) {
@@ -429,14 +431,14 @@ mod tests {
         let mut src = Mem::new(&left, &right);
         let (rows, out) = run(&mut src, &Options::default(), NEVER);
         assert_eq!(marks(&rows, "a\\b\\only.txt"), (Some(Mark::Unique), None));
-        assert_eq!(find(&rows, "a\\b\\only.txt").unwrap().1.as_deref(), Some("a\\b\\only.txt"));
+        assert_eq!(find(&rows, "a\\b\\only.txt").unwrap().1, Some(["a", "b", "only.txt"].join(MAIN_SEPARATOR_STR)));
         assert_eq!(marks(&rows, "a\\c"), (None, Some(Mark::Unique)));
         assert_eq!(marks(&rows, "a\\b"), (Some(Mark::DiffersInside), Some(Mark::DiffersInside)));
         assert_eq!(marks(&rows, "a"), (Some(Mark::DiffersInside), Some(Mark::DiffersInside)));
         assert_eq!(rows.len(), 4, "{rows:?}");
         assert!(out.differs);
         // a folder only one side has is not walked: it is missing on the other side as a whole
-        assert!(!src.listed.iter().any(|(_, p)| p.starts_with("a\\c")), "{:?}", src.listed);
+        assert!(!src.listed.iter().any(|(_, p)| std::path::Path::new(p).starts_with("a/c")), "{:?}", src.listed);
     }
 
     #[test]
@@ -566,7 +568,7 @@ mod tests {
     fn contents_are_read_only_when_asked_and_mark_the_folders_above() {
         let items = [("a\\b\\same.bin", 9, T), ("a\\b\\other.bin", 9, T), ("a\\b\\empty.bin", 0, T), ("c.bin", 3, T)];
         let mut src = Mem::new(&items, &items);
-        src.other_contents.insert("a\\b\\other.bin".into());
+        src.other_contents.insert(["a", "b", "other.bin"].join(MAIN_SEPARATOR_STR));
         let (rows, out) = run(&mut src, &Options::default(), NEVER);
         assert!(rows.is_empty());
         assert_eq!(src.reads.get(), 0, "nothing is read unless asked");
@@ -597,9 +599,9 @@ mod tests {
         assert_eq!(key_under(root, root).as_deref(), Some(""));
         assert_eq!(key_under(root, std::path::Path::new("elsewhere")), None);
         // (Linux tells names apart by case)
-        let [folder, photo] = if cfg!(target_os = "linux") { ["Photos\\İz", "A.JPG"] } else { ["photos\\i\u{307}z", "a.jpg"] };
-        assert_eq!(key_under(root, &root.join("Photos").join("İz")).as_deref(), Some(folder));
-        assert_eq!(child_key("photos", "A.JPG"), format!("photos\\{photo}"));
+        let [album, name, photo] = if cfg!(target_os = "linux") { ["Photos", "İz", "A.JPG"] } else { ["photos", "i\u{307}z", "a.jpg"] };
+        assert_eq!(key_under(root, &root.join("Photos").join("İz")), Some([album, name].join(MAIN_SEPARATOR_STR)));
+        assert_eq!(child_key("photos", "A.JPG"), ["photos", photo].join(MAIN_SEPARATOR_STR));
         assert_eq!(child_key("", "A.JPG"), photo);
     }
 
@@ -612,14 +614,14 @@ mod tests {
     impl TreeSource for Big {
         fn list(&mut self, side: Side, rel: &str) -> std::io::Result<Vec<TreeItem>> {
             *self.listed.entry((side, rel.to_string())).or_default() += 1;
-            let depth = if rel.is_empty() { 0 } else { rel.matches('\\').count() + 1 };
+            let depth = std::path::Path::new(rel).components().count();
             let dir = |name: String| TreeItem { name, dir: true, size: 0, modified_ms: T, link: false };
             Ok(match depth {
                 0 => (0..100).map(|i| dir(format!("d{i:03}"))).collect(),
                 1 => (0..10).map(|i| dir(format!("s{i}"))).collect(),
                 _ => (0..100)
                     .map(|i| {
-                        let odd = side == Side::Right && rel == "d042\\s7" && i == 13;
+                        let odd = i == 13 && side == Side::Right && std::path::Path::new(rel) == std::path::Path::new("d042/s7");
                         TreeItem { name: format!("f{i:02}"), dir: false, size: if odd { 11 } else { 10 }, modified_ms: T, link: false }
                     })
                     .collect(),

@@ -3735,36 +3735,38 @@ fn general(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
     // Right-click menu (design 1.6, M23): groups by what a person wants to change. The rows stood in the order they were added,
     // two of them in the Tabs part above and Flatten under Advanced, and "Hidden commands" read as ours (FAQ #9)
     part_at(v.len(), Sub::ContextMenu);
-    v.push(section(p, t!("Hangi menü açılır")));
-    v.push(card(
-        p,
-        L::Menu,
-        t!("Her zaman klasik Windows menüsü"),
-        Some(t!("Sağ tık, kirifiles'ın menüsü yerine Windows'un klasik menüsünü açar")),
-        sw("always-classic", p, s.menu.always_classic, |s, v| s.menu.always_classic = v),
-    ));
-    v.push(card(
-        p,
-        L::Rows3,
-        t!("Her zaman klasik tarzda menü (kirifiles)"),
-        Some(t!("Windows'un klasik menüsünü açmak yerine kirifiles'ın kendi menüsünü (tema, HyperGlass ve animasyonlarla) çizer. Açıkken şu seçenekleri geçersiz kılar: \"Simge düğmeleri yerine satırlar\" (açık), \"Kabuk uzantılarını alt menüye taşı\" (kapalı), \"Diğer programların komutları şuradan gelsin\" (Yalnızca klasik menü) ve \"Aynı komut iki menüde de varsa klasik olanı göster\" (açık).")),
-        sw("classic-style-menu", p, s.menu.classic_style, |s, v| s.menu.classic_style = v),
-    ));
-    // (Shift+right-click opened the classic menu until issue 833; kept as a choice, off)
-    v.push(card(
-        p,
-        L::Menu,
-        t!("Shift+sağ tık Windows'un klasik menüsünü açsın"),
-        Some(t!("Kapalıyken Shift+sağ tık kirifiles'ın menüsünü bütün komutlarıyla açar.")),
-        sw("shift-classic", p, s.menu.shift_classic, |s, v| s.menu.shift_classic = v),
-    ));
-    v.push(card(
-        p,
-        L::Clock,
-        t!("Son kullanılanlarda kirifiles menüsü"),
-        Some(t!("Giriş sayfasındaki son kullanılan öğelere sağ tıklayınca Windows'un menüsü yerine kirifiles'ın menüsü açılır")),
-        sw("home-recent-menu", p, s.menu.home_recent_own_menu, |s, v| s.menu.home_recent_own_menu = v),
-    ));
+    if cfg!(windows) {
+        v.push(section(p, t!("Hangi menü açılır")));
+        v.push(card(
+            p,
+            L::Menu,
+            t!("Her zaman klasik Windows menüsü"),
+            Some(t!("Sağ tık, kirifiles'ın menüsü yerine Windows'un klasik menüsünü açar")),
+            sw("always-classic", p, s.menu.always_classic, |s, v| s.menu.always_classic = v),
+        ));
+        v.push(card(
+            p,
+            L::Rows3,
+            t!("Her zaman klasik tarzda menü (kirifiles)"),
+            Some(t!("Windows'un klasik menüsünü açmak yerine kirifiles'ın kendi menüsünü (tema, HyperGlass ve animasyonlarla) çizer. Açıkken şu seçenekleri geçersiz kılar: \"Simge düğmeleri yerine satırlar\" (açık), \"Kabuk uzantılarını alt menüye taşı\" (kapalı), \"Diğer programların komutları şuradan gelsin\" (Yalnızca klasik menü) ve \"Aynı komut iki menüde de varsa klasik olanı göster\" (açık).")),
+            sw("classic-style-menu", p, s.menu.classic_style, |s, v| s.menu.classic_style = v),
+        ));
+        // (Shift+right-click opened the classic menu until issue 833; kept as a choice, off)
+        v.push(card(
+            p,
+            L::Menu,
+            t!("Shift+sağ tık Windows'un klasik menüsünü açsın"),
+            Some(t!("Kapalıyken Shift+sağ tık kirifiles'ın menüsünü bütün komutlarıyla açar.")),
+            sw("shift-classic", p, s.menu.shift_classic, |s, v| s.menu.shift_classic = v),
+        ));
+        v.push(card(
+            p,
+            L::Clock,
+            t!("Son kullanılanlarda kirifiles menüsü"),
+            Some(t!("Giriş sayfasındaki son kullanılan öğelere sağ tıklayınca Windows'un menüsü yerine kirifiles'ın menüsü açılır")),
+            sw("home-recent-menu", p, s.menu.home_recent_own_menu, |s, v| s.menu.home_recent_own_menu = v),
+        ));
+    }
     v.push(section(p, t!("kirifiles'ın komutları")));
     v.push(card(
         p,
@@ -3845,39 +3847,41 @@ fn general(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
         Some(t!("Klasördeki tüm alt klasörlerin dosyalarını tek seviyeye taşır. Ctrl+Z ile geri alınır.")),
         sw("flatten", p, s.show_flatten, |s, v| s.show_flatten = v),
     ));
-    v.push(section(p, t!("Diğer programların komutları")));
-    v.push(card(
-        p,
-        L::Layers,
-        t!("Diğer programların komutları şuradan gelsin"),
-        Some(t!("Windows 11'in yeni menüsündekiler, klasik menüdekiler ya da ikisi birden.")),
-        dropdown(
-            "program-cmds",
+    if cfg!(windows) {
+        v.push(section(p, t!("Diğer programların komutları")));
+        v.push(card(
             p,
-            s.menu.program_commands,
-            vec![
-                (ProgramCommands::Both, t!("İkisi de").to_string()),
-                (ProgramCommands::NewMenu, t!("Yalnızca yeni menü").to_string()),
-                (ProgramCommands::Classic, t!("Yalnızca klasik menü").to_string()),
-            ],
-            |s, v| s.menu.program_commands = v,
-        ),
-    ));
-    v.push(card(
-        p,
-        L::ListFilter,
-        t!("Aynı komut iki menüde de varsa klasik olanı göster"),
-        Some(t!("Bazı uygulamalar (NanaZip gibi) komutlarını hem Windows 11'in yeni menüsüne hem klasik menüye ekler; menüde yalnızca biri gösterilir. Kapalıyken yeni menüdeki, açıkken klasik menüdeki kalır.")),
-        sw("classic-cmds", p, s.menu.prefer_classic_commands, |s, v| s.menu.prefer_classic_commands = v),
-    ));
-    v.push(card(
-        p,
-        L::Ellipsis,
-        t!("Kabuk uzantılarını alt menüye taşı"),
-        Some(t!("Kapalıyken diğer uygulamaların öğeleri menünün sonunda listelenir.")),
-        sw("shell-sub", p, s.menu.shell_submenu, |s, v| s.menu.shell_submenu = v),
-    ));
-    v.push(hidden_commands_card(p, s));
+            L::Layers,
+            t!("Diğer programların komutları şuradan gelsin"),
+            Some(t!("Windows 11'in yeni menüsündekiler, klasik menüdekiler ya da ikisi birden.")),
+            dropdown(
+                "program-cmds",
+                p,
+                s.menu.program_commands,
+                vec![
+                    (ProgramCommands::Both, t!("İkisi de").to_string()),
+                    (ProgramCommands::NewMenu, t!("Yalnızca yeni menü").to_string()),
+                    (ProgramCommands::Classic, t!("Yalnızca klasik menü").to_string()),
+                ],
+                |s, v| s.menu.program_commands = v,
+            ),
+        ));
+        v.push(card(
+            p,
+            L::ListFilter,
+            t!("Aynı komut iki menüde de varsa klasik olanı göster"),
+            Some(t!("Bazı uygulamalar (NanaZip gibi) komutlarını hem Windows 11'in yeni menüsüne hem klasik menüye ekler; menüde yalnızca biri gösterilir. Kapalıyken yeni menüdeki, açıkken klasik menüdeki kalır.")),
+            sw("classic-cmds", p, s.menu.prefer_classic_commands, |s, v| s.menu.prefer_classic_commands = v),
+        ));
+        v.push(card(
+            p,
+            L::Ellipsis,
+            t!("Kabuk uzantılarını alt menüye taşı"),
+            Some(t!("Kapalıyken diğer uygulamaların öğeleri menünün sonunda listelenir.")),
+            sw("shell-sub", p, s.menu.shell_submenu, |s, v| s.menu.shell_submenu = v),
+        ));
+        v.push(hidden_commands_card(p, s));
+    }
     v.push(section(p, t!("Görünüm")));
     // the icon buttons' row as ordinary rows (2026-12-14)
     v.push(card(
@@ -3933,14 +3937,15 @@ fn general(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
         },
         cx,
     ));
-    v.push(card(
-        p,
-        L::Zap,
-        t!("Menüyü önceden hazırla"),
-        Some(t!("İşaretçi bir öğenin üzerinde durunca menüsü arka planda hazırlanır; sağ tık onu hemen açar. Windows'un kabuk uzantıları sağ tıklanmayan öğeler için de çalışır.")),
-        sw("prepare-menu", p, s.menu.prepare_on_hover, |s, v| s.menu.prepare_on_hover = v),
-    ));
-
+    if cfg!(windows) {
+        v.push(card(
+            p,
+            L::Zap,
+            t!("Menüyü önceden hazırla"),
+            Some(t!("İşaretçi bir öğenin üzerinde durunca menüsü arka planda hazırlanır; sağ tık onu hemen açar. Windows'un kabuk uzantıları sağ tıklanmayan öğeler için de çalışır.")),
+            sw("prepare-menu", p, s.menu.prepare_on_hover, |s, v| s.menu.prepare_on_hover = v),
+        ));
+    }
     // Mouse and touchpad (design 1.9.3, M20): the scrolling switch, and Ctrl+wheel and the pinch from Layout and sorting, where
     // people did not look for what a mouse does
     part_at(v.len(), Sub::Scrolling);
@@ -4385,7 +4390,8 @@ fn accent_card(p: &Palette, s: &Settings) -> AnyElement {
             .hover(|d| d.bg(p.pressed))
             .child(label)
     };
-    let mut row = h_flex().flex_wrap().gap_2().items_center().justify_end().child(chip("accent-windows", t!("Windows'un rengi"), current.is_none(), p).on_click(|_, _, cx| settings::update(cx, |s| s.accent_color.clear())));
+    let system = if cfg!(windows) { t!("Windows'un rengi") } else { t!("Varsayılan") };
+    let mut row = h_flex().flex_wrap().gap_2().items_center().justify_end().child(chip("accent-windows", system, current.is_none(), p).on_click(|_, _, cx| settings::update(cx, |s| s.accent_color.clear())));
     // the swatches as one block: on a narrow window they go down a line together, not one by one (Discord, 2026-12-01: "the accent
     // colour row wraps too much")
     let mut swatches = h_flex().flex_shrink_0().gap_2().items_center();
@@ -4428,11 +4434,11 @@ fn accent_card(p: &Palette, s: &Settings) -> AnyElement {
         L::Palette,
         t!("Vurgu rengi"),
         // (a colour picked here changed nothing and nobody said why: issue 7583)
-        Some(if crate::themes::has_accent(p.dark) {
-            t!("Kullandığınız tema kendi vurgu rengini getiriyor, bu yüzden buradaki seçim şu an görünmüyor. Temayı değiştirince geçerli olur.")
+        if crate::themes::has_accent(p.dark) {
+            Some(t!("Kullandığınız tema kendi vurgu rengini getiriyor, bu yüzden buradaki seçim şu an görünmüyor. Temayı değiştirince geçerli olur."))
         } else {
-            t!("Düğmelerin, seçimin ve vurguların rengi: Windows'unki, hazır renklerden biri ya da kendi yazdığınız renk.")
-        }),
+            cfg!(windows).then(|| t!("Düğmelerin, seçimin ve vurguların rengi: Windows'unki, hazır renklerden biri ya da kendi yazdığınız renk."))
+        },
         row.into_any_element(),
     )
 }
@@ -4448,7 +4454,22 @@ fn screen_is_on_the_other_card(why: &str) -> bool {
     why.contains("0x887A0004")
 }
 
+pub(crate) fn shown_backdrop(s: &Settings) -> BackdropPref {
+    if cfg!(windows) {
+        return s.backdrop;
+    }
+    match s.backdrop_in_use() {
+        BackdropPref::Glass | BackdropPref::Acrylic => BackdropPref::Acrylic,
+        _ => BackdropPref::Solid,
+    }
+}
+
 fn backdrop_card(p: &Palette, s: &Settings) -> AnyElement {
+    if !cfg!(windows) {
+        let choices = vec![(BackdropPref::Solid, t!("Düz").into()), (BackdropPref::Acrylic, t!("Akrilik").into())];
+        let control = dropdown("backdrop", p, shown_backdrop(s), choices, |s, v| s.backdrop = v);
+        return card(p, L::Layers, t!("Pencere arka planı"), None, control);
+    }
     // On a Windows without materials (before Windows 11 22H2, issue 24) the windows are "Solid" whatever was chosen, and that is the
     // one choice shown: a list of four materials that all look the same would be a lie.
     let choices = if crate::settings::materials_available() {
@@ -4534,6 +4555,7 @@ fn backdrop_card(p: &Palette, s: &Settings) -> AnyElement {
 
 /// "Glass" (design 1.2.2, M15): three set-ups of where HyperGlass is, side by side like the run mode's (`glass_preset`), "Custom"
 /// while the rows below make none. Under it, always, the one thing glass costs that people asked about (FAQ #2: OBS, Discord calls).
+#[cfg(windows)]
 fn glass_preset_card(p: &Palette, s: &Settings) -> AnyElement {
     use crate::glass_preset::Preset;
     use crate::settings_cards::{Card, cards, glass_preview, note_line, note_pick};
@@ -4610,6 +4632,7 @@ pub(crate) fn glass_preset_select(p: &Palette, s: &Settings) -> AnyElement {
 /// The HyperGlass sliders, always on the Glass page (they were made only while the window's material was HyperGlass, so someone
 /// with Mica could not tune the Dock's glass at all, which reads them too: design 1.2.2). Dimmed, with a line, only while nothing
 /// uses HyperGlass: neither the window nor a running Dock with glass islands.
+#[cfg(windows)]
 fn hyperglass_tuning(p: &Palette, s: &Settings, cx: &mut App) -> AnyElement {
     let window = s.backdrop_in_use() == BackdropPref::Glass || crate::glass::forced();
     let unused = (!(window || crate::dock_page::draws_glass(s))).then_some(t!("Şu an HyperGlass'ı kullanan bir şey yok: pencerenin arka planı HyperGlass değil, Dock da kapalı ya da düz."));
@@ -4618,6 +4641,7 @@ fn hyperglass_tuning(p: &Palette, s: &Settings, cx: &mut App) -> AnyElement {
 
 /// The five HyperGlass values, in the order of the card. The number is also the slider's id.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[cfg(any(windows, test))]
 enum Hg {
     Frost,
     Tint,
@@ -4626,6 +4650,7 @@ enum Hg {
     Surface,
 }
 
+#[cfg(any(windows, test))]
 impl Hg {
     const ALL: [Hg; 5] = [Hg::Frost, Hg::Tint, Hg::Refraction, Hg::Saturation, Hg::Surface];
 
@@ -4746,6 +4771,7 @@ impl Render for SliderGhost {
 
 /// A slider for one HyperGlass value: a thin track filled up to a round thumb. A click puts the thumb there, a drag moves it, the arrow
 /// keys move it while it has the focus. Every step is applied and drawn at once and written to the file once the steps settle.
+#[cfg(windows)]
 fn slider(which: Hg, p: &Palette, value: u8, default: u8, focus: FocusHandle, dragging: bool) -> AnyElement {
     let spec = SliderSpec {
         id: which as usize,
@@ -5002,6 +5028,7 @@ pub(crate) fn hg_focus(cx: &mut App, i: usize) -> FocusHandle {
 /// The HyperGlass card: five sliders for the look of the glass, each with its value, and a button back to the shipped look. An
 /// expander, closed until opened (design 1.2.2: seven rows of fine tuning would otherwise always fill the Glass page). `unused` is
 /// the line for while nothing uses HyperGlass: then the rows are dimmed under it, and the header still opens the card.
+#[cfg(windows)]
 fn hyperglass_card(p: &Palette, s: &Settings, unused: Option<&'static str>, cx: &mut App) -> AnyElement {
     let reset = button("hg-reset", p, t!("Varsayılana dön"), |_, cx| settings::update(cx, |s| s.reset_hyperglass()));
     let drag_on = cx.has_active_drag();
@@ -5269,8 +5296,10 @@ fn appearance(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
         )),
         // Look and feel › Glass and transparency (design 1.2.2, M15): where glass is, then the window's and the menus' materials,
         // then the HyperGlass sliders (the Dock's glass rows follow from the Dock's table, `dock_page::Section::Glass`)
+        #[cfg(windows)]
         (ag(AppearanceGroup::Glass), glass_preset_card(p, s)),
         (ag(AppearanceGroup::Glass), backdrop_card(p, s)),
+        #[cfg(windows)]
         (ag(AppearanceGroup::Glass), card(
             p,
             L::Layers,
@@ -5291,6 +5320,7 @@ fn appearance(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
                 |s, v| s.menu_material = v,
             ),
         )),
+        #[cfg(windows)]
         (ag(AppearanceGroup::Glass), hyperglass_tuning(p, s, cx)),
         (ag(AppearanceGroup::Theme), accent_card(p, s)),
         (ag(AppearanceGroup::Theme), accent_parts_card(p, s, cx)),
@@ -5666,6 +5696,7 @@ fn appearance(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
             sw("grid-fill-width", p, s.grid_fill_width, |s, v| { s.grid_fill_width = v; if v { s.grid_center = false; } }),
         )),
         (ag(AppearanceGroup::Files), card(p, L::MoveHorizontal, t!("Döşemeleri ortala"), None, sw("grid-center", p, s.grid_center, |s, v| { s.grid_center = v; if v { s.grid_fill_width = false; } }))),
+        #[cfg(windows)]
         (ag(AppearanceGroup::Window), card(
             p,
             L::Image,
@@ -9634,6 +9665,10 @@ mod ext_tests {
     }
 }
 
+pub(crate) fn default_fm_title() -> &'static str {
+    if cfg!(windows) { t!("Klasörler, Win+E ve Dosya Gezgini kirifiles'ta açılsın") } else { t!("Klasörler kirifiles'ta açılsın") }
+}
+
 fn advanced(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
     let start_on = rf_win::dialogs::starts_with_windows();
     // (the fork samples the two loads only while asked, and the ask lasts 30 s: every look at this page renews it)
@@ -9660,8 +9695,9 @@ fn advanced(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
     // while kirifiles is the default file manager: archives can be given to it too (only the
     // user can pick the default app, in Windows' own page). Otherwise the row is dimmed and says what it needs: it used to vanish,
     // and the Archives page did not say why it was not there (design 1.4.6).
-    note_as(Sub::FilesArchives);
+    #[cfg(windows)]
     let archives = {
+        note_as(Sub::FilesArchives);
         let row = card(
             p,
             L::FileArchive,
@@ -9674,7 +9710,7 @@ fn advanced(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
                 }
             }),
         );
-        if dfm_on { row } else { inert_with_line(p, 50., t!("Yalnızca “{x}” açıkken işe yarar.").replace("{x}", t!("Klasörler, Win+E ve Dosya Gezgini kirifiles'ta açılsın")), row) }
+        if dfm_on { row } else { inert_with_line(p, 50., t!("Yalnızca “{x}” açıkken işe yarar.").replace("{x}", default_fm_title()), row) }
     };
     let mut out: Vec<AnyElement> = Vec::new();
     part_at(out.len(), Sub::GeneralBackup);
@@ -9908,6 +9944,7 @@ fn advanced(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
     part_at(out.len(), Sub::WindowsExplorer);
     // Explorer's windows are caught by the file manager's own process, so with background mode off only while a window is open: the
     // row still works then, so it stays live and says so (design 1.0, "works only while kirifiles runs")
+    #[cfg(windows)]
     let catch_explorer = card(
         p,
         L::ExternalLink,
@@ -9915,6 +9952,7 @@ fn advanced(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
         Some(t!("Bir program bir klasörü Explorer'da açınca pencere kapanır ve klasör burada açılır. Bu Bilgisayar ve Denetim Masası Explorer'da kalır.")),
         sw("catch-explorer", p, s.catch_explorer_windows, |s, v| s.catch_explorer_windows = v),
     );
+    #[cfg(windows)]
     let catch_explorer = if s.run_in_background {
         catch_explorer
     } else {
@@ -9928,8 +9966,8 @@ fn advanced(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
     let open_folders = card(
         p,
         L::AppWindow,
-        t!("Klasörler, Win+E ve Dosya Gezgini kirifiles'ta açılsın"),
-        Some(t!("Klasörler, Win+E ve Dosya Gezgini'nin kendisi kirifiles'ta açılır, yalnızca bu Windows kullanıcısı için. Dosya Gezgini'ni geri almak için kapatın.")),
+        default_fm_title(),
+        cfg!(windows).then(|| t!("Klasörler, Win+E ve Dosya Gezgini'nin kendisi kirifiles'ta açılır, yalnızca bu Windows kullanıcısı için. Dosya Gezgini'ni geri almak için kapatın.")),
         switch("dfm", p, dfm_on, move |window, cx| {
             // (on the one worker of these writes, so an Undo runs after the turning on it undoes)
             let done = crate::settings_risky::default_fm(if dfm_on { crate::settings_risky::Fm::Off } else { crate::settings_risky::Fm::On });
@@ -9953,7 +9991,10 @@ fn advanced(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
     } else {
         open_folders
     };
-    out.extend(vec![run_mode_card(p, s), open_folders, catch_explorer]);
+    out.extend(cfg!(windows).then(|| run_mode_card(p, s)));
+    out.push(open_folders);
+    #[cfg(windows)]
+    out.push(catch_explorer);
     // (Explorer's own icon on the taskbar starts Explorer itself, which the switches above may not catch: issue 4618)
     #[cfg(windows)]
     out.push(crate::taskbar_pin::row(p, cx));
@@ -10044,8 +10085,11 @@ fn advanced(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
         }
         out.push(card(p, L::TriangleAlert, title, Some(&text), take));
     }
-    part_at(out.len(), Sub::FilesArchives);
-    out.push(archives);
+    #[cfg(windows)]
+    {
+        part_at(out.len(), Sub::FilesArchives);
+        out.push(archives);
+    }
     // kirifiles and Windows › Open and Save windows (design 1.1.3, M14): the switch heads an expander with what belongs to it, so
     // its rows show whatever the switch says (dimmed while it is off) and the page no longer reads as six unrelated cards
     part_at(out.len(), Sub::WindowsDialogs);
@@ -10416,7 +10460,10 @@ fn privacy(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
             .into_any_element(),
     ];
     // (a page this system leaves out would open empty: the Dock's on Linux)
-    for (i, (to, mark, title, state)) in rows.into_iter().filter(|r| nav::on_this_system(r.0)).enumerate() {
+    for (i, (to, mark, title, state)) in rows.into_iter().filter(|r| match r.0 {
+        Sub::Updates => nav::field_on_this_system(Sub::Updates, "auto_update"),
+        sub => nav::on_this_system(sub),
+    }).enumerate() {
         out.push(
             shell(p)
                 .id(("privacy-row", i))
@@ -10460,13 +10507,18 @@ pub(crate) fn open_url(url: &'static str) {
     });
 }
 
-/// The update channels as the list names them.
-pub(crate) fn update_channels() -> Vec<(crate::settings::UpdateChannel, String)> {
-    vec![
-        (crate::settings::UpdateChannel::Stable, t!("Kararlı (Stable)").into()),
-        (crate::settings::UpdateChannel::Canary, "Canary".into()),
-        (crate::settings::UpdateChannel::Nightly, "Nightly".into()),
-    ]
+pub(crate) fn update_channel_label(state: &crate::installer::State, channel: crate::settings::UpdateChannel) -> &'static str {
+    use crate::installer::State;
+    use crate::settings::UpdateChannel;
+    match state {
+        State::NotInstalled => t!("Elle güncellenir"),
+        State::Store | State::StoreUpdate => "Microsoft Store",
+        _ => match channel {
+            UpdateChannel::Canary if cfg!(windows) => "Canary",
+            UpdateChannel::Nightly if cfg!(windows) => "Nightly",
+            _ => t!("Kararlı (Stable)"),
+        },
+    }
 }
 
 /// Update status and the button that fits it (Settings → About).
@@ -10765,15 +10817,21 @@ fn about(p: &Palette, cx: &mut App) -> Vec<AnyElement> {
     // looked for the update channel under General and Advanced; About was the one place they did not look
     part_at(v.len(), Sub::Updates);
     v.push(update_card(p, &s));
-    v.push(card(p, L::Download, t!("Güncellemeleri kendiliğinden denetle ve indir"), Some(t!("Yalnızca Kiri Files GitHub sürümleri kullanılır. İndirme arka planda yapılır; yeniden başlatmayı siz seçersiniz.")), sw("auto-upd", p, s.auto_update, |s, value| s.auto_update = value)));
-    v.push(card(
-        p,
-        L::Sparkles,
-        t!("Güncelleme kanalı"),
-        None,
-        dropdown("update-channel", p, s.beta_updates, update_channels(), |s, value| s.beta_updates = value),
-    ));
-    v.push(skipped_update_card(p, &s));
+    let automatic = nav::field_on_this_system(Sub::Updates, "auto_update");
+    if automatic {
+        v.push(card(p, L::Download, t!("Güncellemeleri kendiliğinden denetle ve indir"), Some(t!("Yalnızca Kiri Files GitHub sürümleri kullanılır. İndirme arka planda yapılır; yeniden başlatmayı siz seçersiniz.")), sw("auto-upd", p, s.auto_update, |s, value| s.auto_update = value)));
+    }
+    let state = crate::installer::state();
+    if nav::field_on_this_system(Sub::Updates, "beta_updates") {
+        use crate::settings::UpdateChannel::{Canary, Nightly, Stable};
+        let choices = [Stable, Canary, Nightly].into_iter().map(|ch| (ch, update_channel_label(&state, ch).into())).collect();
+        v.push(card(p, L::Sparkles, t!("Güncelleme kanalı"), None, dropdown("update-channel", p, s.beta_updates, choices, |s, value| s.beta_updates = value)));
+    } else {
+        v.push(card(p, L::Sparkles, t!("Güncelleme kanalı"), Some(update_channel_label(&state, s.beta_updates)), div().into_any_element()));
+    }
+    if automatic {
+        v.push(skipped_update_card(p, &s));
+    }
     v.push(card(
         p,
         L::Sparkles,
@@ -11424,6 +11482,26 @@ fn folder_list(
 }
 
 #[cfg(test)]
+mod update_tests {
+    use super::update_channel_label;
+    use crate::installer::State;
+    use crate::settings::UpdateChannel::{Canary, Nightly, Stable};
+    use crate::t;
+
+    #[test]
+    fn update_labels_match_the_package_even_after_importing_settings() {
+        for channel in [Stable, Canary, Nightly] {
+            assert_eq!(update_channel_label(&State::NotInstalled, channel), t!("Elle güncellenir"));
+            assert_eq!(update_channel_label(&State::Store, channel), "Microsoft Store");
+            assert_eq!(update_channel_label(&State::StoreUpdate, channel), "Microsoft Store");
+            let label = update_channel_label(&State::Idle, channel);
+            assert_eq!(label, update_channel_label(&State::Checking, channel));
+            assert_eq!(label == t!("Kararlı (Stable)"), !cfg!(windows) || channel == Stable);
+        }
+    }
+}
+
+#[cfg(test)]
 mod search_tests {
     use super::{COLLECT, COLLECT_AT, Found, matching};
     use crate::settings_nav::Sub;
@@ -11486,13 +11564,18 @@ mod search_tests {
         let f = |title: &str, sub: Sub| Found { title: title.into(), desc: None, sub, expander: None, experimental: false, keys: String::new(), choices: Vec::new() };
         let all = vec![f("İmleç hareket bulanıklığı", Sub::HyperMouse), f("Sallayınca imleci büyüt", Sub::HyperMouse), f("Akıcı kaydırma", Sub::Scrolling), f("Klavye kısayolları", Sub::Shortcuts)];
         let titles = |q: &str| matching(all.clone(), q).into_iter().map(|f| f.title).collect::<Vec<_>>();
-        assert_eq!(titles("HyperMouse"), vec!["İmleç hareket bulanıklığı", "Sallayınca imleci büyüt"]);
-        assert_eq!(titles("hyper mouse"), vec!["İmleç hareket bulanıklığı", "Sallayınca imleci büyüt"]);
-        // the blurb of the page counts: its words find the page's settings
-        assert!(titles("sallayınca büyüyen").contains(&"İmleç hareket bulanıklığı".to_string()));
+        let expected = if cfg!(windows) { vec!["İmleç hareket bulanıklığı", "Sallayınca imleci büyüt"] } else { vec![] };
+        assert_eq!(titles("HyperMouse"), expected);
+        assert_eq!(titles("hyper mouse"), expected);
+        assert_eq!(titles("sallayınca büyüyen").contains(&"İmleç hareket bulanıklığı".to_string()), cfg!(windows));
         // "Mouse and touchpad" is the page's English name (M20): a setting on it is found by it and by "fare" in Turkish
         assert_eq!(titles("fare ve dokunmatik yüzey"), vec!["Akıcı kaydırma"]);
         assert!(titles("mouse").contains(&"Akıcı kaydırma".to_string()));
+        #[cfg(not(windows))]
+        for query in ["default file manager", "xdg", "файловый менеджер по умолчанию"] {
+            let folder = f(super::default_fm_title(), Sub::WindowsExplorer);
+            assert_eq!(matching(vec![folder], query).len(), 1, "{query}");
+        }
         // a page name does not pull in settings from other pages
         assert!(!titles("HyperMouse").contains(&"Klavye kısayolları".to_string()));
     }
@@ -12526,19 +12609,19 @@ mod no_value_hides_tests {
         assert_eq!(page.matches("v.push(need(card(").count() + page.matches("v.push(need(shell(p).child(card_body(").count(), 5, "the four settings and the search for devices wait for Ferry");
     }
 
-    /// Add-ons › Add-on store (M8): its one setting is made before the page waits for the list and while the search reads it.
     #[test]
-    fn the_store_makes_its_setting_before_the_list_comes() {
-        // (the store is a function of its own since the add-ons got pages, M23: `page` is the search's branch and the store)
-        let search = fn_body(include_str!("addons_page.rs"), "page");
-        assert_eq!(search.matches("auto_update_card(p, cx)").count(), 1, "in the search's branch");
-        let page = fn_body(include_str!("addons_page.rs"), "store");
-        assert_eq!(page.matches("auto_update_card(p, cx)").count(), 1, "on the page");
-        let loading = page.find("Eklenti listesi okunuyor").expect("the page says so while the list loads");
-        for (at, _) in page.match_indices("auto_update_card(p, cx)") {
-            assert!(at < loading, "made before the page waits for the list");
+    fn the_store_and_search_share_settings_before_the_list_loads() {
+        let source = include_str!("addons_page.rs");
+        let settings = fn_body(source, "store_settings");
+        assert_eq!(settings.matches("auto_update_card(p, cx)").count(), 1);
+        assert_eq!(source.matches("auto_update_card(p, cx)").count(), 1);
+        for name in ["page", "store"] {
+            let page = fn_body(source, name);
+            let (before_manifest, _) = page.split_once("let manifest =").expect("the store reads the catalog");
+            assert_eq!(before_manifest.matches("store_settings(p, cx)").count(), 1, "{name}");
+            assert_eq!(page.matches("store_settings(p, cx)").count(), 1, "{name}");
+            assert!(!page.contains("addons_auto_update"), "duplicate setting on {name}");
         }
-        assert!(!page.contains("addons_auto_update"), "no second card for it after the list");
     }
 
     /// kirifiles and Windows (M14): its three pages' parts in `advanced`. The shell switch is made only for an installed copy with

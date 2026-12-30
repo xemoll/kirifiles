@@ -37,10 +37,13 @@ const fn tile(id: &'static str, title: Option<&'static str>, home: Option<Sub>) 
 /// slides up, HyperIsland, Alt+Tab, live wallpapers, every command, every tray icon, the taskbar layout, where folders from other
 /// programs open.
 pub(crate) const MOST_ASKED: [Tile; 12] = [
+    #[cfg(not(windows))]
+    tile("preset:default_fm", Some("Klasörler kirifiles'ta açılsın"), Some(Sub::WindowsExplorer)),
+    #[cfg(windows)]
     tile("preset:run_mode", Some("kirifiles nasıl çalışsın"), Some(Sub::WindowsExplorer)),
     tile("preset:glass", Some("Cam"), Some(Sub::AppearanceGlass)),
     tile("dock_magnify", None, None),
-    tile("beta_updates", Some("Güncelleme kanalı"), None),
+    tile("preset:updates", Some("Güncelleme kanalı"), Some(Sub::Updates)),
     tile("shell_taskbar_fully_hidden", None, None),
     tile("dock_hyperisland", None, None),
     // (the switcher's own switch since M28, the Alt+Tab page's hero)
@@ -122,9 +125,10 @@ fn on_off(on: bool) -> &'static str {
 fn value_and_control(id: &'static str, p: &Palette, s: &Settings, cx: &mut App) -> (String, Option<AnyElement>) {
     use crate::settings_view::{glass_preset_name, glass_preset_select, launch_window_choices, launch_window_control, run_mode_words_now, sw};
     match id {
+        "preset:default_fm" => (on_off(crate::DEFAULT_FM.load(std::sync::atomic::Ordering::Relaxed)).into(), None),
         "preset:run_mode" => (run_mode_words_now(s, cx).unwrap_or_default().to_string(), None),
         "preset:glass" => (glass_preset_name(crate::glass_preset::of(s)).to_string(), Some(glass_preset_select(p, s))),
-        "beta_updates" => (t!("Elle güncellenir").into(), None),
+        "preset:updates" => (crate::settings_view::update_channel_label(&crate::installer::state(), s.beta_updates).into(), None),
         "menu_show_all" => (on_off(s.menu_show_all).to_string(), Some(sw("menu-all", p, s.menu_show_all, |s, v| s.menu_show_all = v))),
         "launch_in_new_window" => (launch_window_choices().into_iter().find(|(c, _)| *c == s.launch_in_new_window).map(|(_, l)| l).unwrap_or_default(), Some(launch_window_control(p, s))),
         "desktop_live_wallpaper" => match crate::desktop_page::switch_of(s, id) {
@@ -208,7 +212,7 @@ pub(crate) fn page(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
         .enumerate()
         .filter_map(|(i, (t, (sub, title, mark)))| {
             // (a home this system leaves out: the Dock's tiles on Linux)
-            if !crate::settings_nav::on_this_system(sub) {
+            if !crate::settings_nav::field_on_this_system(sub, t.id) {
                 return None;
             }
             let (value, control) = value_and_control(t.id, p, s, cx);
@@ -220,7 +224,7 @@ pub(crate) fn page(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
     out.push(div().grid().grid_cols(cols).gap_2().children(tiles).into_any_element());
     // Features: the hero switches as chips
     out.push(heading(p, t!("Ana özellikler")));
-    out.push(h_flex().flex_wrap().gap_2().children(FEATURES.iter().enumerate().map(|(i, &(id, name, ic))| feature_chip(p, s, i, id, name, ic, cx))).into_any_element());
+    out.push(h_flex().flex_wrap().gap_2().children(FEATURES.iter().filter(|f| feature_available(f.0)).enumerate().map(|(i, &(id, name, ic))| feature_chip(p, s, i, id, name, ic, cx))).into_any_element());
     // Recently changed, with Undo; then how many settings differ from their defaults
     out.push(heading(p, t!("Son değiştirilenler")));
     let rows = drawn(s, |d| d.recent.clone());
@@ -282,6 +286,11 @@ pub(crate) fn page(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
         }
     }
     out
+}
+
+fn feature_available(id: &str) -> bool {
+    let page = if id == "org:auto_enabled" { Some(Sub::Organizer) } else { crate::settings_reset::sub_of_field(id) };
+    page.is_some_and(|sub| crate::settings_nav::field_on_this_system(sub, id))
 }
 
 /// A feature's state: on, and whether its switch can be used now (the Dock's, while the shell holds it on, cannot).
@@ -368,6 +377,9 @@ fn recent_rows(s: &Settings) -> Vec<Option<(Sub, Option<String>, Option<String>)
         .iter()
         .map(|(field, old, _)| {
             let (sub, title) = crate::settings_view::row_of_id(field)?;
+            if !crate::settings_nav::field_on_this_system(sub, field) {
+                return None;
+            }
             let words = if title.is_some() && titled < RECENT_SHOWN {
                 titled += 1;
                 with_old_value(s, field, old).and_then(|then| crate::settings_spec::value_words(field, &then))
@@ -406,7 +418,7 @@ fn recordable(field: &str) -> bool {
         && !crate::settings_reset::KEEP_PRIVATE.contains(&field)
         // (its Undo writes the old value and nothing else, which leaves these two half put back)
         && !crate::settings_changed::MORE_THAN_A_VALUE.contains(&field)
-        && crate::settings_view::row_of_id(field).is_some_and(|r| r.1.is_some())
+        && crate::settings_view::row_of_id(field).is_some_and(|(sub, title)| title.is_some() && crate::settings_nav::field_on_this_system(sub, field))
 }
 
 /// The record a changed field is kept under and the fields that record holds: the field alone, or for a field of a merged choice
@@ -506,7 +518,7 @@ mod tests {
         for t in &MOST_ASKED {
             assert!(ids.insert(t.id), "{} has two tiles", t.id);
             let (sub, _, _) = target(t);
-            if !crate::settings_nav::on_this_system(sub) {
+            if !crate::settings_nav::field_on_this_system(sub, t.id) {
                 continue;
             }
             if let Some(title) = t.title {
@@ -523,6 +535,15 @@ mod tests {
             assert!(t.title.is_some() || crate::settings_view::row_of_id(t.id).is_some_and(|r| r.1.is_some()), "{}: no title", t.id);
         }
         assert_eq!(MOST_ASKED.len(), 12);
+        #[cfg(not(windows))]
+        {
+            let available: Vec<_> = FEATURES.iter().map(|f| f.0).filter(|id| super::feature_available(id)).collect();
+            assert_eq!(available, ["kirilook_enabled", "quick_search", "ferry_enabled"]);
+            assert_eq!(target(&MOST_ASKED[0]).1, crate::settings_view::default_fm_title());
+            let s = Settings { settings_recent: vec![("catch_explorer_windows".into(), "false".into(), 2), ("show_hidden".into(), "false".into(), 1)], ..Settings::default() };
+            assert!(matches!(super::recent_rows(&s).as_slice(), [None, Some(_)]));
+            assert!(!super::recordable("catch_explorer_windows"));
+        }
         for (id, ..) in FEATURES.iter().filter(|f| !f.0.starts_with("org:")) {
             let place = place_of(id).unwrap_or_else(|| panic!("{id} is no setting"));
             assert_ne!(place.role, Role::Bookkeeping, "{id}");

@@ -105,7 +105,7 @@ pub const CATS: [(Cat, L, &str); 13] = [
     (Cat::Overview, L::Grid2x2, "Genel bakış"),
     // (design 1.1, M14: what was "Windows ile bütünleşme" under the Dock, and the start and background switches of General: asked
     // first and most, R1, and the old page was named after the Dock and shell, not after Explorer, I1537)
-    (Cat::Windows, L::AppWindow, "kirifiles ve Windows"),
+    (Cat::Windows, L::AppWindow, if cfg!(windows) { "kirifiles ve Windows" } else { "Varsayılan uygulamalar" }),
     (Cat::Appearance, L::Palette, "Görünüm"),
     // (design 2.2: FAQ #13, people asked for "new window" and "separate windows", and looked for them under General)
     (Cat::Tabs, L::PanelTop, "Sekmeler ve pencereler"),
@@ -152,13 +152,16 @@ const fn s(sub: Sub, cat: Cat, icon: L, name: &'static str, blurb: &'static str,
 /// Every sub-page, in the order its category lists them.
 pub static SUBS: [SubInfo; 60] = [
     s(Sub::Overview, Cat::Overview, L::Grid2x2, "Genel bakış", "En çok sorulan ayarlar, son değişiklikler ve özellikler", true),
+    #[cfg(not(windows))]
+    s(Sub::WindowsExplorer, Cat::Windows, L::FolderOpen, "Dosya yöneticisi", "Klasörler kirifiles'ta açılsın", true),
+    #[cfg(windows)]
     s(Sub::WindowsExplorer, Cat::Windows, L::FolderOpen, "Dosya Gezgini'nin yerine", "Klasörler, Win+E ve Dosya Gezgini kirifiles'ta açılsın ya da Explorer kalsın", true),
-    s(Sub::WindowsStartup, Cat::Windows, L::Power, "Açılış ve arka plan", "Windows ile başlatma, pencere kapanınca arka planda çalışma", true),
+    s(Sub::WindowsStartup, Cat::Windows, L::Power, "Açılış ve arka plan", if cfg!(windows) { "Windows ile başlatma, pencere kapanınca arka planda çalışma" } else { "Oturum açıldığında kirifiles'ı aç" }, true),
     s(Sub::WindowsDialogs, Cat::Windows, L::AppWindow, "Aç ve Kaydet pencereleri", "Diğer programların Aç, Kaydet ve klasör seçme pencereleri", true),
     s(Sub::AppearanceTheme, Cat::Appearance, L::Palette, "Tema ve renkler", "Açık ve koyu tema, vurgu rengi, arka plan, simge teması", true),
     // the one home for "glass" (design 1.2.2, M15; FAQ #2: about thirty answers each had to name three or four switches on two
     // categories, the window's material under Theme and the Dock's solid background under the Dock)
-    s(Sub::AppearanceGlass, Cat::Appearance, L::Sparkles, "Cam ve saydamlık", "HyperGlass, Mica ve düz arka planlar; ekran görüntülerinde ne görünür", true),
+    s(Sub::AppearanceGlass, Cat::Appearance, L::Sparkles, "Cam ve saydamlık", if cfg!(windows) { "HyperGlass, Mica ve düz arka planlar; ekran görüntülerinde ne görünür" } else { "Pencere arka planı" }, true),
     // (design 1.2.3, M22: the five "compact" places were on three pages; three meet here with the font and the text size)
     s(Sub::AppearanceText, Cat::Appearance, L::Type, "Yazı ve sıklık", "Yazı tipi, yazı boyutu ve ne kadar sık", true),
     s(Sub::AppearanceWindow, Cat::Appearance, L::AppWindow, "Pencere", "Animasyonlar, menüler, Dosya Gezgini görünümü, durum çubuğu, Windows simgeleri", true),
@@ -252,7 +255,22 @@ pub fn on_this_system(sub: Sub) -> bool {
     if crate::addons_page::id_of_page(sub).is_some() {
         return crate::addons_page::has_page(sub);
     }
-    !(cfg!(target_os = "linux") && matches!(sub, Sub::DockGeneral | Sub::DockLook | Sub::DockLeft | Sub::DockMiddle | Sub::DockRight | Sub::DockAltTab | Sub::Desktop))
+    cfg!(windows) || !matches!(sub, Sub::WindowsDialogs | Sub::Admin | Sub::HyperMouse | Sub::DockGeneral | Sub::DockLook | Sub::DockLeft | Sub::DockMiddle | Sub::DockRight | Sub::DockAltTab | Sub::Desktop)
+}
+
+pub fn field_on_this_system(sub: Sub, field: &str) -> bool {
+    if !on_this_system(sub) {
+        return false;
+    }
+    if sub == Sub::Updates && matches!(field, "auto_update" | "dismissed_update" | "beta_updates") {
+        use crate::installer::State;
+        return !matches!(crate::installer::state(), State::NotInstalled | State::Store | State::StoreUpdate)
+            && (field != "beta_updates" || cfg!(windows));
+    }
+    cfg!(windows) || (!matches!(field,
+        "catch_explorer_windows" | "preset:glass" | "solid_cleartype" | "menu_material" | "app_icon"
+        | "addons_in_start" | "menu_programs_no_open_with" | "teracopy_in_drop_menu"
+    ) && !field.starts_with("dock_") && !field.starts_with("hg_"))
 }
 
 /// A category's sub-pages that are ready, in order.
@@ -580,7 +598,19 @@ mod tests {
         }
         // (the Windows pages are a category of their own on every system: setting the default file manager works on Linux too)
         let windows: Vec<Sub> = subs(Cat::Windows).iter().map(|i| i.sub).collect();
-        assert_eq!(windows, [Sub::WindowsExplorer, Sub::WindowsStartup, Sub::WindowsDialogs]);
+        assert_eq!(&windows[..2], &[Sub::WindowsExplorer, Sub::WindowsStartup]);
+        assert_eq!(windows.contains(&Sub::WindowsDialogs), cfg!(windows));
+        assert_eq!(on_this_system(Sub::Admin), cfg!(windows));
+        assert_eq!(on_this_system(Sub::HyperMouse), cfg!(windows));
+        assert_eq!(field_on_this_system(Sub::WindowsExplorer, "catch_explorer_windows"), cfg!(windows));
+        assert_eq!(field_on_this_system(Sub::AppearanceGlass, "preset:glass"), cfg!(windows));
+        assert_eq!(field_on_this_system(Sub::AppearanceGlass, "hg_frost"), cfg!(windows));
+        assert_eq!(field_on_this_system(Sub::AppearanceWindow, "app_icon"), cfg!(windows));
+        assert_eq!(field_on_this_system(Sub::Addons, "addons_in_start"), cfg!(windows));
+        assert_eq!(field_on_this_system(Sub::ContextMenu, "menu_programs_no_open_with"), cfg!(windows));
+        assert_eq!(field_on_this_system(Sub::Updates, "beta_updates"), cfg!(windows));
+        assert!(field_on_this_system(Sub::AppearanceGlass, "backdrop"));
+        assert!(field_on_this_system(Sub::WindowsStartup, "run_in_background"));
     }
 
     /// Previews (design 1.7, M19): the preview pane from Files and KiriLook's pages, its two last ones as one; KiriLook's own

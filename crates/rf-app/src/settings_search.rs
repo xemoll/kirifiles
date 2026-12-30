@@ -440,7 +440,13 @@ fn bonus(k: Kind) -> i32 {
 /// Keyed by the setting's title (its Turkish source, as the pages draw it today); a test checks that every title still exists.
 /// The first 33 lines are the search words of origin/main, all kept.
 pub(crate) const WORDS: &[(&str, &str)] = &[
+    #[cfg(not(windows))]
+    ("Güncelleme kanalı", "update channel updates güncelleme kanal канал обновлений"),
+    #[cfg(windows)]
     ("Güncelleme kanalı", "update channel stable canary nightly beta test builds prerelease güncelleme kanal beta test experimental updates test version new beta test sürümü"),
+    #[cfg(not(windows))]
+    ("Pencere arka planı", "window background blur acrylic solid opaque pencere arka plan bulanık düz фон окна размытие акрил непрозрачный"),
+    #[cfg(windows)]
     ("Pencere arka planı", "glass transparent see-through blur acrylic mica solid screenshot screen sharing cam şeffaf saydam bulanık ekran görüntüsü paylaşım hyperglass liquid glass transparency opacity not transparent opaque obs record recording screen share discord call stream capture black invisible snip kayıt yayın görünmüyor siyah стекло прозрачный размытие акрил слюда непрозрачный скриншот демонстрация экрана"),
     ("Menü arka planı", "glass transparent blur right-click context menu cam şeffaf saydam sağ tık acrylic mica transparency стекло прозрачный размытие контекстное меню правая кнопка"),
     ("Düz Dock (camsız)", "glass transparent see-through blur opaque taskbar screenshot screen sharing cam şeffaf saydam bulanık görev çubuğu ekran görüntüsü hyperglass transparency opacity not transparent obs record recording stream capture invisible black стекло прозрачный размытие непрозрачный панель задач скриншот демонстрация экрана убрать прозрачность"),
@@ -461,6 +467,8 @@ pub(crate) const WORDS: &[(&str, &str)] = &[
     ("Hızlı dosya işlemleri", "copy move speed slow stuck engine kopyala taşı hız yavaş takılıyor motor копирование перемещение скорость медленно зависло движок"),
     ("Başka programlardan açılan klasörler şurada açılsın", "new tab new window separate windows open folder tabs explorer win+e double click desktop yeni sekme yeni pencere ayrı pencere klasör aç sekmeler masaüstü disable tabs no tabs virtual desktop open in new window sekmesiz новая вкладка новое окно отдельные окна папка открывается браузер рабочий стол двойной щелчок"),
     ("Klasörler, Win+E ve Dosya Gezgini kirifiles'ta açılsın", "default file explorer win+e replace explorer open folders varsayılan dosya gezgini explorer yerine default explorer instead of explorer hijack file explorer opens win+r disable file explorer explorer.exe varsayılan dosya yöneticisi файловый менеджер по умолчанию проводник заменить"),
+    #[cfg(not(windows))]
+    ("Klasörler kirifiles'ta açılsın", "default file manager open folders xdg xdg-mime varsayılan dosya yöneticisi файловый менеджер по умолчанию открыть папки"),
     ("Explorer pencereleri kirifiles'a taşınsın", "file explorer windows replace explorer catch dosya gezgini explorer yerine open folders file explorer opens проводник окна папок перехватывать заменить"),
     ("Windows kabuğu olarak kirifiles (deneysel)", "shell explorer.exe replace explorer desktop taskbar start menu kabuk masaüstü görev çubuğu başlat оболочка заменить проводник рабочий стол панель задач пуск"),
     ("Pencere kapatılınca arka planda çalışmaya devam et", "background tray fast start win+e speed arka plan tepsi hızlı açılış фон трей быстрый запуск скорость закрыл окно работает"),
@@ -547,6 +555,7 @@ pub(crate) const WORDS: &[(&str, &str)] = &[
 /// The names a setting had before (design 3.6), as people and our own answers still write them: they find it, and the result
 /// says "Renamed from …" (for two versions after a rename, 4.14). A name the setting still has is no news and is not said.
 const OLD_NAMES: &[(&str, &[&str])] = &[
+    #[cfg(windows)]
     ("Güncelleme kanalı", &["Take beta versions too"]),
     ("Programların tepsi simgeleri Dock'ta", &["Let kirifiles collect tray icons too"]),
     ("Alt+Tab kirifiles'ın pencere değiştiricisini açsın", &["Alt+Tab opens kirifiles' window switcher (experimental)"]),
@@ -636,6 +645,7 @@ const OLD_NAMES: &[(&str, &[&str])] = &[
 /// space", "cam" and "dock bigger" are added for the golden queries of 3.9 that the words alone ranked below a title match or a
 /// more asked setting.
 const PHRASES: &[(&str, &[&str], &str)] = &[
+    #[cfg(windows)]
     ("Pencere arka planı", &["black in screenshot", "invisible in obs", "not in screen share", "friend can't see my dock", "can't record", "cam"], "HyperGlass ekran görüntülerine ve kayıtlara girmez: başka bir malzeme seçin, örneğin Düz."),
     ("Düz Dock (camsız)", &["glass dock", "glass effect dock", "dock transparent"], "Düz Dock, Dock'un camını kapatır."),
     ("Windows görev çubuğu hiç kayarak çıkmasın", &["taskbar slides up", "taskbar pops up", "windows taskbar shows over the dock", "görev çubuğu çıkıyor"], "Windows'un kendi görev çubuğunun yukarı kaymasını önler."),
@@ -650,6 +660,7 @@ const PHRASES: &[(&str, &[&str], &str)] = &[
     ("Alt+Tab kirifiles'ın pencere değiştiricisini açsın", &["disable alt tab", "alt tab small", "turn off kirifiles alt tab"], "Kapalıyken Windows'un kendi Alt+Tab'ı gelir; Dock çalışmaya devam eder."),
     ("HyperIsland: ses, medya ve aygıtlar için açılan ada (deneysel)", &["media pop up", "volume pop up", "media popup"], ""),
     ("Tüm tepsi simgeleri adada (^ paneli olmadan)", &["tray icons hidden", "icons in ^", "not hidden in the ^"], ""),
+    #[cfg(windows)]
     ("Güncelleme kanalı", &["stayed on the beta", "switching to stable"], "Kararlı'ya dönünce, bir sonraki kararlı sürüm çıkana kadar şimdiki kanalın güncellemeleri gelmeye devam eder."),
     ("Klasör ağacı", &["drives section missing"], "Klasör ağacı açıkken sürücüler ağacın içindedir."),
     ("Düzenini değiştirdiğiniz klasörler kendi düzenini korur", &["columns come back", "folders first does nothing", "layout resets"], "Düzenini değiştirdiğiniz klasörler kendi düzenini korur."),
@@ -726,6 +737,9 @@ impl Known {
         let mut fields: HashMap<String, Vec<&'static str>> = HashMap::new();
         let mut switches = HashSet::new();
         for &(field, title, shown) in LABELS {
+            if field == "beta_updates" && !cfg!(windows) {
+                continue;
+            }
             fields.entry(t(title).to_string()).or_default().push(field);
             if matches!(shown, Shown::Switch | Shown::Flipped) {
                 switches.insert(t(title).to_string());
@@ -1196,6 +1210,8 @@ mod tests {
         ("Ayarları içe aktar", Sub::GeneralBackup),
         ("Tüm ayarları varsayılanlara döndür", Sub::GeneralBackup),
         ("Klasörler, Win+E ve Dosya Gezgini kirifiles'ta açılsın", Sub::WindowsExplorer),
+        #[cfg(not(windows))]
+        ("Klasörler kirifiles'ta açılsın", Sub::WindowsExplorer),
         ("Windows kabuğu olarak kirifiles (deneysel)", Sub::WindowsExplorer),
         ("Düzenini değiştirdiğiniz klasörler kendi düzenini korur", Sub::FilesLayout),
     ];
@@ -1543,8 +1559,8 @@ mod tests {
             in_lang(lang, |docs| {
                 for (query, title) in [
                     ("thumbnials", "Küçük resimleri göster"),
-                    ("beta", "Güncelleme kanalı"),
-                    ("obs", "Pencere arka planı"),
+                    ("update channel", "Güncelleme kanalı"),
+                    (if cfg!(windows) { "obs" } else { "window background" }, "Pencere arka planı"),
                     ("free space", "Sürücü alanı sayıyla"),
                     ("export", "Ayarları dışa aktar"),
                 ] {
@@ -1552,6 +1568,20 @@ mod tests {
                 }
             });
         }
+    }
+
+    #[test]
+    #[cfg(not(windows))]
+    fn linux_search_excludes_windows_only_update_and_glass_controls() {
+        in_lang(Lang::En, |_| {
+            let docs = ["Güncelleme kanalı", "Pencere arka planı"].map(|key| Doc { title: t(key).into(), ..Default::default() });
+            let index = Index::new(&docs);
+            for query in ["canary", "nightly", "beta", "beta_updates", "hyperglass", "mica", "obs"] {
+                assert!(index.search(query).is_empty(), "{query}");
+            }
+            assert_eq!(first(&docs, "канал обновлений").as_deref(), Some(t("Güncelleme kanalı")));
+            assert_eq!(first(&docs, "размытие").as_deref(), Some(t("Pencere arka planı")));
+        });
     }
 
     #[test]

@@ -1877,14 +1877,14 @@ fn said(field: &str, s: &Settings) -> Option<String> {
             or(&parts.iter().filter(|(on, _)| *on).map(|(_, part)| *part).collect::<Vec<_>>().join(", "), t!("Kapalı"))
         }
         "space_quicklook" | "space_seer" => crate::settings_view::SpaceOpens::of(s).name().to_string(),
-        "beta_updates" => crate::settings_view::update_channels().into_iter().find(|(v, _)| *v == s.beta_updates)?.1,
+        "beta_updates" => crate::settings_view::update_channel_label(&crate::installer::state(), s.beta_updates).into(),
         "theme" => match s.theme {
             ThemePref::System => t!("Sistem ayarını kullan").to_string(),
             ThemePref::Light => crate::i18n::tx("Açık", "Light").to_string(),
             ThemePref::Dark => t!("Koyu").to_string(),
             ThemePref::Black => t!("Siyah (OLED)").to_string(),
         },
-        "backdrop" => match s.backdrop {
+        "backdrop" => match crate::settings_view::shown_backdrop(s) {
             BackdropPref::Mica => "Mica".to_string(),
             BackdropPref::MicaAlt => "Mica Alt".to_string(),
             BackdropPref::Acrylic => t!("Akrilik").to_string(),
@@ -2393,7 +2393,8 @@ impl Knob {
             // the Dock's rows by their entries' titles and words
             let s = Settings { dock_autohide: !d.dock_autohide, ..Default::default() };
             let title = crate::dock_page::entries().into_iter().find(|e| e.field == "dock_autohide").unwrap().title;
-            assert_eq!(reset_lines(&s, &changed_on(&s, Sub::DockGeneral), "Dock"), [format!("{title}: {} → {}", word(s.dock_autohide), word(d.dock_autohide))]);
+            assert_eq!(reset_lines(&s, &["dock_autohide"], "Dock"), [format!("{title}: {} → {}", word(s.dock_autohide), word(d.dock_autohide))]);
+            assert_eq!(changed_on(&s, Sub::DockGeneral).contains(&"dock_autohide"), cfg!(windows));
             // nothing changed, nothing listed
             assert!(reset_lines(&d, &changed_on(&d, Sub::FilesView), "Görünüm").is_empty());
         });

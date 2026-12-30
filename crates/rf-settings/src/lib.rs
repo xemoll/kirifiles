@@ -1087,8 +1087,12 @@ impl Default for MenuPrefs {
 }
 
 impl MenuPrefs {
+    pub fn use_native_menu(&self, shift: bool) -> bool {
+        cfg!(windows) && (self.always_classic || (shift && self.shift_classic))
+    }
+
     pub fn effective_quick_as_rows(&self) -> bool {
-        self.quick_as_rows || self.classic_style
+        self.quick_as_rows || (cfg!(windows) && self.classic_style)
     }
 
     pub fn effective_inline_more(&self) -> bool {
@@ -3943,7 +3947,7 @@ pub fn folder_animation_speed() -> u8 {
 /// setting says and in every process (a side process that never loads these settings asks too).
 /// Settings › Right-click menu › "kirifiles' menu on Recent items", read by the list's selection (where there is no `App`).
 pub fn home_recent_own_menu() -> bool {
-    HOME_RECENT_OWN_MENU.load(Ordering::Relaxed)
+    !cfg!(windows) || HOME_RECENT_OWN_MENU.load(Ordering::Relaxed)
 }
 
 /// Settings › "Windows' icons while pictures load", read where there is no `App` at hand.
@@ -5004,6 +5008,18 @@ mod menu_classic_style_tests {
     use super::{MenuPrefs, ProgramCommands, Settings};
 
     #[test]
+    fn native_menus_require_a_windows_shell() {
+        let mut menu = MenuPrefs { shift_classic: true, ..Default::default() };
+        assert!(!menu.use_native_menu(false));
+        assert_eq!(menu.use_native_menu(true), cfg!(windows));
+        menu.always_classic = true;
+        assert_eq!(menu.use_native_menu(false), cfg!(windows));
+        if !cfg!(windows) {
+            assert!(super::home_recent_own_menu());
+        }
+    }
+
+    #[test]
     fn menu_classic_style_defaults_off_and_overrides_layout_helpers() {
         let d = MenuPrefs::default();
         assert!(!d.classic_style);
@@ -5013,7 +5029,8 @@ mod menu_classic_style_tests {
         assert_eq!(d.effective_program_commands(), ProgramCommands::Both);
 
         let c = MenuPrefs { classic_style: true, ..Default::default() };
-        assert!(c.effective_quick_as_rows());
+        assert_eq!(c.effective_quick_as_rows(), cfg!(windows));
+        assert!(MenuPrefs { quick_as_rows: true, ..Default::default() }.effective_quick_as_rows());
         assert!(c.effective_inline_more());
         assert!(c.effective_prefer_classic());
         assert_eq!(c.effective_program_commands(), ProgramCommands::Classic);

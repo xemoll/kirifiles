@@ -67,7 +67,11 @@ impl Filter {
     /// Whether the chip is offered: "New" only while the last update added something (a chip that always finds nothing is a
     /// question nobody can answer).
     pub(crate) fn offered(self) -> bool {
-        self != Filter::New || !crate::settings_overview::NEW_IN.is_empty()
+        match self {
+            Filter::New => !crate::settings_overview::NEW_IN.is_empty(),
+            Filter::Admin => crate::settings_nav::on_this_system(Sub::Admin),
+            _ => true,
+        }
     }
 }
 
@@ -97,13 +101,13 @@ pub(crate) struct Changed {
 
 /// Every setting that differs from its default, one row per row of a page, in the left list's order of pages.
 pub(crate) fn changed(s: &Settings) -> Vec<Changed> {
-    let d = Settings::default();
+    let d = crate::settings_reset::page_defaults(s);
     let labelled = |f: &str| crate::settings_spec::LABELS.iter().any(|(k, ..)| *k == f);
     let mut seen: HashSet<&str> = HashSet::new();
     let mut out: Vec<Changed> = Vec::new();
     for f in crate::settings_reset::changed_all(s) {
         // (the shortcuts stand by command below, not as the one unnamed `keybindings` field)
-        if f == "keybindings" {
+        if f == "keybindings" || (f == "menu" && s.menu == d.menu) {
             continue;
         }
         let (key, fields) = crate::dock_page::merged_row_of(f).unwrap_or((f, vec![f]));
@@ -113,7 +117,7 @@ pub(crate) fn changed(s: &Settings) -> Vec<Changed> {
         let Some((sub, title)) = crate::settings_view::row_of_id(key).or_else(|| crate::settings_reset::sub_of_field(key).map(|sub| (sub, None))) else {
             continue;
         };
-        if !crate::settings_nav::on_this_system(sub) || (cfg!(target_os = "linux") && fields.iter().all(|f| f.starts_with("dock_"))) {
+        if !fields.iter().any(|f| crate::settings_nav::field_on_this_system(sub, f)) {
             continue;
         }
         // (the fields of one row are listed as that row, with one reset for them all: "Toolbar buttons" five times over, each putting
@@ -207,7 +211,7 @@ pub(crate) fn reset_row(s: &Settings, fields: &[&'static str]) -> Option<Setting
         return Some(back);
     }
     let mut table = toml::Table::try_from(s).ok()?;
-    let defaults = toml::Table::try_from(Settings::default()).ok()?;
+    let defaults = toml::Table::try_from(crate::settings_reset::page_defaults(s)).ok()?;
     for f in fields {
         match defaults.get(*f) {
             Some(v) => {
@@ -560,5 +564,6 @@ mod tests {
         assert!(!keeps(Filter::Admin, Sub::Tabs, "any", false, None));
         // ("New" is offered only while the table holds something)
         assert_eq!(Filter::New.offered(), !crate::settings_overview::NEW_IN.is_empty());
+        assert_eq!(Filter::Admin.offered(), cfg!(windows));
     }
 }

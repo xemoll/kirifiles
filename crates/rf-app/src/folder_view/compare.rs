@@ -128,9 +128,7 @@ struct DiskTree {
 impl TreeSource for DiskTree {
     fn list(&mut self, side: Side, rel: &str) -> std::io::Result<Vec<TreeItem>> {
         let root = if side == Side::Left { &self.roots.0 } else { &self.roots.1 };
-        // (`rel` has a backslash between its folders on every system)
-        let mut dir = root.clone();
-        dir.extend(rel.split('\\').filter(|name| !name.is_empty()));
+        let dir = root.join(rel);
         let mut items = Vec::new();
         let cancel = &self.cancel;
         rf_win::listing::list_dir(&dir, 4096, &|| cancel.load(Ordering::Relaxed), &mut |batch| {
@@ -750,6 +748,12 @@ mod disk_tree_tests {
             std::fs::create_dir_all(root.join("sub").join("deeper")).unwrap();
             std::fs::write(root.join("sub").join("deeper").join("a.txt"), text).unwrap();
             std::fs::write(root.join("same.txt"), "same").unwrap();
+            #[cfg(unix)]
+            {
+                std::fs::create_dir_all(root.join("ten/九")).unwrap();
+                std::fs::create_dir(root.join(r"ten\九")).unwrap();
+                std::fs::write(root.join(r"ten\九").join("file"), text).unwrap();
+            }
         }
         // (mklink /J needs no administrator rights)
         #[cfg(windows)]
@@ -766,6 +770,12 @@ mod disk_tree_tests {
         let _ = std::fs::remove_dir_all(&base);
         let mut differs: Vec<&str> = found.differs.iter().map(String::as_str).collect();
         differs.sort();
+        #[cfg(unix)]
+        {
+            assert_eq!(differs, ["sub", "sub/deeper", r"ten\九"]);
+            assert!(super::same_place(&found.roots, &l.join("ten/九"), &r.join(r"ten\九")).is_none());
+        }
+        #[cfg(windows)]
         assert_eq!(differs, ["sub", "sub\\deeper"]);
         assert_eq!(found.outcome.links_not_entered, 1);
         assert!(found.outcome.complete(), "{:?}", found.outcome);

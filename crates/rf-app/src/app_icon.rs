@@ -2,9 +2,11 @@
 
 use gpui::*;
 
+#[cfg(windows)]
 use crate::t;
 
 /// The Choose… button: a file dialog for an icon, then [`set`].
+#[cfg(windows)]
 pub fn pick(window: &mut Window, cx: &mut App) {
     let _ = window;
     let (send, receive) = futures::channel::oneshot::channel();

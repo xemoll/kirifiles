@@ -23,7 +23,7 @@ pub fn related(sub: Sub) -> &'static [(Sub, &'static str)] {
         Sub::FilesBehaviour => &[(Sub::FilesSizes, "Üzerine gelince klasör boyutlarını hesapla")],
         Sub::FileSearch => &[(Sub::HyperSearch, "Web araması"), (Sub::FilesSizes, "Klasör boyutlarını Everything'den al")],
         Sub::FilesSizes => &[(Sub::FileSearch, "kirifiles'ın ad dizini (hızlı)")],
-        Sub::AppearanceWindow => &[(Sub::AppearanceGlass, "Düz Dock (camsız)")],
+        Sub::AppearanceWindow if cfg!(windows) => &[(Sub::AppearanceGlass, "Düz Dock (camsız)")],
         // (design 1.13: the other two of the five "compact" places, and the Dock's tray, whose homes are their own pages)
         Sub::AppearanceText => &[(Sub::FilesView, "Sıkışık öğeler"), (Sub::AppearanceWindow, "Kompakt menüler"), (Sub::DockRight, "Tepsi simgeleri sık dursun")],
         // (design 1.2.2: the two other places glass is, whose homes are elsewhere)
@@ -39,7 +39,7 @@ pub fn related(sub: Sub) -> &'static [(Sub, &'static str)] {
         // (design 1.12: the update rows went to System › Updates, M21; people looked for them on About)
         Sub::About => &[(Sub::Updates, "Güncelleme kanalı")],
         // (design 1.13: the Dock has a performance mode of its own, on the Glass page)
-        Sub::Performance => &[(Sub::AppearanceGlass, "Dock performans kipi")],
+        Sub::Performance if cfg!(windows) => &[(Sub::AppearanceGlass, "Dock performans kipi")],
         // (HyperTask's key is on its add-on's page, M23: the link shows only while HyperTask is installed, `related_rows`)
         Sub::ShortcutsGlobal => &[
             (Sub::HyperSearch, "HyperSearch kısayolu"),

@@ -9214,8 +9214,7 @@ impl Workspace {
         // Settings › Context menu › "Always the classic Windows menu" holds here as in the file list: the sidebar's items and Home's
         // cards (Quick access, drives) come through this menu and kept opening ours (Discord report, Windows 10 LTSC, 1.3.1). Every
         // place here is a path, so there is no virtual entry that has to keep our menu.
-        let classic = classic || cx.global::<crate::settings::Settings>().menu.always_classic;
-        if classic {
+        if cfg!(windows) && (classic || cx.global::<crate::settings::Settings>().menu.always_classic) {
             // the classic Explorer menu, extended verbs included, with our terminal rows as in the file list's Shift menu; none
             // where no terminal can start. (Made here, on the interface's thread, as `show_native_menu` makes its rows.)
             const TERMINAL: u32 = 1;

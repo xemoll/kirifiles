@@ -205,7 +205,7 @@ pub(crate) fn ask_default_fm(was_on: bool, window: &mut Window, cx: &mut App) {
             }
             refresh_after(done, cx);
         };
-        ask(t!("Klasörler, Win+E ve Dosya Gezgini kirifiles'ta açılsın"), undo, window, cx);
+        ask(crate::settings_view::default_fm_title(), undo, window, cx);
     });
 }
 

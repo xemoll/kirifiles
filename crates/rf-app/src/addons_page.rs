@@ -2352,6 +2352,7 @@ fn auto_update_card(p: &Palette, cx: &mut App) -> AnyElement {
 }
 
 /// Whether the windowed add-ons are in the Start menu. Turning it brings the shortcuts there in line at once, in the background.
+#[cfg(windows)]
 fn start_menu_card(p: &Palette, cx: &mut App) -> AnyElement {
     let on = cx.global::<crate::settings::Settings>().addons_in_start;
     card(
@@ -2370,7 +2371,7 @@ fn start_menu_card(p: &Palette, cx: &mut App) -> AnyElement {
 pub fn page(p: &Palette, cx: &mut App) -> Vec<AnyElement> {
     let collecting = crate::settings_view::collecting();
     // Settings' search reads every page: the installed add-ons' settings are found by name, the list from the web or not
-    let mut out = if collecting { vec![auto_update_card(p, cx), start_menu_card(p, cx)] } else { store(p, cx) };
+    let mut out = if collecting { store_settings(p, cx) } else { store(p, cx) };
     let manifest = state(cx).manifest.clone().and_then(Result::ok);
     for (id, sub) in PAGES {
         if !has_page(sub) {
@@ -2381,6 +2382,14 @@ pub fn page(p: &Palette, cx: &mut App) -> Vec<AnyElement> {
         out.extend(addon_settings(id, info.as_ref(), p, cx));
     }
     out
+}
+
+fn store_settings(p: &Palette, cx: &mut App) -> Vec<AnyElement> {
+    vec![
+        auto_update_card(p, cx),
+        #[cfg(windows)]
+        start_menu_card(p, cx),
+    ]
 }
 
 /// The add-on store: what add-ons are, the list read from the web, each add-on a row, and the themes.
@@ -2394,9 +2403,8 @@ fn store(p: &Palette, cx: &mut App) -> Vec<AnyElement> {
             // (the page's title, "Eklenti mağazası", is the Settings shell's own)
             .child(div().max_w(px(640.)).text_sm().text_color(p.text_secondary).child(t!("Eklentiler kirifiles'a ayrı programlar olarak eklenir: yalnızca siz kurunca indirilir, kirifiles'ın listesindeki parmak iziyle (SHA-256) denetlenir ve istediğiniz zaman kaldırılır.")))
             .into_any_element(),
-        auto_update_card(p, cx),
-        start_menu_card(p, cx),
     ];
+    out.extend(store_settings(p, cx));
     let st = state(cx);
     let manifest = match &st.manifest {
         None => {

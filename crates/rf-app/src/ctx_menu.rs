@@ -326,11 +326,11 @@ impl FolderView {
             GetKeyState(VK_SHIFT.0 as i32) < 0
         };
         #[cfg(not(windows))]
-        let shift = false;
+        let shift = window.modifiers().shift;
         // Shift held: our menu with every command (issue 833: the settings promised that, and Shift opened Windows' classic menu
         // instead), or the classic menu by Settings › Menu › "Shift+right-click opens Windows' classic menu"; always, by the other setting
         let menu_set = &cx.global::<crate::settings::Settings>().menu;
-        if (shift && menu_set.shift_classic) || menu_set.always_classic {
+        if menu_set.use_native_menu(shift) {
             self.show_native_menu(background, window, cx);
             return;
         }
@@ -338,7 +338,11 @@ impl FolderView {
         let Some(dir) = self.menu_dir(&items) else { return };
         let background = background || items.is_empty();
         let me = cx.entity().downgrade();
-        let menu = if background { self.background_menu(&me, &dir, cx) } else { self.items_menu(&me, &dir, &items, crate::theme::Palette::for_window(window).text, cx) };
+        let menu = if background {
+            self.background_menu(&me, &dir, cx)
+        } else {
+            self.items_menu(&me, &dir, &items, crate::theme::Palette::for_window(window).text, shift, cx)
+        };
         // Shell items in the background: QueryContextMenu can take a second with slow extensions.
         let target = if background { ShellTarget::Background(dir.clone()) } else { ShellTarget::Items(items.clone()) };
         // Start the shell and Send to together. The popup waits for the merged rows (issue 1998).
@@ -655,7 +659,7 @@ impl FolderView {
     }
 
     /// `text` is the menu's text colour, for the line icon of "Open" in the Explorer look.
-    fn items_menu(&self, me: &Me, dir: &std::path::Path, items: &[PathBuf], text: gpui::Hsla, cx: &mut Context<Self>) -> Menu {
+    fn items_menu(&self, me: &Me, dir: &std::path::Path, items: &[PathBuf], text: gpui::Hsla, shift: bool, cx: &mut Context<Self>) -> Menu {
         let single_dir = items.len() == 1 && self.selected_is_single_dir();
         // Members of an archive (ZIP, 7z, RAR... opened like a folder) have no file of their own: the rows that need one are left out
         // (a shortcut, running as administrator, compressing, tags, the Shelf, the terminal...), and the few that make sense take an
@@ -769,8 +773,9 @@ impl FolderView {
         }
         // (Settings › "Programs without Open with": for programs alone with Shift only, or with "Always show every command", as `full`
         // below: issue 3017)
-        let (leave_out, all) = (cx.global::<crate::settings::Settings>().menu_programs_no_open_with, cx.global::<crate::settings::Settings>().menu_show_all);
-        if has_files && (!leave_out || all || shift_down() || open_with_fits(items, |p| !rf_win::openrules::programs_for(p).is_empty())) {
+        let leave_out = cfg!(windows) && cx.global::<crate::settings::Settings>().menu_programs_no_open_with;
+        let full = shift || cx.global::<crate::settings::Settings>().menu_show_all;
+        if has_files && (!leave_out || full || open_with_fits(items, |p| !rf_win::openrules::programs_for(p).is_empty())) {
             let icon = icon(L::LayoutGrid);
             v.push(Item::Sub { hint: None,
                 mnemonic: None,
@@ -826,7 +831,6 @@ impl FolderView {
         }
         // The commands seldom needed come with Shift held (Shift+right-click, Shift+F10), as Explorer's extended commands do, or always
         // with Settings › General › "Always show every command" (the full menus are long).
-        let full = shift_down() || cx.global::<crate::settings::Settings>().menu_show_all;
         if full && !in_archive {
             v.push(Item::action(t!("Çoğalt"), icon(L::CopyPlus), act(me, |v, _, cx| v.duplicate_selected(cx))).hint(crate::keymap_editor::menu_keys("Ctrl+Alt+D", cx)));
             // which programs hold these open (the reason a delete or a move says another program uses a file)

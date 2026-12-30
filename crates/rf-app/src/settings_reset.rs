@@ -161,21 +161,47 @@ pub fn fields_on(sub: Sub) -> Vec<&'static str> {
         .collect()
 }
 
+fn page_fields(sub: Sub) -> Vec<&'static str> {
+    let mut fields = fields_on(sub);
+    fields.retain(|f| *f != "language" && crate::settings_nav::field_on_this_system(sub, f));
+    fields
+}
+
+pub(crate) fn page_defaults(settings: &Settings) -> Settings {
+    let mut defaults = Settings::default();
+    if !cfg!(windows) {
+        let menu = &settings.menu;
+        defaults.menu = crate::settings::MenuPrefs {
+            always_classic: menu.always_classic,
+            shift_classic: menu.shift_classic,
+            classic_style: menu.classic_style,
+            home_recent_own_menu: menu.home_recent_own_menu,
+            program_commands: menu.program_commands,
+            prefer_classic_commands: menu.prefer_classic_commands,
+            shell_submenu: menu.shell_submenu,
+            hidden_commands: menu.hidden_commands.clone(),
+            prepare_on_hover: menu.prepare_on_hover,
+            open_in_bridge: menu.open_in_bridge,
+            ..defaults.menu
+        };
+    }
+    defaults
+}
+
 /// The fields a reset of `sub` puts back to their defaults in `settings`, leaving everything else as it is. `language` is kept
 /// even on the language page (the issue asks for it).
 pub fn reset_fields(settings: &mut Settings, sub: Sub) {
-    let defaults = Settings::default();
+    let defaults = page_defaults(settings);
+    let fields = page_fields(sub);
     // (the pinned folders of an open project are the project's: it is put away first, so the reset does not empty it)
-    if fields_on(sub).contains(&"pinned") {
+    if fields.contains(&"pinned") {
         crate::projects::open(settings, None);
     }
-    for field in fields_on(sub) {
-        if field != "language" {
-            copy_field(settings, &defaults, field);
-        }
+    for field in &fields {
+        copy_field(settings, &defaults, field);
     }
     // (what a theme bundle replaced is put back when the theme goes: after a reset of the theme page it would bring old values back)
-    if fields_on(sub).contains(&"theme_folder") {
+    if fields.contains(&"theme_folder") {
         settings.before_bundle = None;
     }
 }
@@ -211,12 +237,12 @@ fn copy_field(to: &mut Settings, from: &Settings, field: &str) {
 /// The fields of `settings` that a reset of `sub` would put back — shown in the confirmation, so the user sees what resets.
 /// (The language is not among them even on its own page: it stays.)
 pub fn changed_on(settings: &Settings, sub: Sub) -> Vec<&'static str> {
-    let defaults = Settings::default();
+    let defaults = page_defaults(settings);
     let mine = toml::Table::try_from(settings.clone()).unwrap_or_default();
     let theirs = toml::Table::try_from(&defaults).unwrap_or_default();
-    fields_on(sub)
+    page_fields(sub)
         .into_iter()
-        .filter(|f| *f != "language" && mine.get(*f) != theirs.get(*f))
+        .filter(|f| mine.get(*f) != theirs.get(*f))
         .collect()
 }
 
@@ -236,6 +262,59 @@ pub fn changed_all(settings: &Settings) -> Vec<&'static str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn page_reset_preserves_windows_preferences_in_imported_profiles() {
+        use crate::settings::{BackdropPref, UpdateChannel};
+        let defaults = Settings::default();
+        let mut s = Settings {
+            backdrop: BackdropPref::Acrylic,
+            solid_cleartype: !defaults.solid_cleartype,
+            dock_opaque: !defaults.dock_opaque,
+            hg_frost: defaults.hg_frost ^ 1,
+            beta_updates: UpdateChannel::Nightly,
+            show_whats_new: !defaults.show_whats_new,
+            ..Settings::default()
+        };
+        for (sub, visible) in [(Sub::AppearanceGlass, "backdrop"), (Sub::Updates, "show_whats_new")] {
+            assert_eq!(changed_on(&s, sub), [visible]);
+            reset_fields(&mut s, sub);
+            assert!(changed_on(&s, sub).is_empty());
+        }
+        assert_eq!(s.backdrop, defaults.backdrop);
+        assert_eq!(s.show_whats_new, defaults.show_whats_new);
+        assert_eq!(s.solid_cleartype, !defaults.solid_cleartype);
+        assert_eq!(s.dock_opaque, !defaults.dock_opaque);
+        assert_eq!(s.hg_frost, defaults.hg_frost ^ 1);
+        assert_eq!(s.beta_updates, UpdateChannel::Nightly);
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn context_menu_reset_leaves_windows_shell_choices_intact() {
+        let mut s = Settings {
+            menu: crate::settings::MenuPrefs {
+                always_classic: true,
+                classic_style: true,
+                hidden_commands: vec!["Windows command".into()],
+                ..Default::default()
+            },
+            menu_programs_no_open_with: true,
+            ..Default::default()
+        };
+        let imported = s.menu.clone();
+        assert!(changed_on(&s, Sub::ContextMenu).is_empty());
+        assert!(!crate::settings_changed::changed(&s).iter().any(|row| row.sub == Sub::ContextMenu));
+        s.menu.quick_as_rows = true;
+        assert_eq!(changed_on(&s, Sub::ContextMenu), ["menu"]);
+        assert_eq!(crate::settings_changed::reset_row(&s, &["menu"]).unwrap().menu, imported);
+        reset_fields(&mut s, Sub::ContextMenu);
+        assert_eq!(s.menu, imported);
+        assert!(s.menu_programs_no_open_with);
+        reset_all_fields(&mut s);
+        assert_eq!(s.menu, crate::settings::MenuPrefs::default());
+    }
 
     /// Every field is accounted for once: reset by exactly one page (its home's), or kept always, or kept private. A new field
     /// of `Settings` fails here (and in `settings_spec`'s placement test) until it is placed. The kept lists name only fields,

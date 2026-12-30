@@ -4153,8 +4153,9 @@ pub mod handover {
     // $XDG_RUNTIME_DIR and ends (the Windows side does this with a named pipe). A line goes over, a line ("ok" or
     // "no") comes back. Issue 2: without it every folder opened from another program was a new process.
     use std::io::{BufRead, BufReader, Write};
-    use std::os::unix::net::{UnixListener, UnixStream};
-    use std::path::PathBuf;
+    use std::os::fd::AsRawFd;
+    use std::os::unix::net::{SocketAddr, UnixListener, UnixStream};
+    use std::path::{Path, PathBuf};
 
     /// The socket each first instance listens on, by app name, from `acquire_in` until `serve_with` takes it.
     static LISTENERS: parking_lot::Mutex<Vec<(String, UnixListener)>> = parking_lot::Mutex::new(Vec::new());
@@ -4171,10 +4172,19 @@ pub mod handover {
             LISTENERS.lock().push((app.to_string(), l));
         }
     }
+    fn with_socket_path<T>(path: &Path, open: impl FnOnce(&Path) -> std::io::Result<T>) -> std::io::Result<T> {
+        let Err(err) = SocketAddr::from_pathname(path) else { return open(path) };
+        let (Some(parent), Some(name)) = (path.parent(), path.file_name()) else { return Err(err) };
+        let dir = std::fs::File::open(parent)?;
+        let short = PathBuf::from(format!("/proc/self/fd/{}", dir.as_raw_fd())).join(name);
+        open(&short)
+    }
+
     fn listen(app: &str) -> Option<UnixListener> {
         let path = socket_path(app);
         let _ = std::fs::remove_file(&path);
-        let l = UnixListener::bind(&path).map_err(|e| log::warn!("single instance socket {}: {e}", path.display())).ok()?;
+        let l = with_socket_path(&path, |p| UnixListener::bind(p))
+            .map_err(|e| log::warn!("single instance socket {}: {e}", path.display())).ok()?;
         // only this user may hand folders over (the socket falls back to the shared temp folder without $XDG_RUNTIME_DIR)
         use std::os::unix::fs::PermissionsExt;
         let _ = std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600));
@@ -4243,7 +4253,7 @@ pub mod handover {
     /// `Ok(None)`: the message went over and no answer came in time. The other one is slow (starting on a busy disk), not gone: a gone
     /// one closes the connection, which is heard at once.
     fn request(app: &str, message: &str, lim: &Limits) -> std::io::Result<Option<bool>> {
-        let mut s = UnixStream::connect(socket_path(app))?;
+        let mut s = with_socket_path(&socket_path(app), |p| UnixStream::connect(p))?;
         let _ = s.set_write_timeout(Some(lim.connect));
         let _ = s.set_read_timeout(Some(lim.stall));
         s.write_all(format!("{}\n", message.replace('\n', " ")).as_bytes())?;
@@ -4324,6 +4334,27 @@ pub mod handover {
         static TEST_GATE: Gate = Gate::new();
 
         #[test]
+        fn long_runtime_paths_keep_the_socket_in_the_private_directory() {
+            use std::os::unix::fs::{DirBuilderExt, FileTypeExt, PermissionsExt};
+            let dir = std::env::temp_dir().join(format!("kiri-{}-{}", std::process::id(), "桜".repeat(40)));
+            std::fs::DirBuilder::new().mode(0o700).create(&dir).unwrap();
+            let name = dir.join("kirifiles-search");
+            let app = name.to_str().unwrap();
+            let path = socket_path(app);
+            assert!(SocketAddr::from_pathname(&path).is_err());
+            let listener = listen(app).unwrap();
+            let meta = path.metadata().unwrap();
+            assert!(meta.file_type().is_socket());
+            assert_eq!(meta.permissions().mode() & 0o777, 0o600);
+            let client = with_socket_path(&path, |p| UnixStream::connect(p)).unwrap();
+            listener.set_nonblocking(true).unwrap();
+            let (server, _) = listener.accept().unwrap();
+            drop((client, server, listener));
+            unbind(app);
+            std::fs::remove_dir(dir).unwrap();
+        }
+
+        #[test]
         fn a_second_launch_is_handed_to_the_first() {
             let app = format!("rf-test-{}", std::process::id());
             let lim = Limits { connect: Duration::from_secs(1), stall: Duration::from_secs(2), exit_wait: Duration::from_secs(1) };
@@ -4357,7 +4388,7 @@ pub mod handover {
             let app = format!("rf-test-stale-{}", std::process::id());
             let lim = Limits { connect: Duration::from_secs(1), stall: Duration::from_secs(1), exit_wait: Duration::from_secs(1) };
             // a socket file nobody listens on
-            drop(UnixListener::bind(socket_path(&app)).unwrap());
+            drop(with_socket_path(&socket_path(&app), |p| UnixListener::bind(p)).unwrap());
             assert!(matches!(acquire_in(&app, "", &lim), Role::Primary(_)));
             assert!(take_listener(&app).is_some());
             let _ = std::fs::remove_file(socket_path(&app));

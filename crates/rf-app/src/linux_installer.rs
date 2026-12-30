@@ -123,6 +123,7 @@ pub fn spawn_checks(cx: &mut gpui::App, changed: impl Fn(&mut gpui::App) + 'stat
             }
         }).await;
         if !installed { return; }
+        cx.update(|cx| changed(cx));
         let mut wait = Duration::from_secs(30);
         loop {
             cx.background_executor().timer(wait).await;
