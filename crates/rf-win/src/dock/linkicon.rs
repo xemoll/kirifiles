@@ -320,7 +320,8 @@ mod tests {
     #[test]
     fn own_app_icon_override_tracks_custom_default_and_unset_states() {
         assert!(is_own_program(Path::new(r"C:\Users\u\AppData\Local\kirifiles\current\kirifiles.exe")));
-        assert!(is_own_program(Path::new(r"C:\Apps\KIRI_FILES.EXE")));
+        assert!(is_own_program(Path::new(r"C:\Apps\KIRIFILES.EXE")));
+        assert!(!is_own_program(Path::new(r"C:\Apps\KIRI_FILES.EXE")));
         assert!(!is_own_program(Path::new(r"C:\Apps\notepad.exe")));
 
         assert_eq!(own_app_icon_of(None, false, |_| true), OwnAppIcon::Unset);

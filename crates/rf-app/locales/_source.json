@@ -28664,5 +28664,17 @@
   "key": "Dosya düzenleyici şu anda yalnızca Windows’ta kullanılabilir.",
   "tr": "Dosya düzenleyici şu anda yalnızca Windows’ta kullanılabilir.",
   "en": "File Organizer is currently available on Windows only."
+ },
+ {
+  "id": "c4ac8b68",
+  "key": "Gönderime hazırla…",
+  "tr": "Gönderime hazırla…",
+  "en": "Prepare to send…"
+ },
+ {
+  "id": "db1cda3d",
+  "key": "Raporu gönder",
+  "tr": "Raporu gönder",
+  "en": "Send report"
  }
 ]

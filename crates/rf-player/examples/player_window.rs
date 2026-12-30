@@ -1,4 +1,4 @@
-//! Deneme penceresi: `cargo run --release -p rf-player --example play_window -- <video> [--sound]`
+//! Deneme penceresi: `cargo run --release -p rf-player --example player_window -- <video> [--sound]`
 //! Videoyu küçük bir pencerede oynatır, bitince kapanır. Varsayılan sessizdir (NullSink).
 
 #[cfg(windows)]

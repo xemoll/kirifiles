@@ -1,6 +1,8 @@
 //! English translations: (Turkish source string, English). Generated table; keep keys unique.
 
 pub const EN: &[(&str, &str)] = &[
+    ("Gönderime hazırla…", "Prepare to send…"),
+    ("Raporu gönder", "Send report"),
     ("Dosya düzenleyici şu anda yalnızca Windows’ta kullanılabilir.", "File Organizer is currently available on Windows only."),
     ("Alıcı yanıtı okunamadı.", "The receiver response could not be read."),
     ("Ayar klasörü bulunamadı.", "The settings folder could not be found."),

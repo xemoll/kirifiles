@@ -61,7 +61,7 @@ pub fn set(guard: &Path, on: bool) -> windows::core::Result<()> {
         key.set_string("Shell", value_for(guard))
     } else {
         match key.get_string("Shell") {
-            Ok(v) if v.to_ascii_lowercase().contains(&GUARD_FILE.to_ascii_lowercase()) => key.remove_value("Shell"),
+            Ok(v) if is_ours(&v) => key.remove_value("Shell"),
             _ => Ok(()),
         }
     }
@@ -69,7 +69,14 @@ pub fn set(guard: &Path, on: bool) -> windows::core::Result<()> {
 
 /// Whether a `Shell` value (as read) is one of ours: it names the guard, wherever that copy was installed. Pure.
 pub fn is_ours(value: &str) -> bool {
-    value.to_ascii_lowercase().contains(&GUARD_FILE.to_ascii_lowercase())
+    let value = value.trim();
+    let executable = match value.strip_prefix('"').and_then(|s| s.strip_suffix('"')) {
+        Some(path) if !path.contains('"') => path,
+        None if !value.contains('"') && !value.contains(char::is_whitespace) => value,
+        _ => return false,
+    };
+    let path = Path::new(executable);
+    path.is_absolute() && path.file_name().is_some_and(|name| name.eq_ignore_ascii_case(GUARD_FILE))
 }
 
 /// Whether Explorer is this session's shell right now: the shell's window is a visible window of an explorer.exe process.
@@ -200,7 +207,12 @@ mod tests {
     #[test]
     fn a_shell_value_is_ours_when_it_names_the_guard_wherever_it_was_installed() {
         assert!(is_ours(r#""C:\Users\Me\AppData\Local\kirifiles\current\kirifiles-shellguard.exe""#));
-        assert!(is_ours(r"D:\Apps\KIRI_FILES-SHELLGUARD.EXE"));
+        assert!(is_ours(r"D:\Apps\KIRIFILES-SHELLGUARD.EXE"));
+        assert!(is_ours(r#""D:\Program Files\Kiri Files\kirifiles-shellguard.exe""#));
+        assert!(!is_ours(r"D:\Apps\another-kirifiles-shellguard.exe"));
+        assert!(!is_ours(r"D:\Apps\kirifiles-shellguard.exe.bak"));
+        assert!(!is_ours(r"D:\Apps\other.exe D:\Apps\kirifiles-shellguard.exe"));
+        assert!(!is_ours(r#""D:\Apps\other.exe" "D:\Apps\kirifiles-shellguard.exe""#));
         assert!(!is_ours("explorer.exe"));
         assert!(!is_ours(r"C:\Program Files\OtherShell\shell.exe"));
     }
@@ -217,7 +229,7 @@ mod tests {
         let g = Path::new(r"C:\Users\Me\AppData\Local\kirifiles\current\kirifiles-shellguard.exe");
         assert_eq!(value_for(g), r#""C:\Users\Me\AppData\Local\kirifiles\current\kirifiles-shellguard.exe""#);
         assert!(names_guard(&value_for(g), g));
-        assert!(names_guard(r"c:\users\me\appdata\local\kirifiles\current\KIRI_FILES-SHELLGUARD.EXE", g));
+        assert!(names_guard(r"c:\users\me\appdata\local\kirifiles\current\KIRIFILES-SHELLGUARD.EXE", g));
         assert!(!names_guard("explorer.exe", g));
     }
 

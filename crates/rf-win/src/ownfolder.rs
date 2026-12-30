@@ -149,7 +149,8 @@ mod tests {
         assert!(must_leave(exe, Path::new(r"C:\Users\x\AppData\Local\kirifiles\current")));
         assert!(must_leave(exe, Path::new(r"C:\Users\x\AppData\Local\kirifiles\current\")));
         assert!(must_leave(exe, Path::new(r"\\?\C:\Users\x\AppData\Local\kirifiles\current")));
-        assert!(must_leave(exe, Path::new(r"c:\users\X\appdata\local\KIRI_FILES\Current")), "cases are not told apart");
+        assert!(must_leave(exe, Path::new(r"c:\users\X\appdata\local\KIRIFILES\Current")), "cases are not told apart");
+        assert!(!must_leave(exe, Path::new(r"c:\users\X\appdata\local\KIRI_FILES\Current")));
         assert!(must_leave(exe, Path::new(r"C:\Users\x\AppData\Local\kirifiles")), "the installation itself: an uninstall removes it");
         assert!(must_leave(exe, Path::new(r"C:/Users/x/AppData/Local/kirifiles/current")));
         // a terminal that starts `kirifiles .` somewhere else means that folder

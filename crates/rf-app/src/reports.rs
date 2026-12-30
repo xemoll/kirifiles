@@ -23,6 +23,7 @@ struct Report {
     platform: String,
     arch: String,
     created_at: String,
+    #[serde(deserialize_with = "Option::deserialize")]
     crash_id: Option<String>,
     logs: String,
 }
@@ -105,8 +106,8 @@ fn redact(text: &str) -> String {
     static PATTERNS: OnceLock<[Regex; 5]> = OnceLock::new();
     let [sensitive, urls, paths, emails, tokens] = PATTERNS.get_or_init(|| [
         Regex::new(r"(?i)password|passwd|token|authorization|cookie|secret|credential|bearer|api[_-]?key|session[_-]?id").unwrap(),
-        Regex::new(r#"(?i)\b(?:https?|sftp|ftp|smb|file)://[^\s<>\"']+"#).unwrap(),
-        Regex::new(r#"(?i)(?:[a-z]:[\\/]|\\\\|/)[^\s<>\"'|]*"#).unwrap(),
+        Regex::new(r#"(?i)\b(?:https?|sftp|ftp)://[^\s<>\"']+"#).unwrap(),
+        Regex::new(r"(?i)(?:(?:file|smb)://|[a-z]:[\\/]|\\\\|/).*").unwrap(),
         Regex::new(r"(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b").unwrap(),
         Regex::new(r"\b(?:[A-Za-z0-9_+/=-]{32,}|[0-9]{6,}:[A-Za-z0-9_-]{20,}|(?:[0-9]{1,3}\.){3}[0-9]{1,3})\b").unwrap(),
     ]);
@@ -168,6 +169,21 @@ fn agent() -> ureq::Agent {
     ureq::Agent::config_builder().https_only(true).max_redirects(0).timeout_global(Some(Duration::from_secs(15))).build().into()
 }
 
+fn validate_upload(text: &str) -> Result<Report, String> {
+    static VERSION: OnceLock<Regex> = OnceLock::new();
+    let report = validate(text)?;
+    let version = VERSION.get_or_init(|| Regex::new(r"^[0-9]+\.[0-9]+\.[0-9]+(?:[-+][A-Za-z0-9.+-]+)?$").unwrap());
+    if !version.is_match(&report.version)
+        || !matches!(report.platform.as_str(), "linux" | "windows")
+        || report.arch.is_empty() || !report.arch.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_')
+        || chrono::DateTime::parse_from_rfc3339(&report.created_at).is_err()
+        || report.crash_id.as_ref().is_some_and(|id| id.is_empty() || !id.bytes().all(|b| b.is_ascii_digit()))
+    {
+        return Err(crate::t!("Rapor biçimi desteklenmiyor.").into());
+    }
+    Ok(report)
+}
+
 fn endpoint() -> Result<String, String> {
     let mut response = agent().get(CONFIG_URL).header("User-Agent", "KiriFiles-Support").call().map_err(|_| crate::t!("Özel rapor alıcısı henüz kullanılamıyor. Raporu yerel olarak kaydedebilirsiniz.").to_string())?;
     if !response.status().is_success() { return Err(crate::t!("Rapor alıcısı yapılandırılamadı.").into()); }
@@ -180,7 +196,7 @@ fn endpoint() -> Result<String, String> {
 
 fn valid_endpoint(url: &str) -> bool {
     static PATTERN: OnceLock<Regex> = OnceLock::new();
-    PATTERN.get_or_init(|| Regex::new(r"^https://[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev/reports$").unwrap()).is_match(url)
+    PATTERN.get_or_init(|| Regex::new(r"^https://kirifiles-reports\.[a-z0-9-]+\.workers\.dev/reports$").unwrap()).is_match(url)
 }
 
 fn mark_handled(dir: &Path, report: &Report) {
@@ -192,17 +208,19 @@ fn mark_handled(dir: &Path, report: &Report) {
 }
 
 fn save(dir: &Path, text: &str) -> Result<PathBuf, String> {
-    validate(text)?;
-    std::fs::create_dir_all(dir).map_err(|error| error.to_string())?;
+    let report = validate(text)?;
+    let reports = dir.join("reports");
+    std::fs::create_dir_all(&reports).map_err(|error| error.to_string())?;
     let name = format!("KiriFiles-report-{}.json", chrono::Utc::now().format("%Y%m%d-%H%M%S-%f"));
-    let path = dir.join(name);
+    let path = reports.join(name);
     let mut file = private_options().create_new(true).write(true).open(&path).map_err(|error| error.to_string())?;
     file.write_all(text.as_bytes()).and_then(|_| file.sync_all()).map_err(|error| error.to_string())?;
+    mark_handled(dir, &report);
     Ok(path)
 }
 
 fn send(url: &str, text: &str) -> Result<String, String> {
-    validate(text)?;
+    validate_upload(text)?;
     if !valid_endpoint(url) { return Err(crate::t!("Rapor alıcısı yapılandırılamadı.").into()); }
     let mut response = agent().post(url).header("Content-Type", "application/json").header("User-Agent", "KiriFiles-Support").send(text.as_bytes())
         .map_err(|_| crate::t!("Rapor gönderilemedi. Daha sonra yeniden deneyin veya yerel olarak kaydedin.").to_string())?;
@@ -218,43 +236,44 @@ pub fn show(window: &mut Window, cx: &mut App) {
     let Some(dir) = crate::settings::app_dir() else { return };
     let handle = window.window_handle();
     cx.spawn(async move |cx| {
-        let (report, receiver) = cx.background_executor().spawn(async move { (collect(&dir), endpoint()) }).await;
+        let report = cx.background_executor().spawn(async move { collect(&dir) }).await;
         cx.update(|cx| {
             let _ = handle.update(cx, |_, window, cx| match report {
-                Ok(text) => preview(text, receiver, None, window, cx),
+                Ok(text) => preview(text, None, None, window, cx),
                 Err(error) => crate::prompt::notice(crate::t!("Hata raporu"), error, window, cx),
             });
         });
     }).detach();
 }
 
-fn preview(text: String, receiver: Result<String, String>, failure: Option<String>, window: &mut Window, cx: &mut App) {
+fn preview(text: String, receiver: Option<String>, failure: Option<String>, window: &mut Window, cx: &mut App) {
     use crate::prompt::{Button, Kind};
-    let mut message = match &receiver {
-        Ok(url) => format!("{}\n{url}", crate::t!("Raporu inceleyip düzenleyin. Yalnızca Gönder düğmesine bastığınızda özel alıcıya iletilir. Otomatik gizleme tüm kişisel verileri bulamayabilir.")),
-        Err(error) => error.clone(),
-    };
+    let mut message = crate::t!("Raporu inceleyip düzenleyin. Yalnızca Gönder düğmesine bastığınızda özel alıcıya iletilir. Otomatik gizleme tüm kişisel verileri bulamayabilir.").to_string();
+    if let Some(url) = &receiver { message.push_str(&format!("\n{url}")); }
     if let Some(failure) = failure { message.push_str(&format!("\n{failure}")); }
-    let mut buttons = vec![Button::cancel(), Button::new(crate::t!("Yerel olarak kaydet"), Kind::Normal, |text, window, cx| {
+    let destination = receiver.clone();
+    let mut buttons = vec![Button::cancel(), Button::new(crate::t!("Kaydet"), Kind::Normal, move |text, window, cx| {
         let text = text.unwrap_or_default();
         validate(&text)?;
         let Some(dir) = crate::settings::app_dir() else { return Err(crate::t!("Ayar klasörü bulunamadı.").into()) };
         let handle = window.window_handle();
+        let destination = destination.clone();
         cx.spawn(async move |cx| {
-            let result = cx.background_executor().spawn(async move { save(&dir.join("reports"), &text) }).await;
+            let (result, text) = cx.background_executor().spawn(async move { (save(&dir, &text), text) }).await;
             cx.update(|cx| {
                 let _ = handle.update(cx, |_, window, cx| match result {
                     Ok(path) => crate::prompt::notice(crate::t!("Rapor kaydedildi"), path.display().to_string(), window, cx),
-                    Err(error) => crate::prompt::notice(crate::t!("Hata raporu"), error, window, cx),
+                    Err(error) => preview(text, destination, Some(error), window, cx),
                 });
+                cx.refresh_windows();
             });
         }).detach();
         Ok(())
     })];
-    if let Ok(url) = receiver {
-        buttons.push(Button::new(crate::t!("Gönder"), Kind::Primary, move |text, window, cx| {
+    if let Some(url) = receiver {
+        buttons.push(Button::new(crate::t!("Raporu gönder"), Kind::Primary, move |text, window, cx| {
             let text = text.unwrap_or_default();
-            let report = validate(&text)?;
+            let report = validate_upload(&text)?;
             let Some(dir) = crate::settings::app_dir() else { return Err(crate::t!("Ayar klasörü bulunamadı.").into()) };
             let url = url.clone();
             let handle = window.window_handle();
@@ -269,10 +288,26 @@ fn preview(text: String, receiver: Result<String, String>, failure: Option<Strin
                         (Ok(id), _, _) => crate::prompt::notice(crate::t!("Rapor gönderildi"), id, window, cx),
                         (Err(error), text, url) => {
                             log::warn!("report upload failed");
-                            preview(text, Ok(url), Some(error), window, cx);
+                            preview(text, Some(url), Some(error), window, cx);
                         }
                     });
                     cx.refresh_windows();
+                });
+            }).detach();
+            Ok(())
+        }));
+    } else {
+        buttons.push(Button::new(crate::t!("Gönderime hazırla…"), Kind::Normal, |text, window, cx| {
+            let text = text.unwrap_or_default();
+            validate_upload(&text)?;
+            let handle = window.window_handle();
+            cx.spawn(async move |cx| {
+                let receiver = cx.background_executor().spawn(async { endpoint() }).await;
+                cx.update(|cx| {
+                    let _ = handle.update(cx, |_, window, cx| match receiver {
+                        Ok(url) => preview(text, Some(url), None, window, cx),
+                        Err(error) => preview(text, None, Some(error), window, cx),
+                    });
                 });
             }).detach();
             Ok(())
@@ -301,6 +336,16 @@ mod tests {
     }
 
     #[test]
+    fn paths_with_spaces_are_removed_through_the_end_of_the_line() {
+        let log = r#"WARN /home/Иван Иванов/Личные фото/отпуск 2026.jpg
+WARN C:\Users\Anna Maria\My Files\estimate final.xlsx
+WARN \\office\team share\бюджет квартала.csv
+WARN file:///home/renée/家族 写真.png
+ERROR retry failed"#;
+        assert_eq!(redact(log), "WARN <PATH>\nWARN <PATH>\nWARN <PATH>\nWARN <PATH>\nERROR retry failed");
+    }
+
+    #[test]
     fn tails_are_bounded_and_skip_partial_lines() {
         let dir = directory();
         let file = dir.join("log");
@@ -317,12 +362,23 @@ mod tests {
         let first = collect(&dir).unwrap();
         let report = validate(&first).unwrap();
         assert_eq!(report.version, format!("{}+{}", env!("CARGO_PKG_VERSION"), env!("KIRI_FILES_COMMIT")));
-        let saved = save(&dir.join("reports"), &first).unwrap();
-        assert_eq!(std::fs::read_to_string(saved).unwrap(), first);
+        std::fs::write(dir.join("reports"), "occupied").unwrap();
+        assert!(save(&dir, &first).is_err());
+        assert!(dir.join("crash-pending").exists());
+        std::fs::remove_file(dir.join("reports")).unwrap();
+        let saved = save(&dir, &first).unwrap();
+        assert_eq!(saved.parent().unwrap(), dir.join("reports"));
+        assert_eq!(std::fs::read_to_string(&saved).unwrap(), first);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            assert_eq!(saved.metadata().unwrap().permissions().mode() & 0o777, 0o600);
+        }
+        assert!(!dir.join("crash-pending").exists());
         record_crash(&dir, "second crash").unwrap();
         assert!(dir.join("crash.log.old").exists());
         assert_eq!(std::fs::read_to_string(dir.join("crash.log")).unwrap(), "second crash");
-        mark_handled(&dir, &report);
+        save(&dir, &first).unwrap();
         assert!(dir.join("crash-pending").exists());
         mark_handled(&dir, &validate(&collect(&dir).unwrap()).unwrap());
         assert!(!dir.join("crash-pending").exists());
@@ -346,6 +402,26 @@ mod tests {
     #[test]
     fn upload_destinations_require_cloudflare_https_without_extra_parts() {
         assert!(valid_endpoint("https://kirifiles-reports.owner.workers.dev/reports"));
+        assert!(!valid_endpoint("https://other.owner.workers.dev/reports"));
         for url in ["http://kirifiles-reports.owner.workers.dev/reports", "https://evil.test/reports", "https://kirifiles-reports.owner.workers.dev.evil.test/reports", "https://kirifiles-reports.owner.workers.dev/reports?token=x", "https://user@kirifiles-reports.owner.workers.dev/reports"] { assert!(!valid_endpoint(url)); }
+    }
+
+    #[test]
+    fn edited_metadata_is_checked_before_upload() {
+        let dir = directory();
+        let mut report: serde_json::Value = serde_json::from_str(&collect(&dir).unwrap()).unwrap();
+        for platform in ["linux", "windows"] {
+            report["platform"] = platform.into();
+            assert!(validate_upload(&report.to_string()).is_ok());
+        }
+        for (field, value) in [("arch", ""), ("arch", "x86 64"), ("platform", "other"), ("version", "dev"), ("created_at", "tomorrow"), ("crash_id", "bad")] {
+            let mut edited = report.clone();
+            edited[field] = value.into();
+            assert!(validate(&edited.to_string()).is_ok());
+            assert!(validate_upload(&edited.to_string()).is_err());
+        }
+        report.as_object_mut().unwrap().remove("crash_id");
+        assert!(validate_upload(&report.to_string()).is_err());
+        std::fs::remove_dir_all(dir).unwrap();
     }
 }

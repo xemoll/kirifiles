@@ -4722,5 +4722,7 @@
  "439c68fd": "A crash was recorded in the previous session",
  "996d63b2": "Private error report",
  "5af3d2e8": "The private report receiver is not available yet. You can save the report locally.",
- "59960020": "File Organizer is currently available on Windows only."
+ "59960020": "File Organizer is currently available on Windows only.",
+ "c4ac8b68": "Vorbereiten…",
+ "db1cda3d": "Bericht senden"
 }
