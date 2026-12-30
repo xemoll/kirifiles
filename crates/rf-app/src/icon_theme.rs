@@ -287,7 +287,7 @@ fn parse_index(root: &Path) -> Option<Theme> {
         .into_iter()
         .chain(scaled_directories)
         // `Directories` comes from a third-party pack: never let it point outside the pack folder.
-        .filter(|rel| Path::new(rel).components().all(|c| matches!(c, std::path::Component::Normal(_))))
+        .filter(|rel| !rel.contains(':') && Path::new(&rel.replace('\\', "/")).components().all(|c| matches!(c, std::path::Component::Normal(_))))
         .filter(|rel| {
             let low = rel.to_ascii_lowercase();
             if seen.contains(&low) {
@@ -928,6 +928,7 @@ mod tests {
         assert_eq!(single.len(), 1);
     }
 
+    #[cfg(windows)]
     #[test]
     fn special_folders_get_their_own_icon_names_without_leaking_to_subfolders() {
         use rf_win::known::KnownFolder;
@@ -1003,7 +1004,7 @@ mod tests {
     #[test]
     fn index_theme_ignores_comments_and_case_but_skips_escaping_directories() {
         let root = temp_root("index-guard");
-        std::fs::write(root.join("index.theme"), "; comment\n[ICON THEME]\n# another\nNAME=Bad\nINHERITS=hicolor\nDIRECTORIES=good,../escape,/abs,C:\\outside\n\n[GOOD]\nSIZE=24\n").unwrap();
+        std::fs::write(root.join("index.theme"), "; comment\n[ICON THEME]\n# another\nNAME=Bad\nINHERITS=hicolor\nDIRECTORIES=good,../escape,..\\escape,/abs,C:\\outside\n\n[GOOD]\nSIZE=24\n").unwrap();
         let t = parse_index(&root).unwrap();
         assert_eq!(t.inherits, ["hicolor"]);
         assert_eq!(t.dirs.len(), 1, "only the in-pack directory survives");

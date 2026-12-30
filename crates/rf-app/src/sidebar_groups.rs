@@ -243,7 +243,7 @@ mod tests {
     }
 
     fn names(g: &SidebarGroup) -> Vec<String> {
-        g.folders.iter().map(|f| f.to_string_lossy().into_owned()).collect()
+        g.folders.iter().map(|f| f.to_string_lossy().replace('\\', "/")).collect()
     }
 
     #[test]
@@ -261,11 +261,11 @@ mod tests {
     fn folders_are_added_once_and_removed_by_path() {
         let mut groups = vec![group("P", &[r"D:\a"])];
         assert!(add_folders(&mut groups, "P", &[r"D:\b".into(), r"D:\a".into()]));
-        assert_eq!(names(&groups[0]), [r"D:\a", r"D:\b"]);
+        assert_eq!(names(&groups[0]), ["D:/a", "D:/b"]);
         assert!(!add_folders(&mut groups, "P", &[r"D:\b".into()]), "a folder the group holds is not added twice");
         assert!(!add_folders(&mut groups, "nope", &[r"D:\c".into()]));
         assert!(remove_folder(&mut groups, "P", Path::new(r"D:\a")));
-        assert_eq!(names(&groups[0]), [r"D:\b"]);
+        assert_eq!(names(&groups[0]), ["D:/b"]);
         assert!(!remove_folder(&mut groups, "P", Path::new(r"D:\a")));
     }
 
@@ -312,12 +312,12 @@ mod tests {
 
     #[test]
     fn rows_follow_a_folder_renamed_or_deleted() {
-        let groups = vec![group("P", &[r"D:\Projects\website", r"D:\Projects\app\web"]), group("T", &[r"C:\Work"])];
-        let moved = after_move(&groups, Path::new(r"D:\Projects\app"), Some(Path::new(r"D:\Projects\app2"))).unwrap();
-        assert_eq!(names(&moved[0]), [r"D:\Projects\website", r"D:\Projects\app2\web"]);
+        let groups = vec![group("P", &[r"D:/Projects/website", r"D:/Projects/app/web"]), group("T", &[r"C:/Work"])];
+        let moved = after_move(&groups, Path::new(r"D:/Projects/app"), Some(Path::new(r"D:/Projects/app2"))).unwrap();
+        assert_eq!(names(&moved[0]), [r"D:/Projects/website", r"D:/Projects/app2/web"]);
         assert_eq!(moved[1], groups[1]);
-        let gone = after_move(&groups, Path::new(r"D:\Projects\website"), None).unwrap();
-        assert_eq!(names(&gone[0]), [r"D:\Projects\app\web"]);
-        assert!(after_move(&groups, Path::new(r"E:\other"), None).is_none(), "nothing in a group: nothing to write");
+        let gone = after_move(&groups, Path::new(r"D:/Projects/website"), None).unwrap();
+        assert_eq!(names(&gone[0]), [r"D:/Projects/app/web"]);
+        assert!(after_move(&groups, Path::new(r"E:/other"), None).is_none(), "nothing in a group: nothing to write");
     }
 }

@@ -190,7 +190,7 @@ pub fn real_desktop_guard(desktop_dir_given: bool, config_dir_set: bool, env_nam
     let own = super::desktop::args::ENV_DIR;
     if let Some(stray) = env_names.iter().find(|n| {
         let up = n.to_ascii_uppercase();
-        up.starts_with("KIRI_FILES_DESKTOP") && up != own
+        (up.starts_with("KIRI_FILES_DESKTOP") || up.starts_with("KIRIFILES_DESKTOP")) && up != own
     }) {
         return Some(format!("{stray} is set but the variable that is read is {own}"));
     }

@@ -116,6 +116,9 @@ pub fn frame(kind: NavTransition, t: f32) -> NavFrame {
 
 /// Case-insensitive Windows path ancestry check: true when `ancestor` is a strict parent/ancestor of `descendant`.
 fn is_strict_ancestor(ancestor: &Path, descendant: &Path) -> bool {
+    if cfg!(target_os = "linux") {
+        return !ancestor.as_os_str().is_empty() && ancestor != descendant && descendant.starts_with(ancestor);
+    }
     let a: Vec<String> = ancestor.components().map(|c| c.as_os_str().to_string_lossy().to_lowercase()).collect();
     let d: Vec<String> = descendant.components().map(|c| c.as_os_str().to_string_lossy().to_lowercase()).collect();
     !a.is_empty() && d.len() > a.len() && d[..a.len()] == a[..]
@@ -218,13 +221,14 @@ mod tests {
 
     #[test]
     fn navigation_classification_distinguishes_drill_in_up_jump_and_search_refinement() {
-        let users = Location::Path(PathBuf::from(r"C:\Users"));
-        let me = Location::Path(PathBuf::from(r"C:\users\veeno"));
-        let dl = Location::Path(PathBuf::from(r"C:\Users\veeno\Downloads"));
-        let other = Location::Path(PathBuf::from(r"D:\Games"));
+        let users = Location::Path(PathBuf::from("/Users"));
+        let me = Location::Path(PathBuf::from("/Users/veeno"));
+        let dl = Location::Path(PathBuf::from("/Users/veeno/Downloads"));
+        let other = Location::Path(PathBuf::from("/Games"));
 
         assert_eq!(classify_navigation(&me, &me), None, "same folder: no animation");
-        assert_eq!(classify_navigation(&users, &me), Some(NavTransition::RightToLeft), "entering subfolder (case-insensitive)");
+        assert_eq!(classify_navigation(&users, &me), Some(NavTransition::RightToLeft), "entering subfolder");
+        assert_eq!(is_strict_ancestor(Path::new("/users"), Path::new("/Users/veeno")), cfg!(windows));
         assert_eq!(classify_navigation(&users, &dl), Some(NavTransition::RightToLeft), "deep drill-in");
         assert_eq!(classify_navigation(&dl, &users), Some(NavTransition::LeftToRight), "going up to parent/ancestor");
         assert_eq!(classify_navigation(&dl, &other), Some(NavTransition::BottomToTop), "unrelated drive/sidebar jump");

@@ -2200,9 +2200,12 @@ pub fn parse_launch(msg: &str) -> (Location, Option<String>) {
     if m.starts_with("::") {
         return (Location::Shell { parsing: m.to_string(), name: String::new() }, None);
     }
-    if let Some((parent, name)) = m.strip_prefix(SELECT_PREFIX).and_then(|file| selection_for(Path::new(file))) {
-        return (parent, Some(name));
-    }
+    let m = if let Some(file) = m.strip_prefix(SELECT_PREFIX) {
+        if let Some((parent, name)) = selection_for(Path::new(file)) {
+            return (parent, Some(name));
+        }
+        file
+    } else { m };
     if m.is_empty() { (Location::Home, None) } else { (Location::Path(PathBuf::from(m)), None) }
 }
 
@@ -14023,7 +14026,7 @@ mod recycle_pin_order_tests {
         let paths = vec![
             PathBuf::from(r"C:\Users\a\Desktop\report.txt"),
             PathBuf::from("ftp://example.com/report.txt"),
-            PathBuf::from(r"C:\$Recycle.Bin\S-1-5-21\$RABC123.txt"),
+            if cfg!(windows) { PathBuf::from(r"C:\$Recycle.Bin\S-1-5-21\$RABC123.txt") } else { rf_core::freedesktop_trash::Trash::from_env().unwrap().files_dir().join("report.txt") },
         ];
         assert_eq!(recycle_drop_items(&paths), [PathBuf::from(r"C:\Users\a\Desktop\report.txt")]);
         assert!(recycle_drop_items(&[]).is_empty());
@@ -17598,6 +17601,7 @@ mod tests {
         ]);
     }
 
+    #[cfg(windows)]
     #[test]
     fn crumbs() {
         // the names are read on a worker in the app (FolderView::warm_labels); here the same call, first
@@ -17660,12 +17664,12 @@ mod tests {
         assert!(tab_terminal_dir(&Location::Settings).is_none());
         let p = |s: &str| Some(PathBuf::from(s));
         let hints = tab_hints(&[
-            p(r"C:\ProgramData\Microsoft\Windows\Start Menu\Programs"),
-            p(r"C:\Users\u\AppData\Roaming\Microsoft\Windows\Start Menu\Programs"),
-            p(r"C:\Users\u\Music"),
+            p(r"C:/ProgramData/Microsoft/Windows/Start Menu/Programs"),
+            p(r"C:/Users/u/AppData/Roaming/Microsoft/Windows/Start Menu/Programs"),
+            p(r"C:/Users/u/Music"),
             None,
-            p(r"D:\a\x\Data"),
-            p(r"E:\b\x\Data"),
+            p(r"D:/a/x/Data"),
+            p(r"E:/b/x/Data"),
         ]);
         // the nearest level that differs: "Start Menu", "Windows", "Microsoft" are the same in both; then ProgramData / Roaming
         assert_eq!(hints[0].as_deref(), Some("ProgramData"));
@@ -17675,7 +17679,7 @@ mod tests {
         assert_eq!((hints[4].as_deref(), hints[5].as_deref()), (Some("a"), Some("b")));
         let dir = std::env::temp_dir();
         assert_eq!(tab_terminal_dir(&Location::Path(dir.clone())), Some(dir));
-        assert!(tab_terminal_dir(&Location::Path(PathBuf::from(r"C:\Downloads\photos.zip\2024"))).is_none());
+        assert!(tab_terminal_dir(&Location::Path(PathBuf::from(r"C:/Downloads/photos.zip/2024"))).is_none());
         assert!(tab_terminal_dir(&Location::Path(PathBuf::from("ftp://example.com/pub"))).is_none());
     }
 
@@ -17810,10 +17814,11 @@ mod launch_tests {
 
     #[test]
     fn select_messages() {
-        let (loc, sel) = parse_launch(&format!(r"{SELECT_PREFIX}C:\Klasör\rapor ü.txt"));
-        assert_eq!(loc, Location::Path(PathBuf::from(r"C:\Klasör")));
+        let parent = if cfg!(windows) { "C:/Klasör" } else { "/home/Klasör" };
+        let (loc, sel) = parse_launch(&format!("{SELECT_PREFIX}{parent}/rapor ü.txt"));
+        assert_eq!(loc, Location::Path(PathBuf::from(parent)));
         assert_eq!(sel.as_deref(), Some("rapor ü.txt"));
-        assert_eq!(parse_launch(r"C:\Windows"), (Location::Path(PathBuf::from(r"C:\Windows")), None));
+        assert_eq!(parse_launch(r"C:/Windows"), (Location::Path(PathBuf::from(r"C:/Windows")), None));
         assert_eq!(parse_launch("  "), (Location::Home, None));
         // a phone's folder named by its parsing name (the Status Center's "Open destination"): a shell place, never a disk path
         let phone = r"::{20D04FE0-3AEA-1069-A2D8-08002B30309D}\\?\usb#vid_04e8\SID-{10001,,242114080768}";
@@ -17826,6 +17831,13 @@ mod launch_tests {
             assert_eq!(super::parse_location(panel), Some(Location::Path(PathBuf::from(panel))));
         }
         assert_eq!(parse_launch(r"::{20D04FE0-3AEA-1069-A2D8-08002B30309D}").0, Location::this_pc());
+    }
+
+    #[test]
+    #[cfg(not(windows))]
+    fn selecting_the_filesystem_root_opens_it_without_a_selection() {
+        assert_eq!(parse_launch(&format!("{SELECT_PREFIX}/")), (Location::Path(PathBuf::from("/")), None));
+        assert_eq!(parse_launch(SELECT_PREFIX), (Location::Home, None));
     }
 
     #[test]
@@ -19186,7 +19198,7 @@ fn can_sort_or_filter(loc: &Location) -> bool {
 /// is not the folder the rules would run on, and not inside an archive, whose files no rule can move. From the names alone: this is
 /// asked on every frame.
 fn organizer_can_run(loc: &Location) -> bool {
-    matches!(loc, Location::Path(_)) && loc.path().is_some_and(|p| !crate::archive_view::is_browsable_path_by_name(p))
+    crate::organizer::supported() && matches!(loc, Location::Path(_)) && loc.path().is_some_and(|p| !crate::archive_view::is_browsable_path_by_name(p))
 }
 
 /// Cycles between double-click (`Never`) and single-click (`Always`) opening for the shortcut (issue 2232).
@@ -19255,8 +19267,8 @@ mod picker_single_pane_tests {
     /// Issue 1887: the toolbar's "Organize folder" is for a folder on the disk only.
     #[test]
     fn the_organize_button_is_for_folders_on_the_disk() {
-        assert!(organizer_can_run(&Location::Path(PathBuf::from(r"C:\Downloads"))));
-        assert!(organizer_can_run(&Location::Path(PathBuf::from(r"D:\"))), "a drive: the rule editor says why it cannot have rules");
+        assert_eq!(organizer_can_run(&Location::Path(PathBuf::from(r"C:/Downloads"))), crate::organizer::supported());
+        assert_eq!(organizer_can_run(&Location::Path(PathBuf::from(r"D:/"))), crate::organizer::supported());
         assert!(!organizer_can_run(&Location::Path(PathBuf::from(r"C:\Downloads\old.zip"))), "an archive opened like a folder");
         assert!(!organizer_can_run(&Location::Path(PathBuf::from(r"C:\Downloads\old.zip\photos"))));
         assert!(!organizer_can_run(&Location::Search { root: PathBuf::from(r"C:\Downloads"), query: "jpg".into() }));
@@ -19279,6 +19291,7 @@ mod picker_single_pane_tests {
         }
     }
 
+    #[cfg(windows)]
     #[test]
     fn wsl_paths_are_not_probed_for_sidebar_icons() {
         assert!(!should_probe_sidebar_path(Path::new(r"\\wsl.localhost\Ubuntu")));

@@ -113,6 +113,9 @@ pub(crate) fn changed(s: &Settings) -> Vec<Changed> {
         let Some((sub, title)) = crate::settings_view::row_of_id(key).or_else(|| crate::settings_reset::sub_of_field(key).map(|sub| (sub, None))) else {
             continue;
         };
+        if !crate::settings_nav::on_this_system(sub) || (cfg!(target_os = "linux") && fields.iter().all(|f| f.starts_with("dock_"))) {
+            continue;
+        }
         // (the fields of one row are listed as that row, with one reset for them all: "Toolbar buttons" five times over, each putting
         // back a part, would say less than the count did, issue 6082). The Dock's own rows are merged above
         if labelled(key) && let Some(row) = out.iter_mut().find(|c| c.sub == sub && c.title == title && labelled(c.fields[0])) {
@@ -462,12 +465,16 @@ mod tests {
         let rows = changed(&s);
         // (the taskbar layout's two switches are one row)
         let layout: Vec<_> = rows.iter().filter(|c| c.fields.contains(&"dock_apps_left") || c.fields.contains(&"dock_left_centre")).collect();
-        assert_eq!(layout.len(), 1, "{rows:?}");
+        assert_eq!(layout.len(), usize::from(cfg!(windows)), "{rows:?}");
         for c in &rows {
             assert_eq!(Some(c.sub), crate::settings_reset::sub_of_field(c.fields[0]), "{c:?} is not listed on its home");
         }
-        let switcher = rows.iter().find(|c| c.fields == ["shell_own_switcher"]).expect("the switcher's row");
-        assert!(switcher.title.is_some() && switcher.now.is_some() && switcher.default.is_some(), "{switcher:?}");
+        #[cfg(windows)]
+        {
+            let switcher = rows.iter().find(|c| c.fields == ["shell_own_switcher"]).expect("the switcher's row");
+            assert!(switcher.title.is_some() && switcher.now.is_some() && switcher.default.is_some(), "{switcher:?}");
+        }
+        assert!(rows.iter().all(|row| crate::settings_nav::on_this_system(row.sub)));
         let mut now = s.clone();
         for c in &rows {
             now = reset_row(&now, &c.fields).unwrap();

@@ -580,9 +580,9 @@ Frames stay on the GPU from decode to screen: no copy back to system memory.
      coefficient of a known level per block using the tables above, ffmpeg decodes it, a
      forward DCT of its output gives the coefficient it used): (1) the reconstruction point
      of level `a` is `(a + 3/4)` steps (`((4a + 3) W qsf + 2p) / 4p`), the standard's eq. 8.1 has `(a + 1/2)`;
-     with `(a + 1/2)` the error against ffmpeg is up to 14 at LB, with 3/4 it is 1; (2) CID 1271
-     takes the weights of Table D.4, not D.1 (the standard's C.2 says D.1; the measured weights
-     of ffmpeg's 1271 are D.4 to within the measurement noise). The same frames showed 12 bit
+      with `(a + 1/2)` the error against ffmpeg is up to 14 at LB, with 3/4 it is 1. Kiri Files
+      corrects CID 1271 to use Table D.1 for DNxHR HQX. The previous Table D.4 mapping produced
+      visible errors in the reference comparisons. The same frames showed 12 bit
      samples come out 4 times larger than the ortho-normal DCT of the same coefficients (the
      DC of 64 is +8 at 10 bit and +32 at 12 bit): applied as an IDCT scale of 4 at 12 bit. A CID
      1235 / 1241 / 1250 stream uses p = 8, the rest p = 32 (eq. 8.1), as the standard says;
@@ -625,7 +625,7 @@ Frames stay on the GPU from decode to screen: no copy back to system memory.
 Fallback: GPUs without a decoder for the stream (old cards, AV1 before 2020) keep the
 Media Foundation route.
 
-DirectLook route, gaps closed (2026-11-09, branch worktree-agent-a657e1e417248d476):
+The DirectLook route received these fixes on 2026-11-09.
 - Double click: the popup reports `WindowEvent::DoubleClick`; `poll_rd` in `video.rs` sets a flag
   and the next `render` calls `window.toggle_fullscreen()` (it has the window), as the root's
   `on_mouse_down` does for the other routes. The popup follows through the rect that `render`

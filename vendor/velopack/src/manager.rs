@@ -692,6 +692,11 @@ impl UpdateManager {
         args.push(self.inner.locator.get_root_dir().into());
         args.push("--packageDir".into());
         args.push(self.inner.locator.get_packages_dir().into());
+        #[cfg(target_os = "linux")]
+        {
+            args.push("--log".into());
+            args.push(self.inner.locator.get_packages_dir().join("update.log").into());
+        }
 
         let restart_args: Vec<OsString> = restart_args.into_iter().map(|item| item.as_ref().to_os_string()).collect();
         if !restart_args.is_empty() {

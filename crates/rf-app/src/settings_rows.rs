@@ -153,7 +153,7 @@ pub(crate) fn open(launch: &str) -> anyhow::Result<()> {
     rf_win::settingscat::open(&launch)
 }
 
-#[cfg(test)]
+#[cfg(all(test, windows))]
 mod tests {
     use super::*;
 

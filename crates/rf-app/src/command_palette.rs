@@ -640,15 +640,15 @@ mod tests {
         let all = filter(PaletteMode::Folders, &cmds, &v, "");
         assert_eq!(folders(&all), [r"D:\Projeler\kirifiles", r"C:\Users\me\Downloads", r"C:\Windows"]);
         assert_eq!(all.len(), 3, "no commands");
-        assert_eq!(folders(&filter(PaletteMode::Folders, &cmds, &v, "rusty")), [r"D:\Projeler\kirifiles"]);
+        assert_eq!(folders(&filter(PaletteMode::Folders, &cmds, &v, "kiri")), [r"D:\Projeler\kirifiles"]);
     }
 
     /// Discussion 1101: words separated by spaces each have to match the tab's name or its path, in any order.
     #[test]
     fn a_tab_is_found_by_several_words_in_any_order() {
         let path = r"D:\kirifiles\Hello World";
-        assert!(tab_score("Hello World", path, "llo rld tyf").is_some());
-        assert!(tab_score("Hello World", path, "tyf llo").is_some(), "any order");
+        assert!(tab_score("Hello World", path, "llo rld kiri").is_some());
+        assert!(tab_score("Hello World", path, "kiri llo").is_some(), "any order");
         assert!(tab_score("Hello World", path, "llo xyz").is_none(), "every word must match");
         assert_eq!(tab_score("Downloads", r"C:\Users\me\Downloads", "down"), Some(score("Downloads", "down").unwrap() + 10), "one word as before");
     }

@@ -40,7 +40,7 @@ pub(crate) const MOST_ASKED: [Tile; 12] = [
     tile("preset:run_mode", Some("kirifiles nasıl çalışsın"), Some(Sub::WindowsExplorer)),
     tile("preset:glass", Some("Cam"), Some(Sub::AppearanceGlass)),
     tile("dock_magnify", None, None),
-    tile("beta_updates", Some("Kiri Files güncellemeleri"), None),
+    tile("beta_updates", Some("Güncelleme kanalı"), None),
     tile("shell_taskbar_fully_hidden", None, None),
     tile("dock_hyperisland", None, None),
     // (the switcher's own switch since M28, the Alt+Tab page's hero)
@@ -506,6 +506,9 @@ mod tests {
         for t in &MOST_ASKED {
             assert!(ids.insert(t.id), "{} has two tiles", t.id);
             let (sub, _, _) = target(t);
+            if !crate::settings_nav::on_this_system(sub) {
+                continue;
+            }
             if let Some(title) = t.title {
                 assert!(en.contains(title), "{title} has no English");
                 assert!(include_str!("settings_view.rs").contains(&format!("t!(\"{title}\")")), "{title} is the title of no row");

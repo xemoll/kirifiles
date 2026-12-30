@@ -77,7 +77,7 @@ pub(crate) fn edit(index: Option<usize>, window: &mut Window, cx: &mut App) {
     let label = cx.new(|cx| InputState::new(window, cx).default_value(initial.label).placeholder(tx("Düğme adı", "Button label")));
     let tooltip = cx.new(|cx| InputState::new(window, cx).default_value(initial.tooltip)
         .placeholder(tx("Düğme veya program adı", "Button or program name")));
-    let program = cx.new(|cx| InputState::new(window, cx).default_value(initial.program).placeholder(r"C:\Tools\tool.exe"));
+    let program = cx.new(|cx| InputState::new(window, cx).default_value(initial.program).placeholder(if cfg!(windows) { r"C:\Tools\tool.exe" } else { "/usr/bin/program" }));
     let args = cx.new(|cx| InputState::new(window, cx).default_value(initial.arguments).placeholder("--input {selection}"));
     let icon = cx.new(|cx| InputState::new(window, cx).default_value(initial.icon.unwrap_or_default())
         .placeholder(tx("Program simgesini kullan", "Use the program's icon")));
@@ -263,7 +263,7 @@ mod tests {
 
     #[test]
     fn an_icon_only_command_does_not_require_a_button_label() {
-        let mut command: QuickCommand = serde_json::from_str(r#"{"program":"C:\\Tools\\update_all.bat","tooltip":"Update tools"}"#).unwrap();
+        let mut command: QuickCommand = serde_json::from_str(r#"{"program":"C:/Tools/update_all.bat","tooltip":"Update tools"}"#).unwrap();
         assert_eq!(command.button_label(), None);
         assert_eq!(command.name(), "update_all");
         assert_eq!(command.tooltip_text(), "Update tools");
@@ -272,6 +272,7 @@ mod tests {
         assert_eq!(command.tooltip_text(), "update_all");
     }
 
+    #[cfg(windows)]
     #[test]
     fn toolbar_accepts_environment_paths_and_commands_saved_before_icons() {
         let command: QuickCommand = serde_json::from_str(r#"{"label":"Editor","program":"%SystemRoot%\\notepad.exe","arguments":"\"%sel%\""}"#).unwrap();

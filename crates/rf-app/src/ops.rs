@@ -2802,15 +2802,15 @@ mod tests {
     /// on at once, and a file outside them is shown by its name.
     #[test]
     fn a_held_file_is_shown_relative_to_the_folder() {
-        let root = PathBuf::from(r"C:\Users\Public\Demo\Project");
+        let root = PathBuf::from(r"C:/Users/Public/Demo/Project");
         let targets = vec![root.clone()];
-        assert_eq!(super::blocking_display_path(&targets, &root.join("logs").join("latest.log")), r"logs\latest.log");
-        assert_eq!(super::blocking_display_path(&targets, &root.join("docs").join("notes.docx")), r"docs\notes.docx");
-        let other = PathBuf::from(r"C:\Users\Public\Demo\Other");
+        assert_eq!(std::path::Path::new(&super::blocking_display_path(&targets, &root.join("logs").join("latest.log"))), std::path::Path::new("logs/latest.log"));
+        assert_eq!(super::blocking_display_path(&targets, &root.join("docs").join("notes.docx")), r"docs\notes.docx".replace('\\', std::path::MAIN_SEPARATOR_STR));
+        let other = PathBuf::from(r"C:/Users/Public/Demo/Other");
         let both = vec![root.clone(), other.clone()];
-        assert_eq!(super::blocking_display_path(&both, &root.join("logs").join("latest.log")), r"Project\logs\latest.log");
-        assert_eq!(super::blocking_display_path(&both, &other.join("a.txt")), r"Other\a.txt");
-        assert_eq!(super::blocking_display_path(&targets, &PathBuf::from(r"C:\Elsewhere\free.txt")), "free.txt");
+        assert_eq!(std::path::Path::new(&super::blocking_display_path(&both, &root.join("logs").join("latest.log"))), std::path::Path::new("Project/logs/latest.log"));
+        assert_eq!(super::blocking_display_path(&both, &other.join("a.txt")), r"Other\a.txt".replace('\\', std::path::MAIN_SEPARATOR_STR));
+        assert_eq!(super::blocking_display_path(&targets, &PathBuf::from(r"C:/Elsewhere/free.txt")), "free.txt");
         let single = vec![root.join("logs").join("latest.log")];
         assert_eq!(super::blocking_display_path(&single, &single[0]), "latest.log");
     }

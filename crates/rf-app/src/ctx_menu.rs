@@ -3153,6 +3153,7 @@ mod terminal_tests {
         assert!(!can_open_terminal(&archive), "an archive's top level");
         assert!(!can_open_terminal(&archive.join("inside")), "a folder inside it");
         assert!(!can_open_terminal(Path::new("ftp://example.com/pub")));
+        #[cfg(windows)]
         assert!(!can_open_terminal(Path::new(r"\\server")), "a server's list of shares");
         let _ = std::fs::remove_dir_all(&root);
     }
@@ -3230,14 +3231,14 @@ mod program_commands_tests {
     fn a_command_is_the_same_whatever_file_it_names() {
         use super::{command_key, variable_names};
         use std::path::{Path, PathBuf};
-        let song = variable_names(&[PathBuf::from(r"E:\Music\03. Dragon Valley.flac")], Path::new(r"E:\Music"));
-        let other = variable_names(&[PathBuf::from(r"C:\x\notes.txt")], Path::new(r"C:\x"));
+        let song = variable_names(&[PathBuf::from(r"E:/Music/03. Dragon Valley.flac")], Path::new(r"E:/Music"));
+        let other = variable_names(&[PathBuf::from(r"C:/x/notes.txt")], Path::new(r"C:/x"));
         assert_eq!(command_key("Comprimir a \"03. Dragon Valley.zip\"", &song), command_key("Comprimir a \"notes.zip\"", &other));
         assert_eq!(command_key("Comprimir a \"03. Dragon Valley.zip\"", &song).1, "Comprimir a \"….zip\"");
         // .zip and .7z stay two commands
         assert_ne!(command_key("Comprimir a \"notes.zip\"", &other).0, command_key("Comprimir a \"notes.7z\"", &other).0);
         // a name the program cut short
-        let long = variable_names(&[PathBuf::from(r"E:\strata-engine-0.1.58-windows-x86_64.tar.gz")], Path::new(r"E:\"));
+        let long = variable_names(&[PathBuf::from(r"E:/strata-engine-0.1.58-windows-x86_64.tar.gz")], Path::new(r"E:/"));
         assert_eq!(command_key("Extraer en strata-engine-0.1.58-win...\\", &long).1, "Extraer en …\\");
         // a command without the item's name is left as it is
         assert_eq!(command_key("&Hashes", &song), ("hashes".to_string(), "Hashes".to_string()));
@@ -4067,7 +4068,7 @@ mod move_to_tests {
     #[test]
     fn folders_in_name_order_without_the_selected_ones() {
         let shown = ["photos 10", "Archive", "photos 2", "Work", "beta"];
-        let selected = [PathBuf::from(r"C:\x\work"), PathBuf::from(r"C:\x\notes.txt")];
+        let selected = [PathBuf::from(r"C:/x/work"), PathBuf::from(r"C:/x/notes.txt")];
         // "work" is selected (in other letter case: Windows' names ignore it), and numbers sort by their value
         assert_eq!(move_targets(shown.into_iter(), &selected), ["Archive", "beta", "photos 2", "photos 10"]);
     }

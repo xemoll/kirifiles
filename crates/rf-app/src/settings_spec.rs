@@ -2212,7 +2212,7 @@ pub(crate) mod tests {
         "home_split_drives", "home_drives_list", "recent_excluded_exts", "recent_paused_exts", "seasonal_desktop_snow",
         "seasonal_snow_smooth", "open_rules", "space_quicklook", "space_seer", "quick_search_keys", "quick_search_preview_keys",
         "quick_search_bar_moved", "index_drives", "index_clouds", "index_excluded", "index_let_in", "usb_stop_hotkey_keys",
-        "beta_updates", "dismissed_update", "terminal_path", "terminal_profile", "git_path", "dock_app_menu_hidden", "dock_status_order", "dock_status_hidden",
+        "dismissed_update", "terminal_path", "terminal_profile", "git_path", "dock_app_menu_hidden", "dock_status_order", "dock_status_hidden",
         "dock_cc_hidden",
     ];
 
@@ -2226,9 +2226,10 @@ pub(crate) mod tests {
         let untitled: Vec<&str> = PLACEMENT
             .iter()
             .filter(|pl| matches!(pl.role, Role::Hero | Role::Top | Role::Child))
+            .filter(|pl| !cfg!(target_os = "linux") || !pl.field.starts_with("dock_"))
             .map(|pl| pl.field)
             // (this PC's own, which no reset touches and the list leaves out)
-            .filter(|f| crate::settings_reset::sub_of_field(f).is_some())
+            .filter(|f| crate::settings_reset::sub_of_field(f).is_some_and(crate::settings_nav::on_this_system))
             .filter(|f| !NAMED_ANOTHER_WAY.contains(f))
             .filter(|f| {
                 let row = crate::dock_page::merged_row_of(f).map_or(*f, |(main, _)| main);

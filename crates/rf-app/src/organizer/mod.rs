@@ -69,6 +69,25 @@ fn from_outcome(outcome: Option<LoadOutcome>) -> (RulesFile, Option<Problem>, bo
     }
 }
 
+pub fn supported() -> bool {
+    cfg!(windows)
+}
+
+fn unavailable(window: &mut Window, cx: &mut App) -> bool {
+    if supported() {
+        return false;
+    }
+    crate::prompt::show(
+        t!("Dosya düzenleyici"),
+        Some(t!("Dosya düzenleyici şu anda yalnızca Windows’ta kullanılabilir.").to_string()),
+        None,
+        vec![crate::prompt::Button::new(t!("Tamam"), crate::prompt::Kind::Primary, |_, _, _| Ok(()))],
+        window,
+        cx,
+    );
+    true
+}
+
 /// Loads the rules once (a small file, read on first use). Nothing else starts here.
 pub fn ensure(cx: &mut App) {
     if cx.has_global::<Organizer>() {
@@ -345,7 +364,7 @@ pub fn rules_of_folder(file: &RulesFile, dir: &Path) -> Vec<Rule> {
 
 /// Does the folder have rules? (The folder background menu offers "Klasörü düzenle" if so.)
 pub fn has_rules_for(dir: &Path, cx: &mut App) -> bool {
-    !rules_of_folder(&state(cx).file, dir).is_empty()
+    supported() && !rules_of_folder(&state(cx).file, dir).is_empty()
 }
 
 // ---------------------------------------------------------------- the screens
@@ -392,6 +411,9 @@ pub fn overlay(window: &Window, cx: &App) -> Option<AnyElement> {
 /// Opens the rule editor: a new rule (`rule` is its starting point, e.g. the starter) or the
 /// rule with this id.
 pub fn edit_rule(id: Option<u32>, start: Option<Rule>, window: &mut Window, cx: &mut App) {
+    if unavailable(window, cx) {
+        return;
+    }
     ensure(cx);
     let restore = window.focused(cx);
     let rule = id.and_then(|id| cx.global::<Organizer>().file.rule(id).cloned()).or(start);
@@ -401,6 +423,9 @@ pub fn edit_rule(id: Option<u32>, start: Option<Rule>, window: &mut Window, cx: 
 
 /// "Klasörü düzenle": the plan for the folder's rules, in a preview.
 pub fn organize_folder(dir: PathBuf, window: &mut Window, cx: &mut App) {
+    if unavailable(window, cx) {
+        return;
+    }
     ensure(cx);
     let rules = rules_of_folder(&cx.global::<Organizer>().file, &dir);
     if rules.is_empty() {
@@ -438,6 +463,9 @@ pub fn organize_folder(dir: PathBuf, window: &mut Window, cx: &mut App) {
 
 /// "Şimdi çalıştır" of one rule (even a switched-off one: the click is the user's word).
 pub fn run_rule_now(id: u32, window: &mut Window, cx: &mut App) {
+    if unavailable(window, cx) {
+        return;
+    }
     ensure(cx);
     let Some(mut rule) = cx.global::<Organizer>().file.rule(id).cloned() else { return };
     rule.enabled = true;

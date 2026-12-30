@@ -547,9 +547,9 @@ fn signable(p: &Path) -> bool {
     is_pe(p) || matches!(ext_of(p).as_str(), "msi" | "msp" | "cab" | "cat" | "ps1" | "psm1" | "psd1" | "vbs" | "js" | "appx" | "msix" | "appxbundle" | "msixbundle")
 }
 
-/// A drive's root ("C:\").
+/// A filesystem root.
 fn is_root(p: &Path) -> bool {
-    p.parent().is_none() && p.to_string_lossy().contains(':')
+    p.has_root() && p.parent().is_none()
 }
 
 /// Text with a breaking point after each backslash (long paths wrap at folders).
@@ -2911,7 +2911,9 @@ mod tests {
     fn kinds_of_files() {
         assert!(is_pe(Path::new(r"C:\a\b.EXE")) && is_pe(Path::new("x.dll")) && !is_pe(Path::new("x.txt")));
         assert!(signable(Path::new("kur.msi")) && signable(Path::new("a.ps1")) && !signable(Path::new("a.png")));
-        assert!(is_root(Path::new(r"C:\")) && !is_root(Path::new(r"C:\Windows")));
+        let (root, child) = if cfg!(windows) { (r"C:\", r"C:\Windows") } else { ("/", "/home") };
+        assert!(is_root(Path::new(root)) && !is_root(Path::new(child)));
+        assert!(!is_root(Path::new("")) && !is_root(Path::new("relative:")));
     }
 
     #[test]

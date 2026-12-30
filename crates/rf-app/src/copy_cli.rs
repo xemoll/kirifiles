@@ -22,7 +22,7 @@ pub struct Job {
 }
 
 const USAGE: &str = "usage: kirifiles copy <files or folders...> --to <folder> [--exists keep|skip|replace]
-   each item arrives in <folder> under its own name; <folder> is made when it is not there, and folders of one name merge
+   each item arrives in <folder> under its own name; <folder> is made when it is not there
    --exists: a file whose name is taken is kept beside the one there under a new name (keep, the default), left out (skip), or replaces it (replace)";
 
 /// Reads the words after `copy`.
@@ -234,7 +234,13 @@ mod tests {
         assert_eq!(read(), "one", "skip leaves the file there");
         copy(&job(Resolve::KeepBoth)).unwrap();
         assert_eq!(read(), "one", "keep never touches the file there");
-        assert_eq!(std::fs::read_dir(&landed).unwrap().count(), 2);
+        if cfg!(windows) {
+            assert_eq!(std::fs::read_dir(&landed).unwrap().count(), 2);
+        } else {
+            let duplicate = std::fs::read_dir(&to).unwrap().flatten().map(|entry| entry.path()).find(|path| path != &to.join("src")).unwrap();
+            assert_eq!(std::fs::read_to_string(duplicate.join("sub/a.txt")).unwrap(), "two!");
+            assert_eq!(std::fs::read_dir(&landed).unwrap().count(), 1);
+        }
         copy(&job(Resolve::Replace)).unwrap();
         assert_eq!(read(), "two!");
 

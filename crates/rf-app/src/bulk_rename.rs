@@ -994,11 +994,11 @@ mod tests {
     #[test]
     fn can_bulk_rename_requires_at_least_two_same_plain_parent_items() {
         assert!(!can_bulk_rename(&[]));
-        assert!(!can_bulk_rename(&[PathBuf::from(r"C:\a\one.txt")]));
-        assert!(can_bulk_rename(&[PathBuf::from(r"C:\a\one.txt"), PathBuf::from(r"C:\a\two.txt")]));
-        assert!(!can_bulk_rename(&[PathBuf::from(r"C:\a\one.txt"), PathBuf::from(r"C:\b\two.txt")]));
+        assert!(!can_bulk_rename(&[PathBuf::from(r"C:/a/one.txt")]));
+        assert!(can_bulk_rename(&[PathBuf::from(r"C:/a/one.txt"), PathBuf::from(r"C:/a/two.txt")]));
+        assert!(!can_bulk_rename(&[PathBuf::from(r"C:/a/one.txt"), PathBuf::from(r"C:/b/two.txt")]));
         assert!(!can_bulk_rename(&[PathBuf::from("ftp://host/a/one.txt"), PathBuf::from("ftp://host/a/two.txt")]));
-        assert!(!can_bulk_rename(&[PathBuf::from(r"C:\a\pack.zip\one.txt"), PathBuf::from(r"C:\a\pack.zip\two.txt")]));
+        assert!(!can_bulk_rename(&[PathBuf::from(r"C:/a/pack.zip/one.txt"), PathBuf::from(r"C:/a/pack.zip/two.txt")]));
     }
 
     /// Issue 5265: undone one file at a time, shifted numbers ran into the next file's name, and only the last 50 files came back.

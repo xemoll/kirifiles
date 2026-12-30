@@ -1028,7 +1028,7 @@ mod tests {
             Settings { theme: crate::settings::ThemePref::Dark, ..s.clone() },
             Settings { theme_folder: "custom".into(), ..s.clone() },
             Settings { accent_color: "#0078D4".into(), ..s.clone() },
-            Settings { backdrop: crate::settings::BackdropPref::Solid, ..s },
+            Settings { backdrop: crate::settings::BackdropPref::Mica, ..s },
         ];
         for change in themed(base.clone()) {
             let mut told = Some(k.clone());

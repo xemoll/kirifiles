@@ -250,6 +250,7 @@ mod tests {
         assert!(!path_click_opens_drives(true, false, 0, false), "This PC, a server or a phone first: its own click");
     }
 
+    #[cfg(windows)]
     #[test]
     fn only_a_drive_letter_path_is_a_drive_segment() {
         use std::path::Path;

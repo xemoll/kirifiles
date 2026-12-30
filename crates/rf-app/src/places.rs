@@ -92,11 +92,13 @@ mod pin_label_tests {
 
     #[test]
     fn only_names_shared_by_two_pins_get_their_parent() {
-        let pins = [("work".to_string(), Path::new(r"C:\Clients\work")), ("work".to_string(), Path::new(r"D:\Projects\work")), ("Music".to_string(), Path::new(r"C:\Users\a\Music"))];
+        let pins = [("work".to_string(), Path::new(r"C:/Clients/work")), ("work".to_string(), Path::new(r"D:/Projects/work")), ("Music".to_string(), Path::new(r"C:/Users/a/Music"))];
         assert_eq!(super::pin_labels(&pins), ["work (Clients)", "work (Projects)", "Music"]);
         // a drive's root has no parent to name
-        let roots = [("D:".to_string(), Path::new(r"D:\")), ("D:".to_string(), Path::new(r"D:\"))];
-        assert_eq!(super::pin_labels(&roots), ["D:", "D:"]);
+        let root = if cfg!(windows) { "D:/" } else { "/" };
+        let name = if cfg!(windows) { "D:" } else { "/" };
+        let roots = [(name.to_string(), Path::new(root)), (name.to_string(), Path::new(root))];
+        assert_eq!(super::pin_labels(&roots), [name, name]);
     }
 
     #[test]
@@ -107,15 +109,15 @@ mod pin_label_tests {
 
     #[test]
     fn a_group_folder_shows_the_name_the_user_gave_it() {
-        let names = [(std::path::PathBuf::from(r"C:\work\a"), "Client".to_string())];
-        assert_eq!(super::group_folder_title(Path::new(r"C:\work\a"), &names), "Client");
-        assert_eq!(super::group_folder_title(Path::new(r"C:\work\b"), &names), "b");
+        let names = [(std::path::PathBuf::from(r"C:/work/a"), "Client".to_string())];
+        assert_eq!(super::group_folder_title(Path::new(r"C:/work/a"), &names), "Client");
+        assert_eq!(super::group_folder_title(Path::new(r"C:/work/b"), &names), "b");
     }
 
     #[test]
     fn a_pin_shows_the_name_the_user_gave_it() {
         let at = |p: &str| std::path::PathBuf::from(p);
-        let pin = super::Pinned { title: "2026-Q4".to_string(), path: at(r"C:\work\2026-Q4"), icon: super::L::Folder, shell_icon: None };
+        let pin = super::Pinned { title: "2026-Q4".to_string(), path: at(r"C:/work/2026-Q4"), icon: super::L::Folder, shell_icon: None };
         let names = super::with_pin_name(&[], &pin.path, "  Reports ");
         assert_eq!(super::pin_title(&pin, &names), "Reports");
         // another one takes its place, an empty one gives the folder's own back
@@ -123,9 +125,9 @@ mod pin_label_tests {
         assert_eq!(names, [(pin.path.clone(), "Accounts".to_string())]);
         assert!(super::with_pin_name(&names, &pin.path, " ").is_empty());
         // it follows the folder, and goes with it
-        assert_eq!(super::pin_names_after(&names, &at(r"C:\work"), Some(&at(r"D:\old"))).unwrap(), [(at(r"D:\old\2026-Q4"), "Accounts".to_string())]);
+        assert_eq!(super::pin_names_after(&names, &at(r"C:/work"), Some(&at(r"D:/old"))).unwrap(), [(at(r"D:/old/2026-Q4"), "Accounts".to_string())]);
         assert_eq!(super::pin_names_after(&names, &pin.path, None).unwrap(), []);
-        assert!(super::pin_names_after(&names, &at(r"C:\other"), None).is_none(), "nothing to save");
+        assert!(super::pin_names_after(&names, &at(r"C:/other"), None).is_none(), "nothing to save");
     }
 
     #[test]
@@ -511,6 +513,7 @@ mod arrived_tests {
         assert!(changed(&[], true), "the names could not be told");
     }
 
+    #[cfg(windows)]
     #[test]
     fn the_recent_list_never_probes_a_wsl_path_on_its_own() {
         use std::path::Path;
@@ -824,6 +827,7 @@ mod google_drive_tests {
     use super::google_drive_candidates;
     use std::path::{Path, PathBuf};
 
+    #[cfg(windows)]
     #[test]
     fn a_folder_on_another_drive_and_a_virtual_drive_of_any_letter_are_candidates() {
         let c = google_drive_candidates(&['C', 'D', 'P'], Some(Path::new("C:\\Users\\u")), true);
@@ -1095,8 +1099,7 @@ impl Places {
                 // Discord, 2026-12-26; the look itself is one cheap call)
                 let wait = if rf_win::window::app_in_front() { 1 } else { 3 };
                 cx.background_executor().timer(std::time::Duration::from_secs(wait)).await;
-                // (the window's sidebar is gone: stop. The loop looked only when the mask changed, so every closed window left a
-                // wake-up every 3 s behind for the rest of the run, found in Codex's audit of 2026-12-21)
+                // Stop polling when the sidebar's window closes, even if the drive mask stays unchanged.
                 if this.upgrade().is_none() {
                     break;
                 }
@@ -2128,19 +2131,19 @@ mod pins_follow_tests {
 
     #[test]
     fn a_pin_goes_with_its_folder_or_follows_it() {
-        let pins = vec![PathBuf::from(r"C:\a\Work"), PathBuf::from(r"C:\a\Work\inner"), PathBuf::from(r"D:\Photos")];
-        assert_eq!(pins_after(&pins, Path::new(r"C:\a\Work"), None), Some(vec![PathBuf::from(r"D:\Photos")]), "deleted: it and what was inside go");
+        let pins = vec![PathBuf::from(r"C:/a/Work"), PathBuf::from(r"C:/a/Work/inner"), PathBuf::from(r"D:/Photos")];
+        assert_eq!(pins_after(&pins, Path::new(r"C:/a/Work"), None), Some(vec![PathBuf::from(r"D:/Photos")]), "deleted: it and what was inside go");
         assert_eq!(
-            pins_after(&pins, Path::new(r"C:\a\Work"), Some(Path::new(r"C:\a\Job"))),
-            Some(vec![PathBuf::from(r"C:\a\Job"), PathBuf::from(r"C:\a\Job\inner"), PathBuf::from(r"D:\Photos")])
+            pins_after(&pins, Path::new(r"C:/a/Work"), Some(Path::new(r"C:/a/Job"))),
+            Some(vec![PathBuf::from(r"C:/a/Job"), PathBuf::from(r"C:/a/Job/inner"), PathBuf::from(r"D:/Photos")])
         );
         assert_eq!(
-            pins_after(&pins, Path::new(r"C:\a\Work"), Some(Path::new(r"D:\Photos"))),
-            Some(vec![PathBuf::from(r"D:\Photos\inner"), PathBuf::from(r"D:\Photos")]),
+            pins_after(&pins, Path::new(r"C:/a/Work"), Some(Path::new(r"D:/Photos"))),
+            Some(vec![PathBuf::from(r"D:/Photos/inner"), PathBuf::from(r"D:/Photos")]),
             "merged into a pinned folder: no second pin on it"
         );
-        assert_eq!(pins_after(&pins, Path::new(r"C:\a\Wor"), None), None, "a name that only starts the same is another folder");
-        assert_eq!(pins_after(&pins, Path::new(r"E:\x"), None), None);
+        assert_eq!(pins_after(&pins, Path::new(r"C:/a/Wor"), None), None, "a name that only starts the same is another folder");
+        assert_eq!(pins_after(&pins, Path::new(r"E:/x"), None), None);
     }
 
     #[test]

@@ -389,12 +389,12 @@ mod tests {
 
     #[test]
     fn archives_open_in_kirifiles_as_folder_or_selected() {
-        let zip = std::path::Path::new(r"C:\a b\x.zip");
-        assert_eq!(kirifiles_launch(zip), (r"C:\a b\x.zip".to_string(), r"C:\a b\x.zip".to_string()));
-        let gz = std::path::Path::new(r"C:\a\log.gz");
+        let zip = std::path::Path::new(r"C:/a b/x.zip");
+        assert_eq!(kirifiles_launch(zip), (r"C:/a b/x.zip".to_string(), r"C:/a b/x.zip".to_string()));
+        let gz = std::path::Path::new(r"C:/a/log.gz");
         let (msg, arg) = kirifiles_launch(gz);
-        assert_eq!(msg, format!("{}C:\\a\\log.gz", crate::workspace::SELECT_PREFIX));
-        assert_eq!(arg, r"/select,C:\a\log.gz");
+        assert_eq!(msg, format!("{}C:/a/log.gz", crate::workspace::SELECT_PREFIX));
+        assert_eq!(arg, "/select,C:/a/log.gz");
         // ileti kirifiles tarafında doğru çözülür
         assert_eq!(crate::workspace::parse_launch(&msg).1.as_deref(), Some("log.gz"));
     }

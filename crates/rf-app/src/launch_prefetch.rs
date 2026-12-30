@@ -39,8 +39,12 @@ static SLOT: Mutex<Option<Ahead>> = Mutex::new(None);
 fn eligible(path: &Path) -> bool {
     let s = path.as_os_str().to_string_lossy();
     let b = s.as_bytes();
-    let drive_letter = b.len() >= 3 && b[0].is_ascii_alphabetic() && b[1] == b':' && (b[2] == b'\\' || b[2] == b'/');
-    drive_letter && !rf_win::ftp::is_ftp(path) && !rf_win::sftp::is_sftp(path) && crate::archive_view::split(path).is_none()
+    let local = if cfg!(target_os = "linux") {
+        path.is_absolute() && !s.starts_with("//") && !rf_win::drives::is_network_path(path)
+    } else {
+        b.len() >= 3 && b[0].is_ascii_alphabetic() && b[1] == b':' && (b[2] == b'\\' || b[2] == b'/')
+    };
+    local && !rf_win::ftp::is_ftp(path) && !rf_win::sftp::is_sftp(path) && crate::archive_view::split(path).is_none()
 }
 
 /// Starts reading `path` for the window about to be made. A reading still waiting from before is stopped and let go.
@@ -103,8 +107,9 @@ mod tests {
 
     #[test]
     fn only_plain_local_folders_are_read_ahead() {
-        assert!(eligible(Path::new(r"C:\Users")));
-        assert!(eligible(Path::new("D:/data")));
+        assert_eq!(eligible(Path::new(r"C:\Users")), cfg!(windows));
+        assert_eq!(eligible(Path::new("D:/data")), cfg!(windows));
+        assert_eq!(eligible(Path::new("/tmp")), cfg!(target_os = "linux"));
         assert!(!eligible(Path::new(r"\\server\share\folder")));
         assert!(!eligible(Path::new("ftp://host/folder")));
         assert!(!eligible(Path::new("sftp://user@host/folder")));

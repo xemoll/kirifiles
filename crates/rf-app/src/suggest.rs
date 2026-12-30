@@ -242,7 +242,7 @@ mod tests {
     }
 
     fn used_for(days: i64, starts: u32) -> Settings {
-        Settings { first_start_ms: NOW - days * DAY_MS, starts, quick_setup_closed: true, ..Default::default() }
+        Settings { first_start_ms: NOW - days * DAY_MS, starts, quick_setup_closed: true, tips_off: false, run_in_background: true, ..Default::default() }
     }
 
     fn at(now_ms: i64) -> Facts {
@@ -265,7 +265,7 @@ mod tests {
     fn discord_waits_out_a_copy_and_the_day_of_a_star_or_coffee_strip() {
         use chrono::TimeZone;
         let noon = chrono::Local.with_ymd_and_hms(2026, 12, 15, 12, 0, 0).unwrap().timestamp_millis();
-        let mut s = Settings { first_start_ms: noon - 20 * DAY_MS, starts: 50, ..Default::default() };
+        let mut s = Settings { first_start_ms: noon - 20 * DAY_MS, starts: 50, tips_off: false, ..Default::default() };
         assert_eq!(invitation_due(&s, &Facts { busy: true, ..at(noon) }), None);
         assert_eq!(invitation_due(&s, &Facts { other_strip: true, ..at(noon) }), None);
         s.strip_answered_ms = noon;
@@ -310,7 +310,7 @@ mod tests {
     fn the_first_invitation_on_home_keeps_the_day_even_after_an_answer() {
         use chrono::TimeZone;
         let noon = chrono::Local.with_ymd_and_hms(2026, 12, 15, 12, 0, 0).unwrap().timestamp_millis();
-        let mut s = Settings { first_start_ms: noon - 40 * DAY_MS, starts: 5, ..Default::default() };
+        let mut s = Settings { first_start_ms: noon - 40 * DAY_MS, starts: 5, tips_off: false, ..Default::default() };
         Discord.shown(&mut s, noon - 30 * DAY_MS);
         Discord.answered(&mut s, InvitationAnswer::Later, noon - 30 * DAY_MS);
         assert_eq!(invitation_due(&s, &at(noon - 1)), Some(Review));
@@ -329,7 +329,7 @@ mod tests {
     }
 
     fn ready_for(card: Invitation, now: i64) -> Settings {
-        let mut s = Settings { first_start_ms: now - 20 * DAY_MS, starts: 5, ..Default::default() };
+        let mut s = Settings { first_start_ms: now - 20 * DAY_MS, starts: 5, tips_off: false, ..Default::default() };
         if card == Review {
             Discord.shown(&mut s, now - 10 * DAY_MS);
             Discord.answered(&mut s, InvitationAnswer::Never, now - 10 * DAY_MS);

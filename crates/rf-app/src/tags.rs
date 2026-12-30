@@ -627,8 +627,11 @@ mod prune_tests {
         assert!(!is_gone(&file));
         std::fs::remove_file(&file).unwrap();
         assert!(is_gone(&file));
+        #[cfg(windows)]
         assert!(!is_gone(std::path::Path::new(r"\\server\share\yok.txt")));
+        #[cfg(windows)]
         let absent = ('D'..='Z').map(|l| format!("{l}:\\")).find(|r| !std::path::Path::new(r).exists());
+        #[cfg(windows)]
         if let Some(root) = absent {
             assert!(!is_gone(&std::path::Path::new(&root).join("yok.txt")), "an unplugged drive keeps its tags");
         }

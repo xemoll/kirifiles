@@ -4530,7 +4530,7 @@ mod tests {
     #[test]
     fn the_islands_fill_leaves_the_bars_line_free_only_flush_on_a_solid_themed_bar() {
         use crate::settings::DockMaximizedBackdrop as Bar;
-        let bar = Settings { dock_reserve: true, dock_backdrop_always: true, dock_maximized_backdrop: Bar::Solid, dock_bar_app_theme: true, dock_edge_gap: 0, ..Default::default() };
+        let bar = Settings { dock_reserve: true, dock_backdrop_always: true, dock_maximized_backdrop: Bar::Solid, dock_bar_app_theme: true, dock_edge_gap: 0, backdrop: crate::settings::BackdropPref::Mica, ..Default::default() };
         assert_eq!(Prefs::of(&bar).bar_line_side(), Some(1), "a Dock at the bottom: the fill's top");
         for other in [
             Settings { dock_edge_gap: 2, ..bar.clone() },

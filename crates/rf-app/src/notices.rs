@@ -332,7 +332,7 @@ mod tests {
 
     #[test]
     fn a_notice_waits_until_it_is_answered_and_the_live_wallpaper_one_comes_first() {
-        let mut s = Settings::default();
+        let mut s = Settings { run_in_background: true, ..Default::default() };
         // (the seasonal offer answered, whatever today is)
         s.seasonal_strip_seen = super::season_stamp().unwrap_or_default();
         assert_eq!(due(&s, false), None);

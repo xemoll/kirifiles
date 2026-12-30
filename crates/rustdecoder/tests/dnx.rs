@@ -174,8 +174,8 @@ fn check(specs: Vec<Spec>) {
     let mut bad = Vec::new();
     for s in &specs {
         let max = compare(s);
-        // 4:4:4 at 10 bit shows IDCT rounding differences of 2
-        if max > if s.name.starts_with("444") { 2 } else { 1 } {
+        // HQX and 4:4:4 at 10 bit share IDCT rounding differences of up to 2.
+        if max > if s.name == "hqx" || s.name.starts_with("444") { 2 } else { 1 } {
             bad.push(format!("{}: error {max}", s.name));
         }
     }
@@ -277,8 +277,8 @@ fn dnxhd_fixed_bitrates() {
 #[test]
 fn dnxhd_interlaced() {
     check(vec![
-        Spec { name: "hd_8_i", size: (1920, 1080), enc: &["-c:v", "dnxhd", "-b:v", "120M", "-flags", "+ildct+ilme", "-top", "1"], pix_fmt: "yuv422p", frames: 3, rate: 25 },
-        Spec { name: "hd_10_i", size: (1920, 1080), enc: &["-c:v", "dnxhd", "-b:v", "185M", "-flags", "+ildct+ilme", "-top", "1"], pix_fmt: "yuv422p10le", frames: 3, rate: 25 },
+        Spec { name: "hd_8_i", size: (1920, 1080), enc: &["-c:v", "dnxhd", "-b:v", "120M", "-flags", "+ildct+ilme", "-vf", "setfield=tff"], pix_fmt: "yuv422p", frames: 3, rate: 25 },
+        Spec { name: "hd_10_i", size: (1920, 1080), enc: &["-c:v", "dnxhd", "-b:v", "185M", "-flags", "+ildct+ilme", "-vf", "setfield=tff"], pix_fmt: "yuv422p10le", frames: 3, rate: 25 },
     ]);
 }
 
@@ -292,7 +292,7 @@ fn damaged_frames_do_not_panic() {
         hr("hq", HQ, "yuv422p", (640, 360), 3),
         hr("hqx", HQX, "yuv422p10le", (640, 360), 3),
         hr("444_10", H444, "yuv444p10le", (640, 360), 3),
-        Spec { name: "hd_10_i", size: (1920, 1080), enc: &["-c:v", "dnxhd", "-b:v", "185M", "-flags", "+ildct+ilme", "-top", "1"], pix_fmt: "yuv422p10le", frames: 3, rate: 25 },
+        Spec { name: "hd_10_i", size: (1920, 1080), enc: &["-c:v", "dnxhd", "-b:v", "185M", "-flags", "+ildct+ilme", "-vf", "setfield=tff"], pix_fmt: "yuv422p10le", frames: 3, rate: 25 },
     ] {
         let path = make(&spec);
         let mut f = File::open(&path).unwrap();

@@ -3672,11 +3672,12 @@ mod tests {
         let stream_path = Path::new(r"C:\video\clip.ts");
         let ts_vid = (stream_path.to_path_buf(), true);
         assert_eq!(super::category_for_ts(stream_path, &stream, Some(&ts_vid)), super::Category::Video);
-        assert!(super::is_playable_entry(stream_path, &stream, Some(&ts_vid)));
+        assert_eq!(super::is_playable_entry(stream_path, &stream, Some(&ts_vid)), cfg!(windows));
     }
 
     /// Issue 3290: a program's, a shortcut's or a `.url`'s icon is its own picture, so the pane asks for it as it asks for a photo's —
     /// at 256 px at most, Windows' largest icon — while a type whose icon is only its type's keeps the glyph.
+    #[cfg(windows)]
     #[test]
     fn the_pane_asks_for_a_programs_and_shortcuts_own_icon_at_256_px() {
         use super::{has_picture_to_ask, pane_ask_px};

@@ -1,4 +1,4 @@
-"""Writes what a locale still has to translate, for a translator (a person or the `translator` agent).
+"""Lists the texts still missing from a locale for translation.
 
     python scripts/i18n_todo.py de-DE        # -> target/i18n/de-DE.todo.json
     python scripts/i18n_todo.py --all        # one line per locale: how many texts are missing

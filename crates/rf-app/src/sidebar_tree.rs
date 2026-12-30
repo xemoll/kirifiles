@@ -1972,7 +1972,7 @@ mod tests {
         use super::delete_target;
         use std::path::Path;
         assert_eq!(delete_target(Path::new(r"D:\joker")), Some(PathBuf::from(r"D:\joker")));
-        assert_eq!(delete_target(Path::new(r"D:\")), None);
+        assert_eq!(delete_target(Path::new(if cfg!(windows) { r"D:\" } else { "/" })), None);
         assert_eq!(delete_target(Path::new(r"\\server\share\folder")), Some(PathBuf::from(r"\\server\share\folder")));
     }
 
@@ -2153,7 +2153,8 @@ mod tests {
         let d = scratch("changes");
         std::fs::create_dir(d.join("Yeni")).unwrap();
         std::fs::write(d.join("dosya.txt"), b"x").unwrap();
-        let got = read_changes(&d, vec!["yeni".into(), "dosya.txt".into(), "yok".into()]).unwrap();
+        let name = if cfg!(windows) { "yeni" } else { "Yeni" };
+        let got = read_changes(&d, vec![name.into(), "dosya.txt".into(), "yok".into()]).unwrap();
         assert_eq!(got[0].item.as_ref().map(|i| i.name.as_str()), Some("Yeni"), "the name as the disk spells it");
         assert!(got[1].item.is_none() && got[2].item.is_none());
         assert!(got[0].item.as_ref().unwrap().leaf, "no folder in it: no arrow");
@@ -2161,7 +2162,9 @@ mod tests {
         let got = read_changes(&d, vec!["Yeni".into()]).unwrap();
         assert!(!got[0].item.as_ref().unwrap().leaf, "it holds a folder now");
         // a name that can't be a file name can't be told
+        #[cfg(windows)]
         assert!(read_changes(&d, vec!["a*b".into()]).is_err());
+        assert!(read_changes(&d, vec!["invalid\0name".into()]).is_err());
         let _ = std::fs::remove_dir_all(&d);
     }
 
@@ -2229,6 +2232,7 @@ mod tests {
         }
         assert_eq!(names(&tree), ["yeni ad"]);
         // the arrow comes with the first folder made in a closed folder and goes with the last one
+        #[cfg(windows)]
         let mut arrow = |want: bool| {
             let start = Instant::now();
             while tree.can_expand(tree.rows()[1].id) != want {
@@ -2247,14 +2251,17 @@ mod tests {
             }
         };
         // (Windows reports a change inside a folder once something lists that folder, as the file list does with the open one)
-        let inner = d.join("yeni ad");
-        arrow(false);
-        std::fs::create_dir(inner.join("alt")).unwrap();
-        assert_eq!(rf_win::has_subfolder(&inner), Some(true));
-        arrow(true);
-        std::fs::remove_dir(inner.join("alt")).unwrap();
-        assert_eq!(rf_win::has_subfolder(&inner), Some(false));
-        arrow(false);
+        #[cfg(windows)]
+        {
+            let inner = d.join("yeni ad");
+            arrow(false);
+            std::fs::create_dir(inner.join("alt")).unwrap();
+            assert_eq!(rf_win::has_subfolder(&inner), Some(true));
+            arrow(true);
+            std::fs::remove_dir(inner.join("alt")).unwrap();
+            assert_eq!(rf_win::has_subfolder(&inner), Some(false));
+            arrow(false);
+        }
         drop(w);
         let _ = std::fs::remove_dir_all(&d);
     }

@@ -4721,5 +4721,6 @@
  "412902e2": "Save locally",
  "439c68fd": "A crash was recorded in the previous session",
  "996d63b2": "Private error report",
- "5af3d2e8": "The private report receiver is not available yet. You can save the report locally."
+ "5af3d2e8": "The private report receiver is not available yet. You can save the report locally.",
+ "59960020": "File Organizer is currently available on Windows only."
 }

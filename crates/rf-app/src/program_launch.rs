@@ -81,6 +81,9 @@ fn quoted_for_cmd(path: &OsStr) -> OsString {
 }
 
 pub(crate) fn accepts_program(path: &Path) -> bool {
+    #[cfg(target_os = "linux")]
+    return rf_win::runfind::is_program_file(path);
+    #[cfg(windows)]
     path.extension().is_some_and(|e| ["exe", "com", "bat", "cmd", "lnk"].iter().any(|ext| e.eq_ignore_ascii_case(ext)))
 }
 
@@ -187,9 +190,32 @@ pub(crate) fn launch_error(error: anyhow::Error, window: &mut Window, cx: &mut A
 mod tests {
     use super::{Arg, launch};
 
+    #[test]
+    #[cfg(target_os = "linux")]
+    fn a_native_program_receives_filenames_as_literal_arguments() {
+        let dir = std::env::temp_dir().join(format!("kiri-launch-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let input = dir.join("file & (name); '$value'.txt");
+        let output = dir.join("copied.txt");
+        std::fs::write(&input, "literal arguments").unwrap();
+        assert!(super::accepts_program(std::path::Path::new("/bin/cp")));
+        assert!(!super::accepts_program(&input));
+        assert_eq!(launch("/bin/cp".into(), vec![Arg::Path(input.into_os_string()), Arg::Path(output.clone().into_os_string())], None).unwrap(), None);
+        let until = std::time::Instant::now() + std::time::Duration::from_secs(4);
+        loop {
+            if std::fs::read_to_string(&output).is_ok_and(|text| text == "literal arguments") {
+                break;
+            }
+            assert!(std::time::Instant::now() < until, "the native program did not receive the filenames");
+            std::thread::sleep(std::time::Duration::from_millis(20));
+        }
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
     /// Issue 1290: `cmd /c ... {selection}` with "a(bc).txt" was refused. The path goes to cmd in quotes now, where the parentheses
     /// and the space are plain; a path with a character cmd would still act on, even in quotes, is refused as before.
     #[test]
+    #[cfg(windows)]
     fn cmd_gets_a_path_with_parentheses_in_quotes_and_still_refuses_an_ampersand() {
         let dir = std::env::temp_dir().join(format!("rf-cmd-paren-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
@@ -220,6 +246,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg(windows)]
     fn batch_shortcut_receives_a_file_path_with_spaces_and_ampersand() {
         let dir = std::env::temp_dir().join(format!("rf-quick-command-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();

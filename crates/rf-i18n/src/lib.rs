@@ -18,7 +18,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
 include!(concat!(env!("OUT_DIR"), "/locales.rs"));
 
-/// The English table. The file stays in rf-app's source folder, where contributors add a pair next to each new text (AGENTS.md).
+/// The English table. Add each new text and its English translation in rf-app's source folder.
 #[path = "../../rf-app/src/i18n_en.rs"]
 pub mod i18n_en;
 

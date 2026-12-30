@@ -8943,8 +8943,8 @@ fn format_linux_terminal_command(program: &str, arguments: &str) -> String {
     if program.is_empty() {
         return String::new();
     }
-    let quoted_program = if program.chars().any(|c| c.is_whitespace()) {
-        if program.contains('"') { format!("'{program}'") } else { format!("\"{program}\"") }
+    let quoted_program = if program.chars().any(|c| c.is_whitespace() || c == '\'' || c == '"') {
+        if program.contains('"') { format!("'{}'", program.replace('\'', "'\"'\"'")) } else { format!("\"{program}\"") }
     } else {
         program.to_string()
     };
@@ -9108,6 +9108,10 @@ mod linux_terminal_tests {
         let with_double_quote = format_linux_terminal_command(r#"/opt/a"b/term"#, "--hold");
         assert_eq!(with_double_quote, r#"'/opt/a"b/term' --hold"#);
         assert_eq!(parse_linux_terminal_command(&with_double_quote), Ok((r#"/opt/a"b/term"#.into(), "--hold".into())));
+        for program in ["/opt/a'b/term", "/opt/a'\" b/term", "/opt/日本語/terminal"] {
+            let formatted = format_linux_terminal_command(program, "--hold");
+            assert_eq!(parse_linux_terminal_command(&formatted), Ok((program.into(), "--hold".into())));
+        }
     }
 
     #[test]
@@ -10626,6 +10630,7 @@ fn bug_report_url(window: &Window, cx: &App) -> String {
     let mode = crate::dock_page::run_mode_words(s);
     #[cfg(not(windows))]
     let mode = "file manager";
+    #[cfg(windows)]
     let setup = setup_line(
         rf_win::osver::is_win11(),
         rf_win::osver::build(),
@@ -10635,6 +10640,8 @@ fn bug_report_url(window: &Window, cx: &App) -> String {
         &format!("{:?}", s.backdrop),
         crate::i18n::active().code(),
     );
+    #[cfg(target_os = "linux")]
+    let setup = format!("Linux, {}, {} %, {mode}, {:?}, {}", std::env::consts::ARCH, (window.scale_factor() * 100.0).round() as u32, s.backdrop, crate::i18n::active().code());
     bug_report_url_with(&crate::installer::version_full(), &setup)
 }
 
@@ -10646,7 +10653,7 @@ fn setup_line(win11: bool, build: u32, arch: &str, scale_pct: u32, mode: &str, m
 /// The address of the bug form with its `version` and `windows` fields set (GitHub fills issue-form fields from query
 /// parameters named after their ids). Pure.
 fn bug_report_url_with(version: &str, setup: &str) -> String {
-    format!("{ISSUES_URL}?template=bug_report.yml&version={}&windows={}", query_value(version), query_value(setup))
+    format!("{ISSUES_URL}?template=bug_report.yml&version={}&platform={}", query_value(version), query_value(setup))
 }
 
 /// Percent-encodes everything but unreserved URL characters, so spaces, "·" and "%" survive the trip. Pure.
@@ -10703,7 +10710,8 @@ fn about(p: &Palette, cx: &mut App) -> Vec<AnyElement> {
         div().px_1().pb_2().text_sm().text_color(p.text_secondary)
             .child(t!("Linux ve Windows için dosya yöneticisi."))
             .into_any_element(),
-        link_row(p, "upstream-source", L::Code, "RustyFiles", Some(t!("Özgün kaynak kodu ve katkıda bulunanlar. Kiri Files, MIT lisansını ve yazar bildirimlerini korur.")), |_, _| open_url(REPO_URL)),
+        link_row(p, "source", L::Code, "GitHub", Some("xemoll/kirifiles"), |_, _| open_url(REPO_URL)),
+        link_row(p, "upstream-source", L::Code, "RustyFiles", Some(t!("Özgün kaynak kodu ve katkıda bulunanlar. Kiri Files, MIT lisansını ve yazar bildirimlerini korur.")), |_, _| open_url("https://github.com/gelenmedya/rustyfiles")),
         section(p, t!("Açık kaynak")),
         link_row(
             p,
@@ -10758,7 +10766,21 @@ fn about(p: &Palette, cx: &mut App) -> Vec<AnyElement> {
     part_at(v.len(), Sub::Updates);
     v.push(update_card(p, &s));
     v.push(card(p, L::Download, t!("Güncellemeleri kendiliğinden denetle ve indir"), Some(t!("Yalnızca Kiri Files GitHub sürümleri kullanılır. İndirme arka planda yapılır; yeniden başlatmayı siz seçersiniz.")), sw("auto-upd", p, s.auto_update, |s, value| s.auto_update = value)));
+    v.push(card(
+        p,
+        L::Sparkles,
+        t!("Güncelleme kanalı"),
+        None,
+        dropdown("update-channel", p, s.beta_updates, update_channels(), |s, value| s.beta_updates = value),
+    ));
     v.push(skipped_update_card(p, &s));
+    v.push(card(
+        p,
+        L::Sparkles,
+        t!("Güncellemeden sonra yenilikleri göster"),
+        Some(t!("Güncellemeden sonra açılan ilk pencerede, yeni sürümün getirdiklerini anlatan bir sekme bir kez açılır.")),
+        sw("whats-new", p, s.show_whats_new, |s, value| s.show_whats_new = value),
+    ));
     // About and help › Help and tips (design 1.12): what's new in this version and the folder of the log and the settings, after
     // Quick setup and the tips
     part_at(v.len(), Sub::GeneralStartup);
@@ -11447,6 +11469,7 @@ mod search_tests {
 
     /// Issue 4694: "weather" found the whole "Start, search, weather" page through its blurb, in page order, with the one weather
     /// setting at the bottom. The settings that name the words themselves come first; the page's others still follow.
+    #[cfg(windows)]
     #[test]
     fn a_setting_that_names_the_words_comes_before_those_its_page_names() {
         let f = |title: &str| Found { title: title.into(), desc: None, sub: Sub::DockLeft, expander: None, experimental: false, keys: String::new(), choices: Vec::new() };
@@ -12171,7 +12194,7 @@ mod placement_tests {
         assert_eq!(super::link_place("dock/dock#no_such_setting"), (Some(Place::sub(Sub::DockGeneral)), None));
         assert_eq!(super::link_place("dock/dock#Dock_Autohide"), (Some(Place::sub(Sub::DockGeneral)), None), "ids are kept as typed");
         assert_eq!(super::link_place("system/diagnostics#action:speed_test"), (Some(Place::sub(Sub::Diagnostics)), None));
-        assert_eq!(super::link_place("#dock_autohide").0, Some(Place::sub(Sub::DockGeneral)));
+        assert_eq!(super::link_place("#dock_autohide").0, cfg!(windows).then(|| Place::sub(Sub::DockGeneral)));
         assert_eq!(super::link_place(""), (None, None));
     }
 
@@ -12363,7 +12386,8 @@ mod bug_report_tests {
         assert_eq!(setup, "Windows 11, build 26300, x86_64, 150 %, shell mode, Glass, tr");
         let url = super::bug_report_url_with("1.3.4-beta.1 · e19b908 · 2026.12.23 05:10", &setup);
         assert!(url.starts_with("https://github.com/xemoll/kirifiles/issues/new?template=bug_report.yml&version=1.3.4-beta.1%20%C2%B7%20e19b908"), "{url}");
-        assert!(url.contains("&windows=Windows%2011%2C%20build%2026300%2C%20x86_64%2C%20150%20%25%2C%20shell%20mode"), "{url}");
+        assert!(url.contains("&platform=Windows%2011%2C%20build%2026300%2C%20x86_64%2C%20150%20%25%2C%20shell%20mode"), "{url}");
+        assert!(include_str!("../../../.github/ISSUE_TEMPLATE/bug_report.yml").contains("id: platform"));
         assert!(!url.contains(' ') && !url.contains('·'), "everything is encoded: {url}");
         assert_eq!(super::query_value("a-b_c.d~e"), "a-b_c.d~e");
     }

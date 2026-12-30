@@ -156,12 +156,12 @@ mod tests {
 
     #[test]
     fn a_path_into_an_archive_still_splits() {
-        let disk = SlowDisk::new(0).with_file(r"C:\data\x.zip");
-        let got = archive_split(&disk, Path::new(r"C:\data\x.zip\in\a.txt"));
-        assert_eq!(got, Some((PathBuf::from(r"C:\data\x.zip"), PathBuf::from(r"in\a.txt"))));
+        let disk = SlowDisk::new(0).with_file(r"C:/data/x.zip");
+        let got = archive_split(&disk, Path::new(r"C:/data/x.zip/in/a.txt"));
+        assert_eq!(got, Some((PathBuf::from(r"C:/data/x.zip"), PathBuf::from("in/a.txt"))));
         // the archive itself splits as its own root
-        let got = archive_split(&disk, Path::new(r"C:\data\x.zip"));
-        assert_eq!(got, Some((PathBuf::from(r"C:\data\x.zip"), PathBuf::new())));
+        let got = archive_split(&disk, Path::new(r"C:/data/x.zip"));
+        assert_eq!(got, Some((PathBuf::from(r"C:/data/x.zip"), PathBuf::new())));
     }
 
     #[test]
@@ -178,10 +178,10 @@ mod tests {
         assert!(!may_hold_archive(Path::new(r"\\wsl.localhost\Ubuntu\home\me")));
         assert!(!may_hold_archive(Path::new(r"C:\")));
         assert!(may_hold_archive(Path::new(r"C:\data\x.zip")));
-        assert!(may_hold_archive(Path::new(r"\\wsl.localhost\Ubuntu\home\me\x.tar.gz\inner")));
+        assert!(may_hold_archive(Path::new("//wsl.localhost/Ubuntu/home/me/x.tar.gz/inner")));
         // a split set, by its name or (a bare `.001`) as a maybe
         assert!(may_hold_archive(Path::new(r"C:\data\x.7z.001")));
-        assert!(may_hold_archive(Path::new(r"C:\data\backup.001\sub")));
+        assert!(may_hold_archive(Path::new("C:/data/backup.001/sub")));
     }
 
     /// The answers did not change with the order of the questions: the same table through a copy of the first version.
@@ -263,6 +263,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&d);
     }
 
+    #[cfg(windows)]
     #[test]
     fn the_folders_a_breadcrumb_asks_for() {
         let got = label_paths(Path::new(r"C:\Users\demo"));
@@ -270,6 +271,12 @@ mod tests {
         let got = label_paths(Path::new(r"\\wsl.localhost\Ubuntu\home"));
         assert!(got.contains(&PathBuf::from(r"\\wsl.localhost\Ubuntu\home")));
         assert_eq!(label_paths(Path::new("")), Vec::<PathBuf>::new());
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn linux_breadcrumb_folders_preserve_native_components() {
+        assert_eq!(label_paths(Path::new("/home/demo")), [PathBuf::from("/home"), PathBuf::from("/home/demo"), PathBuf::from("/")]);
     }
 
     /// The tokens by which the text of a function shows that it asks the disk (or the shell) by itself: the plain calls, and the

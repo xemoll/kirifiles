@@ -545,7 +545,7 @@ fn release_feed(
         log::warn!("update: cannot read {repo} {latest} ({channel}): {e}");
         unreadable_feed()
     })?;
-    if repo != NIGHTLY_REPO && feed.Assets.iter().any(|a| a.Type.eq_ignore_ascii_case("Delta")) {
+    if feed.Assets.iter().any(|a| a.Type.eq_ignore_ascii_case("Delta")) {
         for tag in tags.iter().filter(|t| *t != latest) {
             match manifest(tag) {
                 Ok(more) => feed.Assets.extend(more.Assets),
@@ -1210,6 +1210,7 @@ mod tests {
     fn an_install_with_a_stuck_count_gets_the_coffee_strip_once() {
         let fixed = super::COUNT_FIXED_MS;
         let mut s = crate::settings::Settings::default();
+        s.donate_never = false;
         s.star_asked = true;
         s.run_in_background = true;
         s.starts = 3;
@@ -1273,7 +1274,7 @@ mod tests {
         let atom = format!("<feed><entry>{stable}<content>{beta}</content></entry><entry>{stable}</entry>
             <entry>{beta}</entry><entry>{nightly}</entry><entry><content>{}</content></entry>
             <entry>{}</entry><entry>{}</entry><entry>{}</entry><entry>{}", link("v9.0.0"), link(""),
-            link("../bad"), link("v1.2.0").replace(REPO, super::NIGHTLY_REPO), link("v9.0.1"));
+            link("../bad"), link("v1.2.0").replace(REPO, "https://github.com/other/project"), link("v9.0.1"));
         assert_eq!(atom_release_tags(REPO, &atom), ["v1.3.5", "v1.3.6-beta.2", "v1.3.6-nightly.20261228.g1234567"]);
         assert!(atom_release_tags(REPO, "<entry><link href='broken></entry>").is_empty());
         assert!(atom_release_tags(REPO, "").is_empty());
@@ -1418,6 +1419,7 @@ mod tests {
     fn coffee_strip_now_and_then() {
         let now = chrono::Utc::now().timestamp_millis();
         let mut s = crate::settings::Settings::default();
+        s.donate_never = false;
         // (a copy that does not run in the background: its count of starts always moved)
         s.run_in_background = false;
         s.star_asked = true;
@@ -1440,6 +1442,7 @@ mod tests {
         assert!(!donate_due(&s));
         // never together with the star strip
         let mut t = crate::settings::Settings::default();
+        t.star_asked = false;
         t.first_start_ms = now - 15 * DAY_MS;
         t.starts = 50;
         assert!(star_due(&t) && !donate_due(&t));
@@ -1450,6 +1453,7 @@ mod tests {
         let now = chrono::Utc::now().timestamp_millis();
         let week = 7 * 24 * 3600 * 1000;
         let mut s = crate::settings::Settings::default();
+        s.star_asked = false;
         assert!(!star_due(&s)); // never started
         s.first_start_ms = now - week - 1;
         s.starts = 29;

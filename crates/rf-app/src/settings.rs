@@ -803,32 +803,20 @@ mod tests {
     }
 
     #[test]
-    fn background_is_turned_on_once_where_off_was_the_old_default() {
-        let before = "first_start_ms = 1795000000000\nrun_in_background = false\n";
-        // an install from before 1.2.0: off was the old default, so it is turned on and the notice is due
-        let mut s = super::Settings::parse_lenient(before).unwrap();
-        s.migrate();
-        assert!(s.run_in_background && s.background_notice_due && s.background_offered);
-        // once only: turned off afterwards, it stays off
-        let mut s = super::Settings::parse_lenient(&format!("{before}background_offered = true\n")).unwrap();
-        s.migrate();
-        assert!(!s.run_in_background && !s.background_notice_due);
-        // the tip that offers it was answered: a choice
-        let mut s = super::Settings::parse_lenient(&format!("{before}tips_done = [\"background\"]\n")).unwrap();
-        s.migrate();
-        assert!(!s.run_in_background && !s.background_notice_due);
-        // an install that began with 1.2.0 or later had it on by default: off is a choice
-        let mut s = super::Settings::parse_lenient("first_start_ms = 1797000000000\nrun_in_background = false\n").unwrap();
-        s.migrate();
-        assert!(!s.run_in_background && !s.background_notice_due);
-        // a test copy never stamps a first start (the speed test's cold copy must stay off)
-        let mut s = super::Settings::parse_lenient("run_in_background = false\n").unwrap();
-        s.migrate();
-        assert!(!s.run_in_background && !s.background_notice_due);
-        // on already: nothing to say
-        let mut s = super::Settings::parse_lenient("first_start_ms = 1795000000000\n").unwrap();
-        s.migrate();
-        assert!(s.run_in_background && !s.background_notice_due);
+    fn background_migration_preserves_the_explicit_choice_and_stays_off_by_default() {
+        for first_start in [0_i64, 1_795_000_000_000, 1_797_000_000_000] {
+            for chosen in [None, Some(false), Some(true)] {
+                let mut text = format!("first_start_ms = {first_start}\n");
+                if let Some(value) = chosen {
+                    text.push_str(&format!("run_in_background = {value}\n"));
+                }
+                let mut settings = Settings::parse_lenient(&text).unwrap();
+                settings.migrate();
+                assert_eq!(settings.run_in_background, chosen.unwrap_or(false));
+                assert!(!settings.background_notice_due);
+                assert!(settings.background_offered);
+            }
+        }
     }
 
     #[test]
@@ -948,7 +936,7 @@ mod tests {
     fn hide_tray_icon_defaults_off_and_persists_across_roundtrip() {
         let def = Settings::default();
         assert!(!def.hide_tray_icon);
-        assert!(def.run_in_background);
+        assert!(!def.run_in_background);
         let default_toml = toml::to_string_pretty(&def).unwrap();
         assert!(!default_toml.contains("hide_tray_icon"), "default settings must not gain hide_tray_icon key");
 
@@ -957,7 +945,7 @@ mod tests {
         assert!(text.contains("hide_tray_icon = true"), "{text}");
         let back = Settings::parse_migrated(&text).unwrap();
         assert!(back.hide_tray_icon);
-        assert!(back.run_in_background);
+        assert!(!back.run_in_background);
 
         let explicit_off = Settings::parse_migrated("hide_tray_icon = false\n").unwrap();
         assert!(!explicit_off.hide_tray_icon);
@@ -1230,16 +1218,18 @@ yeni_alan = 3").unwrap();
         assert_eq!(back.backdrop, BackdropPref::Glass);
         // through the loader the app uses
         assert_eq!(Settings::parse_lenient(&text).unwrap().backdrop, BackdropPref::Glass);
-        // the default stays Mica
-        assert_eq!(Settings::default().backdrop, BackdropPref::Mica);
+        assert_eq!(Settings::default().backdrop, BackdropPref::Solid);
     }
 
     #[test]
     fn hyperglass_defaults_match_the_engine_and_the_shipped_look() {
         let d = Settings::default();
-        let engine = rf_win::glass::LookParams::DEFAULT;
-        assert_eq!(d.hyperglass_look(), engine, "the settings default is the engine's default");
-        assert_eq!(super::HG_DEFAULT.map(f32::from)[..4], [engine.frost, engine.tint, engine.refraction, engine.saturation]);
+        #[cfg(windows)]
+        {
+            let engine = rf_win::glass::LookParams::DEFAULT;
+            assert_eq!(d.hyperglass_look(), engine, "the settings default is the engine's default");
+            assert_eq!(super::HG_DEFAULT.map(f32::from)[..4], [engine.frost, engine.tint, engine.refraction, engine.saturation]);
+        }
         assert_eq!(d.hg_surface, 50);
         assert_eq!(super::hg_surface(), 50, "the palette's atomic starts at the default as well");
     }
@@ -1307,7 +1297,7 @@ hg_tint = 101
 show_hidden = true
 theme = \"dark\"
 ").unwrap();
-        assert_eq!(s.backdrop, BackdropPref::Mica);
+        assert_eq!(s.backdrop, BackdropPref::Solid);
         assert!(s.show_hidden);
         assert_eq!(s.theme, super::ThemePref::Dark);
     }
@@ -1777,8 +1767,7 @@ dock_own_notifications = 3
         assert_eq!(Settings::default().dock_magnify, DockMagnify::Full);
         // the user's own programs for a kind of file: none at first, and a list comes back from the file as it was written
         assert!(Settings::default().open_rules.is_empty());
-        // the accent: Windows' own until the user writes a colour, and a text that is no colour is none
-        assert!(Settings::default().accent_color.is_empty());
+        assert_eq!(Settings::default().accent_color, "#5B7285");
         assert_eq!(Settings::parse_lenient("accent_color = '#F7630C'\n").unwrap().accent_color, "#F7630C");
         assert_eq!(rf_win::accent::parse_hex(&Settings::parse_lenient("accent_color = 'turuncu'\n").unwrap().accent_color), None);
         let rule = rf_core::openrules::OpenRule { exts: vec!["dll".into(), "sys".into()], programs: vec![r"C:\Araçlar\dnSpy.exe".into()], double_click: false, only_these: true };

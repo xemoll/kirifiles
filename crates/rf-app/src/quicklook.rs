@@ -198,6 +198,7 @@ mod tests {
         assert_eq!(line(TOGGLE, Path::new(r"C:\A folder\photo.jpg")), "QuickLook.App.PipeMessages.Toggle|C:\\A folder\\photo.jpg|\r\n");
     }
 
+    #[cfg(windows)]
     #[test]
     fn an_override_names_classic_quicklook_at_an_absolute_path() {
         assert!(valid_override(Path::new(r"C:\Portable Apps\QUICKLOOK.EXE")));
@@ -249,6 +250,7 @@ mod tests {
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
+    #[cfg(windows)]
     #[test]
     fn the_pipe_is_named_after_the_user() {
         let p = pipe().expect("the user's SID");

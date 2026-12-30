@@ -390,7 +390,7 @@ mod tests {
     use rf_core::{Entry, EntryKind, Location, entry::Filter};
 
     fn kept(choices: &Choices, tags: &rf_core::tags::TagStore, name: &str, size: u64, modified: i64) -> bool {
-        let filter = Filter { picks: choices.picks(&Location::Path("C:\\a".into()), tags), ..Default::default() };
+        let filter = Filter { picks: choices.picks(&Location::Path("C:/a".into()), tags), ..Default::default() };
         filter.accepts(&Entry::new(name, EntryKind::File, size, modified, 0, 0))
     }
 
@@ -412,7 +412,7 @@ mod tests {
     fn a_tag_counts_for_the_file_in_this_folder() {
         let mut tags = rf_core::tags::TagStore::default();
         let id = tags.add("Good", 0xFF0000);
-        tags.toggle(&["C:\\a\\One.wav".into(), "C:\\b\\two.wav".into()], id);
+        tags.toggle(&["C:/a/One.wav".into(), "C:/b/two.wav".into()], id);
         let c = Choices { tags: vec![id], ..Default::default() };
         assert!(kept(&c, &tags, "One.wav", 1, 0));
         assert!(!kept(&c, &tags, "two.wav", 1, 0));
@@ -455,8 +455,8 @@ mod tests {
     fn every_tag_or_no_tag_can_be_asked_for() {
         let mut tags = rf_core::tags::TagStore::default();
         let (good, loud) = (tags.add("Good", 0xFF0000), tags.add("Loud", 0x00FF00));
-        tags.toggle(&["C:\\a\\both.wav".into(), "C:\\a\\one.wav".into()], good);
-        tags.toggle(&["C:\\a\\both.wav".into()], loud);
+        tags.toggle(&["C:/a/both.wav".into(), "C:/a/one.wav".into()], good);
+        tags.toggle(&["C:/a/both.wav".into()], loud);
         let mut c = Choices { tags: vec![good, loud], ..Default::default() };
         assert!(kept(&c, &tags, "both.wav", 1, 0) && kept(&c, &tags, "one.wav", 1, 0));
         c.all_tags = true;

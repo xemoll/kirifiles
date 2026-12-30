@@ -15774,6 +15774,7 @@ mod tile_tests {
         assert_eq!(paths(crate::ops::from_grabbed(base, Some(&4))), vec!["3.txt", "10.txt", "11.txt", "1.txt", "2.txt"]);
     }
 
+    #[cfg(windows)]
     #[test]
     fn shell_layout_keys_and_item_paths() {
         use super::{Location, columns_walk_continues, own_layout_key, shell_items_have_paths, tags_col_shown, typing_starts_search, up_reselect_name};
@@ -15955,6 +15956,7 @@ mod this_pc_home_tests {
         assert!(!this_pc_to_home(true, &Location::Path(r"C:\".into())));
     }
 
+    #[cfg(windows)]
     #[test]
     fn up_from_a_drive_root_is_a_redirect_to_home_that_ends_there() {
         let up = Location::Path(r"C:\".into()).parent().unwrap();
@@ -18920,6 +18922,7 @@ mod tagged_hit_tests {
     use super::{Path, tagged_hit};
     use rf_core::EntryKind;
 
+    #[cfg(windows)]
     #[test]
     fn unc_share_roots_show_the_share_without_adding_a_path_component() {
         for path in [
@@ -18938,7 +18941,7 @@ mod tagged_hit_tests {
 
     #[test]
     fn tagged_items_with_a_filename_keep_it() {
-        for (path, name) in [(r"\\server\share\reports", "reports"), (r"D:\reports", "reports")] {
+        for (path, name) in [(r"//server/share/reports", "reports"), (r"D:/reports", "reports")] {
             let path = Path::new(path);
             let (entry, parent) = tagged_hit(path, EntryKind::Dir, 0, 0, 0, 0);
             assert_eq!(entry.shown(), name);
@@ -19791,7 +19794,7 @@ mod selected_picture_tests {
             Entry::new("dir", EntryKind::Dir, 0, 1, 1, 0),
         ];
         let visible = [0, 1, 2, 3];
-        let path_of = |ei: u32| entries.get(ei as usize).map(|e| PathBuf::from(format!(r"C:\x\{}", e.name)));
+        let path_of = |ei: u32| entries.get(ei as usize).map(|e| PathBuf::from(format!(r"C:/x/{}", e.name)));
         let no_archive = |_: &Path| false;
 
         // Three files selected, then the third is Ctrl-clicked off: two files stay selected while the cursor stays on the deselected row.

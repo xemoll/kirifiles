@@ -125,7 +125,7 @@ impl Global for Auto {}
 pub fn sync(cx: &mut App) {
     // helpers (dock, file dialogs) never watch; neither does a second copy running beside the real one
     // on the real rules (a test copy has a settings folder of its own: its rules are its own)
-    if crate::background::side_process() || (std::env::var_os("KIRI_FILES_MULTI_INSTANCE").is_some() && std::env::var_os("KIRI_FILES_CONFIG_DIR").is_none()) {
+    if !super::supported() || crate::background::side_process() || (std::env::var_os("KIRI_FILES_MULTI_INSTANCE").is_some() && std::env::var_os("KIRI_FILES_CONFIG_DIR").is_none()) {
         return;
     }
     let (wants, missing) = wanted_and_missing(&super::state(cx).file, &super::protected(), &|p| p.is_dir());
@@ -344,6 +344,7 @@ mod tests {
         ProtectedPaths { user_profile: Some(PathBuf::from(r"C:\Users\Ali")), windows: Some(PathBuf::from(r"C:\Windows")), ..ProtectedPaths::default() }
     }
 
+    #[cfg(windows)]
     #[test]
     fn nothing_is_wanted_unless_the_master_switch_and_an_automatic_rule_say_so() {
         let yes = |_: &std::path::Path| true;
@@ -357,6 +358,7 @@ mod tests {
         assert!(wanted(&file(true, vec![off]), &prot(), &yes).is_empty(), "a switched-off rule does not watch");
     }
 
+    #[cfg(windows)]
     #[test]
     fn rules_that_cannot_work_do_not_watch() {
         let yes = |_: &std::path::Path| true;
@@ -375,6 +377,7 @@ mod tests {
         assert!(wanted(&file(true, vec![bad]), &prot(), &yes).is_empty());
     }
 
+    #[cfg(windows)]
     #[test]
     fn one_watcher_per_folder_and_a_tree_when_any_rule_wants_subfolders() {
         let yes = |_: &std::path::Path| true;
@@ -392,6 +395,7 @@ mod tests {
         assert_eq!(w.iter().map(|w| (w.key.as_str(), w.tree)).collect::<Vec<_>>(), [(r"c:\users\ali\downloads", true), (r"d:\gelen", false)]);
     }
 
+    #[cfg(windows)]
     #[test]
     fn a_rule_that_looks_back_in_time_never_watches() {
         use rf_core::organize::{Cmp, TimeField};
@@ -406,6 +410,7 @@ mod tests {
         assert_eq!(wanted(&file(true, vec![fresh]), &prot(), &yes).len(), 1);
     }
 
+    #[cfg(windows)]
     #[test]
     fn a_folder_that_is_gone_is_reported_not_silently_dropped() {
         let no = |_: &std::path::Path| false;

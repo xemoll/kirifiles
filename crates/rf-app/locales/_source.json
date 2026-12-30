@@ -28658,5 +28658,11 @@
   "key": "Özel rapor alıcısı henüz kullanılamıyor. Raporu yerel olarak kaydedebilirsiniz.",
   "tr": "Özel rapor alıcısı henüz kullanılamıyor. Raporu yerel olarak kaydedebilirsiniz.",
   "en": "The private report receiver is not available yet. You can save the report locally."
+ },
+ {
+  "id": "59960020",
+  "key": "Dosya düzenleyici şu anda yalnızca Windows’ta kullanılabilir.",
+  "tr": "Dosya düzenleyici şu anda yalnızca Windows’ta kullanılabilir.",
+  "en": "File Organizer is currently available on Windows only."
  }
 ]

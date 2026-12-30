@@ -161,12 +161,12 @@ mod tests {
 
     #[test]
     fn folders_put_away_follow_a_rename() {
-        let mut s = Settings { pinned: Some(paths(&["C:\\x\\y"])), ..Default::default() };
-        add(&mut s, "A", Some("C:\\x".into()));
+        let mut s = Settings { pinned: Some(paths(&["C:/x/y"])), ..Default::default() };
+        add(&mut s, "A", Some("C:/x".into()));
         add(&mut s, "B", None);
-        assert!(follow(&mut s, Path::new("C:\\x"), Some(Path::new("C:\\z"))));
-        assert_eq!(s.projects_outside_pinned, Some(paths(&["C:\\z\\y"])));
-        assert_eq!(s.projects[0].pinned, paths(&["C:\\z"]));
-        assert!(!follow(&mut s, Path::new("C:\\other"), None));
+        assert!(follow(&mut s, Path::new("C:/x"), Some(Path::new("C:/z"))));
+        assert_eq!(s.projects_outside_pinned, Some(paths(&["C:/z/y"])));
+        assert_eq!(s.projects[0].pinned, paths(&["C:/z"]));
+        assert!(!follow(&mut s, Path::new("C:/other"), None));
     }
 }

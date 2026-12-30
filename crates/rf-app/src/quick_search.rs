@@ -1123,9 +1123,16 @@ fn typed_drive_path(query: &str) -> Option<PathBuf> {
     // "%appdata%" and "%temp%\logs" are paths too, as in Win+R and the address bar (Discord, 2026-12-17: they went to the web search)
     let query = expand_percent_vars(query);
     let path = Path::new(&*query);
-    // A popup has no current folder to resolve relative paths against. A pasted network share
-    // can stall on an offline server, so only drive paths are looked up here.
-    if !path.is_absolute() || !matches!(path.components().next(), Some(std::path::Component::Prefix(p)) if matches!(p.kind(), std::path::Prefix::Disk(_))) {
+    // A popup has no current folder. Network paths are left to the network view because they can block while offline.
+    if !path.is_absolute() {
+        return None;
+    }
+    #[cfg(windows)]
+    if !matches!(path.components().next(), Some(std::path::Component::Prefix(p)) if matches!(p.kind(), std::path::Prefix::Disk(_))) {
+        return None;
+    }
+    #[cfg(target_os = "linux")]
+    if query.starts_with("//") || rf_win::drives::is_network_path(path) {
         return None;
     }
     Some(path.to_path_buf())
@@ -3318,6 +3325,7 @@ mod tests {
         }
     }
 
+    #[cfg(windows)]
     #[test]
     fn a_path_written_with_an_environment_variable_is_found() {
         let root = std::env::var("SystemRoot").unwrap();
@@ -3608,7 +3616,7 @@ mod pick_tests {
         let dir = PathBuf::from(r"C:\docs");
         assert_eq!(drag_path(&Target::Path { path: file.clone(), dir: false }), Some(file));
         assert_eq!(drag_path(&Target::Path { path: dir.clone(), dir: true }), Some(dir));
-        assert_eq!(drag_path(&Target::Path { path: PathBuf::from(r"C:\"), dir: true }), None);
+        assert_eq!(drag_path(&Target::Path { path: PathBuf::from(if cfg!(windows) { r"C:\" } else { "/" }), dir: true }), None);
         assert_eq!(drag_path(&Target::App { id: "app".into(), name: "App".into() }), None);
         assert_eq!(drag_path(&Target::Url { url: "https://example.com".into() }), None);
         assert_eq!(drag_path(&Target::Web { query: "rust".into() }), None);

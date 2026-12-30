@@ -4379,19 +4379,7 @@ impl Settings {
             }
             self.adaptive_offered = true;
         }
-        // Running in the background became a new install's default in 1.2.0, but a file from before keeps the `false` the old default
-        // wrote into it, so nearly nobody who updated got the fast start, and the speed tests people shared showed the slow one. The file
-        // cannot tell "never touched" from "turned off"; what can: before 1.2.0 the switch was off unless someone turned it on, so a
-        // `false` from an install that began then is almost always the old default. Turned on once, with a notice that turns it off again
-        // in one click; kept off where it is a choice: an install that began with 1.2.0 or later, and anyone who answered the tip that
-        // offers it. Test copies never stamp a first start, so they are left alone (the speed test's cold copy keeps it off).
-        if !self.background_offered {
-            if !self.run_in_background && background_off_is_old_default(self.first_start_ms, &self.tips_done) {
-                self.run_in_background = true;
-                self.background_notice_due = true;
-            }
-            self.background_offered = true;
-        }
+        self.background_offered = true;
         // The minimize flight became the default with the Dock on 2026-12-19 (the user's decision). Before, it was off by default, and a
         // file that says `false` mostly says nothing more than that: on an install from before then it is turned on, once. The cost,
         // which the user accepted: someone who had turned it off on purpose sees it on once and turns it off again.
@@ -4656,15 +4644,6 @@ fn next_save() -> u64 {
     ORDER.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1
 }
 
-/// When 1.2.0, the first release that runs in the background by default, came out (Unix ms).
-pub const BACKGROUND_DEFAULT_SINCE_MS: i64 = 1_796_923_978_000;
-
-/// Whether "run in the background" being off says nothing about a choice (see `migrate`): the install began before it was the default,
-/// and the tip offering it was never answered.
-pub fn background_off_is_old_default(first_start_ms: i64, tips_done: &[String]) -> bool {
-    first_start_ms > 0 && first_start_ms < BACKGROUND_DEFAULT_SINCE_MS && !tips_done.iter().any(|t| t == "background")
-}
-
 /// When the minimize flight became the default (Unix ms, 2026-12-19 16:49 UTC).
 pub const FLIGHT_DEFAULT_SINCE_MS: i64 = 1_797_698_965_000;
 
@@ -4747,7 +4726,7 @@ fn private_defaults_survive_loading_and_saving() {
     for settings in [Settings::default(), Settings::parse_lenient("").unwrap()] {
         let saved = toml::to_string_pretty(&settings).unwrap();
         let restored = Settings::parse_lenient(&saved).unwrap();
-        assert!(!restored.auto_update);
+        assert!(restored.auto_update);
         assert!(!restored.run_in_background);
         assert!(!restored.name_index);
         assert!(!restored.quick_search);

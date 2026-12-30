@@ -1724,10 +1724,10 @@ mod tests {
     #[test]
     fn folders_on_a_server_and_in_an_archive_are_not_measured() {
         use std::path::Path;
-        for none in ["ftp://192.0.2.1:6969/DCIM", "sftp://host/home", r"C:\x\a.zip\docs"] {
+        for none in ["ftp://192.0.2.1:6969/DCIM", "sftp://host/home", r"C:/x/a.zip/docs"] {
             assert!(!super::folder_has_size(Path::new(none)), "{none}");
         }
-        for some in [r"C:\x\docs", r"\\nas\share\docs"] {
+        for some in [r"C:/x/docs", r"//nas/share/docs"] {
             assert!(super::folder_has_size(Path::new(some)), "{some}");
         }
     }
@@ -1951,10 +1951,10 @@ mod tests {
     /// A change of the archive file, or of any volume of a split set, is a change of its contents; a lookalike name is not.
     #[test]
     fn a_change_of_the_archive_or_any_volume_of_its_split_set_is_told() {
-        let zip = Path::new(r"C:\data\p.zip");
+        let zip = Path::new(r"C:/data/p.zip");
         assert!(is_change_of(zip, "P.ZIP"));
         assert!(!is_change_of(zip, "p.zip.part"));
-        let set = Path::new(r"C:\data\p.7z.001");
+        let set = Path::new(r"C:/data/p.7z.001");
         assert!(is_change_of(set, "p.7z.001"));
         assert!(is_change_of(set, "p.7z.002"));
         assert!(!is_change_of(set, "p.7z.01"));
@@ -2034,11 +2034,11 @@ mod tests {
 
     #[test]
     fn the_extract_button_inside_an_archive_finds_the_archive_file() {
-        let zip = PathBuf::from(r"C:\x\Animatronic Eyes.zip");
+        let zip = PathBuf::from(r"C:/x/Animatronic Eyes.zip");
         assert_eq!(open_archive_by_name(&zip), Some(zip.clone()));
         assert_eq!(open_archive_by_name(&zip.join("parts").join("eye")), Some(zip.clone()));
-        assert_eq!(open_archive_by_name(Path::new(r"C:\x\y.tar.gz\a")), Some(PathBuf::from(r"C:\x\y.tar.gz")));
-        assert_eq!(open_archive_by_name(Path::new(r"C:\x\parts")), None);
+        assert_eq!(open_archive_by_name(Path::new(r"C:/x/y.tar.gz/a")), Some(PathBuf::from(r"C:/x/y.tar.gz")));
+        assert_eq!(open_archive_by_name(Path::new(r"C:/x/parts")), None);
         // (B.zip exists only inside A.zip)
         assert_eq!(open_archive_by_name(&zip.join("B.zip").join("a")), None);
     }
@@ -2637,7 +2637,7 @@ mod tests {
             assert_ne!(first, second);
             assert_eq!(options(&second).password.as_deref().map(String::as_str), Some("pw"), "{place}");
             // and by its place, as the extract menu asks
-            assert_eq!(options(&a.join(place.replace('/', "\\"))).password.as_deref().map(String::as_str), Some("pw"), "{place}");
+            assert_eq!(options(&a.join(place)).password.as_deref().map(String::as_str), Some("pw"), "{place}");
             set_password(&second, None);
             assert_eq!(options(&second).password, None, "a wrong password is forgotten");
             let _ = std::fs::remove_dir_all(second.parent().unwrap());
@@ -2768,15 +2768,15 @@ mod search_tests {
         let e = |path: &str, is_dir| rf_archive::ArchiveEntry { path: path.into(), size: 3, packed: 0, is_dir, modified_ms: 0, encrypted: false, is_link: false };
         let list = [e("top/in/INSTALL.txt", false), e("top/in/other.dll", false), e("top/install_dir/a.bin", false), e("elsewhere/install.txt", false)];
         let found = |max| -> Vec<(String, bool, String)> {
-            matching(&list, "top/", Path::new(r"C:\a.zip\top"), &|n| n.to_lowercase().contains("in"), max)
+            matching(&list, "top/", Path::new("archive.zip/top"), &|n| n.to_lowercase().contains("in"), max)
                 .into_iter()
-                .map(|(e, p)| (e.name.to_string(), e.is_dir(), p.to_string_lossy().into_owned()))
+                .map(|(e, p)| (e.name.to_string(), e.is_dir(), p.to_string_lossy().replace('\\', "/")))
                 .collect()
         };
         let row = |n: &str, d, p: &str| (n.to_string(), d, p.to_string());
         assert_eq!(
             found(10),
-            [row("in", true, r"C:\a.zip\top"), row("INSTALL.txt", false, r"C:\a.zip\top\in"), row("install_dir", true, r"C:\a.zip\top"), row("a.bin", false, r"C:\a.zip\top\install_dir")]
+            [row("in", true, r"archive.zip/top"), row("INSTALL.txt", false, r"archive.zip/top/in"), row("install_dir", true, r"archive.zip/top"), row("a.bin", false, r"archive.zip/top/install_dir")]
         );
         assert_eq!(found(1).len(), 1);
     }

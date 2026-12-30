@@ -3411,6 +3411,7 @@ mod tests {
 
     /// Issues 5064 and 4376: an empty folder of the temp folder (FileZilla's and WinSCP's drag) goes to Windows' engine; a folder
     /// with something in it, or one outside the temp folder, does not.
+    #[cfg(windows)]
     #[test]
     fn empty_temp_folders_of_a_remote_drag_go_to_windows_engine() {
         let temp = std::env::temp_dir().join(format!("rf-stand-in-{}", std::process::id()));

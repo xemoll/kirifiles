@@ -4961,7 +4961,11 @@ pub mod look {
         ) -> anyhow::Result<Decoded> {
             anyhow::bail!("RAW decode not implemented on Linux yet")
         }
-        pub fn same_raw_aspect(_a: (u32, u32), _b: (u32, u32)) -> bool { true }
+        pub fn same_raw_aspect((w, h): (u32, u32), (nw, nh): (u32, u32)) -> bool {
+            let a = u64::from(nw) * u64::from(h);
+            let b = u64::from(w) * u64::from(nh);
+            a != 0 && b != 0 && a.abs_diff(b) <= a.max(b) / 100
+        }
     }
 
     /// The pages of a PDF for KiriLook and the preview pane, as `rf_win::look::pdf` gives them from Windows' own engine: here
@@ -5292,8 +5296,22 @@ pub mod organize {
     #[derive(Debug, Clone, Copy, PartialEq, Eq)]
     pub enum Why { Gone, NotAFile, Hidden, Partial, OutsideRoot, Link, InUse, TooYoung, NoRecycleBin, BinRefuses, Changed }
     impl Why {
-        pub fn text(self) -> &'static str { "" }
-        pub fn retry_later(self) -> bool { false }
+        pub fn text(self) -> &'static str {
+            match self {
+                Self::Gone => "Dosya artık yok",
+                Self::NotAFile => "Dosya değil",
+                Self::Hidden => "Gizli ya da sistem dosyası",
+                Self::Partial => "Henüz yazılıyor (kısmi indirme)",
+                Self::OutsideRoot => "İzlenen klasörün dışında",
+                Self::Link => "Bağlantı (sembolik) dosya",
+                Self::InUse => "Başka bir uygulama kullanıyor",
+                Self::TooYoung => "Az önce değişti: biraz beklenecek",
+                Self::NoRecycleBin => "Bu sürücüde Geri Dönüşüm Kutusu yok",
+                Self::BinRefuses => "Geri Dönüşüm Kutusu kapalı ya da bu dosya için fazla büyük",
+                Self::Changed => "Planlandıktan sonra değişti",
+            }
+        }
+        pub fn retry_later(self) -> bool { matches!(self, Self::InUse | Self::TooYoung | Self::Changed) }
     }
 
     #[derive(Debug, Clone)]
@@ -5321,7 +5339,7 @@ pub mod organize {
         pub cancelled: bool,
     }
     impl Report {
-        pub fn retry_later(&self) -> Vec<PathBuf> { Vec::new() }
+        pub fn retry_later(&self) -> Vec<PathBuf> { self.skipped.iter().filter(|skip| skip.why.retry_later()).map(|skip| skip.path.clone()).collect() }
     }
 
     #[derive(Debug, Clone)]
@@ -5344,21 +5362,55 @@ pub mod organize {
     pub fn bin_accepts(_s: BinSettings, _size: u64) -> bool { false }
     pub fn bin_settings(_path: &Path) -> BinSettings { BinSettings::default() }
     pub fn move_no_replace(from: &Path, to: &Path) -> std::io::Result<()> { crate::fileops::rename_no_replace(from, to) }
-    pub fn run(_steps: &[Step], _opts: &RunOptions, _recycler: &dyn Recycler, _progress: &dyn Fn(usize, usize, &str), _cancel: &AtomicBool) -> Report {
-        Report::default()
+    const UNAVAILABLE: &str = "File Organizer is currently available on Windows only.";
+
+    pub fn run(steps: &[Step], _opts: &RunOptions, _recycler: &dyn Recycler, _progress: &dyn Fn(usize, usize, &str), cancel: &AtomicBool) -> Report {
+        Report {
+            failed: steps.iter().map(|step| Failure { path: step.source.clone(), message: UNAVAILABLE.into() }).collect(),
+            cancelled: cancel.load(std::sync::atomic::Ordering::Relaxed),
+            ..Report::default()
+        }
     }
 
     #[derive(Debug, Clone, Default)]
     pub struct UndoReport { pub restored: usize, pub failed: Vec<Failure> }
-    pub fn undo_moves(_rec: &Record) -> UndoReport { UndoReport::default() }
-    pub fn redo_moves(_rec: &Record) -> UndoReport { UndoReport::default() }
+    pub fn undo_moves(rec: &Record) -> UndoReport { UndoReport { restored: 0, failed: rec.moves.iter().chain(&rec.recycled).map(|(_, path)| Failure { path: path.clone(), message: UNAVAILABLE.into() }).collect() } }
+    pub fn redo_moves(rec: &Record) -> UndoReport { undo_moves(rec) }
     pub fn scan(_root: &Path, _subfolders: bool, _classify: fn(&str) -> FileKind, _protected: &ProtectedPaths, _cancelled: &dyn Fn() -> bool) -> Vec<FileFact> {
         Vec::new()
     }
     pub fn facts_for_names(_dir: &Path, _names: &[String], _classify: fn(&str) -> FileKind) -> Vec<FileFact> { Vec::new() }
     pub fn facts_for_paths(_paths: &[PathBuf], _classify: fn(&str) -> FileKind) -> Vec<FileFact> { Vec::new() }
-    pub fn folder_problem(_root: &Path) -> Option<String> { None }
+    pub fn folder_problem(_root: &Path) -> Option<String> { Some(UNAVAILABLE.into()) }
     pub fn exists(p: &Path) -> bool { p.exists() }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        #[test]
+        fn unavailable_operations_report_failure_without_touching_files() {
+            let path = std::env::temp_dir().join(format!("kiri-organizer-unsupported-{}", std::process::id()));
+            std::fs::write(&path, b"keep").unwrap();
+            let step = Step { source: path.clone(), dest: rf_core::organize::Dest::Recycle, rule_id: 1, rule_name: "test".into(), root: path.parent().unwrap().into(), subfolders: false, size: 4, modified_ms: 0 };
+            struct RejectRecycler;
+            impl Recycler for RejectRecycler {
+                fn can_recycle(&self, _: &Path) -> bool { false }
+                fn recycle(&self, _: &[PathBuf]) -> anyhow::Result<Vec<(PathBuf, PathBuf)>> { panic!("unsupported organizer must not recycle") }
+            }
+            let recycler = RejectRecycler;
+            let report = run(&[step], &RunOptions::manual(0), &recycler, &|_, _, _| {}, &AtomicBool::new(false));
+            assert_eq!(report.failed.len(), 1);
+            assert_eq!(report.record.count(), 0);
+            assert_eq!(std::fs::read(&path).unwrap(), b"keep");
+            let record = Record { moves: vec![(path.clone(), path.clone())], ..Record::default() };
+            assert_eq!(undo_moves(&record).failed.len(), 1);
+            assert_eq!(redo_moves(&record).failed.len(), 1);
+            assert!(folder_problem(path.parent().unwrap()).is_some());
+            std::fs::remove_file(path).unwrap();
+        }
+    }
+
 }
 
 pub mod osver {

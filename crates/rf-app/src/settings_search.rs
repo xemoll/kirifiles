@@ -1206,6 +1206,7 @@ mod tests {
     /// Every key the search's tables use names a setting the pages draw today (design 5.2 #7: "every key is an existing setting"):
     /// a `LABELS` title, a Dock or desktop entry's title, or one of [`DRAWN_WITH_CX`]; and every sentence shown under a result has
     /// its English.
+    #[cfg(windows)]
     #[test]
     fn the_words_point_at_real_settings() {
         let has = |s: &str| crate::i18n_en::EN.iter().any(|(tr, _)| *tr == s);
@@ -1277,6 +1278,7 @@ mod tests {
     }
 
     /// Design 3.9: each query gives its setting first, by the labels of section 2 (M24).
+    #[cfg(windows)]
     #[test]
     fn the_golden_queries_give_their_setting_first() {
         let golden: &[(&str, &str)] = &[
@@ -1347,6 +1349,7 @@ mod tests {
     }
 
     /// Design 3.9, F3e: the questions as people wrote them, typos and capitals kept, give their setting first.
+    #[cfg(windows)]
     #[test]
     fn the_literal_faq_sentences_give_their_setting_first() {
         let faq: &[(&str, &str)] = &[
@@ -1535,6 +1538,23 @@ mod tests {
     }
 
     #[test]
+    fn shared_queries_find_their_settings() {
+        for lang in [Lang::En, Lang::Tr] {
+            in_lang(lang, |docs| {
+                for (query, title) in [
+                    ("thumbnials", "Küçük resimleri göster"),
+                    ("beta", "Güncelleme kanalı"),
+                    ("obs", "Pencere arka planı"),
+                    ("free space", "Sürücü alanı sayıyla"),
+                    ("export", "Ayarları dışa aktar"),
+                ] {
+                    assert_eq!(first(docs, query).as_deref(), Some(t(title)), "{query:?} in {lang:?}");
+                }
+            });
+        }
+    }
+
+    #[test]
     fn chinese_settings_are_found_by_substrings_and_titles() {
         let zh = Lang::from_code("zh-Hans");
         in_lang(zh, |docs| {
@@ -1542,10 +1562,13 @@ mod tests {
             let has_title = |q: &str, key: &'static str| index.search(q).iter().any(|h| docs[h.index].title == t(key));
             assert!(has_title("扩展名", "Dosya uzantılarını göster"));
             assert!(has_title("缩略图", "Küçük resimleri göster"));
-            assert!(has_title("程序坞", "Dock'u otomatik gizle"));
-            assert!(has_title("隐藏", "Dock'u otomatik gizle"));
-            assert!(has_title("剪贴板", "Win+V ile kirifiles pano geçmişini aç"));
-            assert!(has_title("字体", "Dock Windows'un yazı tipini kullansın"));
+            #[cfg(windows)]
+            {
+                assert!(has_title("程序坞", "Dock'u otomatik gizle"));
+                assert!(has_title("隐藏", "Dock'u otomatik gizle"));
+                assert!(has_title("剪贴板", "Win+V ile kirifiles pano geçmişini aç"));
+                assert!(has_title("字体", "Dock Windows'un yazı tipini kullansın"));
+            }
 
             // Every Chinese setting is still found first by its own title
             for d in docs {

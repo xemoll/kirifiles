@@ -87,6 +87,7 @@ mod tests {
         assert!((3.0..4.5).contains(&a), "{a}");
         let nested = super::wordmark_nested(10.0, 20.0, 50.0, "#000000");
         assert!(nested.starts_with("<svg x=\"10\" y=\"20\"") && !nested.contains(super::WORDMARK_INK));
+        assert!(super::render_svg_image(&nested, 40).is_some());
         let img = super::wordmark_image(40, "#000000").expect("drawn");
         let size = img.size(0);
         assert_eq!(size.height.0, 40);

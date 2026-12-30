@@ -384,8 +384,7 @@ is the test. Keep Task Manager (Ctrl+Shift+Esc) open before you start.
 
 1. **Read-only first.** `cargo run --offline -p rf-shellguard --example taskbar_probe`. Expect 2 taskbar windows (one per monitor),
    both visible and owned by Explorer.
-2. **Build both programs**: `cargo build --offline -p rf-shellguard -p rf-app` (the guard must sit next to `rustyfiles.exe`; ask the
-   rustbuilder session first while it measures).
+2. Build both programs with `cargo build --offline -p rf-shellguard -p rf-app`. The guard must sit next to `rustyfiles.exe`.
 3. **A scratch settings folder**: make `%TEMP%\rf-e1`, put `settings.toml` in it with the line `shell_hide_taskbar = false`.
 4. **Start the host with the switch OFF**: environment `RUSTYFILES_CONFIG_DIR=%TEMP%\rf-e1`, `RUSTYFILES_MULTI_INSTANCE=1`,
    `RUSTYFILES_MUTE=1`, `RUST_LOG=info`; run `target\debug\rustyfiles.exe --shell`. The dock appears; the Windows taskbar stays.

@@ -1,4 +1,4 @@
-# Runs cargo while other builds or agents may be running on this machine:
+# Limits concurrent Cargo builds on a shared machine.
 # one cargo build at a time, at most 4 compiler jobs, no incremental cache and
 # no debug info in dev/test builds. Pass a toolchain first if needed
 # (scripts\cargo-guard.cmd +1.100.1 test -p rf-core). Run this through

@@ -1718,6 +1718,7 @@ mod tests {
 
     /// Native mode keeps per-folder keys for any READONLY/SYSTEM folder so `Music`, `Videos` and custom folders
     /// never share or poison the plain folder slot (`"dir"` / `"dirL"`).
+    #[cfg(windows)]
     #[test]
     fn a_customised_folder_and_a_program_have_pictures_of_their_own() {
         use rf_core::{Entry, EntryKind};
@@ -1853,6 +1854,7 @@ mod tests {
     }
 
     /// READONLY alone means "localized name" on `C:\Users`; only a user-chosen icon must keep the shell picture.
+    #[cfg(windows)]
     #[test]
     fn only_a_real_desktop_ini_icon_beats_the_pack() {
         use rf_core::{Entry, EntryKind};
@@ -1873,6 +1875,7 @@ mod tests {
 
     /// Built-in Windows folder type icons and OneDrive sync markers yield to the pack, while a user-chosen
     /// `shell32.dll` icon (Properties → Customize → Change Icon) or `.ico` file beats the pack.
+    #[cfg(windows)]
     #[test]
     fn windows_type_and_onedrive_icons_yield_to_pack_while_user_shell32_icons_win() {
         use rf_core::{Entry, EntryKind};
@@ -1916,6 +1919,7 @@ mod tests {
     }
 
     /// `IconResource=my.ico` is relative to the folder, not to the process; the pack must not replace it.
+    #[cfg(windows)]
     #[test]
     fn a_relative_desktop_ini_icon_is_real() {
         use rf_core::{Entry, EntryKind};
@@ -1973,6 +1977,7 @@ mod tests {
         assert!(!super::retries(false, false, &mut retried, 2), "a generic icon is not a picture");
     }
 
+    #[cfg(windows)]
     #[test]
     fn refreshing_rereads_a_removed_icon() {
         use rf_core::{Entry, EntryKind};
@@ -1991,6 +1996,7 @@ mod tests {
         std::fs::remove_dir_all(root).ok();
     }
 
+    #[cfg(windows)]
     #[test]
     fn custom_folder_icon_on_disk_respects_attributes_and_real_icons() {
         let root = std::env::temp_dir().join(format!(
@@ -2051,6 +2057,7 @@ mod tests {
 
     /// A pin shows an icon file the user chose; Windows' own type icons, the plain folder
     /// picture and OneDrive's stamp keep the plain fallback (issue 2496).
+    #[cfg(windows)]
     #[test]
     fn a_pin_shows_the_type_icon_its_desktop_ini_names() {
         use rf_win::folder_custom::FolderIcon;

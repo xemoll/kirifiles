@@ -242,7 +242,9 @@ pub mod ctxmenu {
         (s.replace('&', ""), None, None)
     }
     pub fn readable_label(label: &str) -> &str {
-        label
+        let inner = label.trim_matches(|c: char| c == '\u{FFFD}' || c.is_whitespace());
+        let damaged_end = label.contains('\u{FFFD}') && !inner.contains('\u{FFFD}');
+        if damaged_end && inner.chars().any(char::is_alphanumeric) { inner } else { label }
     }
     pub fn build(_owner: isize, _target: &ShellTarget, _extended: bool) -> anyhow::Result<(u64, Vec<ShellItem>)> {
         Ok((0, Vec::new()))
@@ -563,7 +565,7 @@ pub mod dock {
         use super::layout::Rect;
         pub fn any_button_down() -> bool { false }
         pub fn cursor() -> Option<(i32, i32)> { None }
-        pub fn menu_orphaned(_outside: bool, _front_is_ours: bool, _ms: u64) -> bool { false }
+        pub fn menu_orphaned(outside: bool, front_is_ours: bool, ms: u64) -> bool { outside || (!front_is_ours && ms >= 700) }
         pub fn show_at(_hwnd: isize, _r: Rect) -> bool { false }
         pub fn hide(_hwnd: isize) {}
     }

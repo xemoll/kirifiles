@@ -222,7 +222,8 @@ mod tests {
     #[test]
     fn only_videos_move() {
         let file = |name: &str| rf_core::Entry::new(name, rf_core::EntryKind::File, 1, 0, 0, 0);
-        assert!(is_video(&file("a.mp4")) && !is_video(&file("a.png")));
+        assert_eq!(is_video(&file("a.mp4")), cfg!(windows));
+        assert!(!is_video(&file("a.png")));
         assert!(!is_video(&rf_core::Entry::new("a.mp4", rf_core::EntryKind::Dir, 0, 0, 0, 0)));
     }
 }

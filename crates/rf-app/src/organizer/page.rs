@@ -132,6 +132,9 @@ fn delete_dialog(id: u32, window: &mut Window, cx: &mut App) {
 }
 
 pub fn page(p: &Palette, cx: &mut App) -> Vec<AnyElement> {
+    if !super::supported() {
+        return vec![shell(p).child(card_body(p, L::Info, t!("Dosya düzenleyici").into(), Some(t!("Dosya düzenleyici şu anda yalnızca Windows’ta kullanılabilir.").into()), None)).into_any_element()];
+    }
     super::ensure(cx);
     let Organizer { file, problem, blocked } = cx.global::<Organizer>();
     let (rules, auto_on, problem, blocked) = (file.rules.clone(), file.auto_enabled, problem.clone(), *blocked);

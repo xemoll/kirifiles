@@ -36,6 +36,7 @@ jobs:
           python3 scripts/i18n_source.py --check
           python3 scripts/i18n_check.py
           python3 scripts/test_emoji_data.py
+          python3 scripts/check_docs.py
           python3 -m unittest discover -s packaging -p 'test_*.py'
       - name: Release build
         run: scripts/cargo-guard.sh build --release --locked -p rf-app --bin kirifiles

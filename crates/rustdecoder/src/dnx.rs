@@ -13,8 +13,7 @@
 //!
 //! Where the standard's text and real streams part ways, this follows the streams, measured
 //! against ffmpeg's decoder with hand made frames (a single coefficient of known amplitude per
-//! block): (1) the reconstruction point of a quantised level `a` is `(a + 3/4)` steps, not the
-//! `(a + 1/2)` of eq. 8.1; (2) CID 1271 (DNxHR HQX) uses the weights of Table D.4, not D.1.
+//! block), the reconstruction point of a quantised level `a` is `(a + 3/4)` steps.
 //! 12 bit samples come out of the same transform four times larger (Table 14: the 12 bit DC range
 //! is a quarter of what the ortho-normal 8x8 DCT of 12 bit samples would give), checked the same way.
 //!
@@ -84,7 +83,7 @@ fn cid_params(cid: u32) -> Option<Cid> {
         1258 => (5, &W10_L, &W10_C),
         1259 => (1, &W2_L, &W2_C),
         1270 => (0, &W11_L, &W11_C),
-        1271 => (0, &W4_L, &W4_C),
+        1271 => (0, &W1_L, &W1_C),
         1272 => (2, &W3_L, &W3_C),
         1273 => (1, &W2_L, &W2_C),
         1274 => (1, &W2_L, &W2_C),
@@ -502,6 +501,14 @@ impl DnxDecoder {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn hqx_uses_progressive_high_quality_weights() {
+        let hqx = cid_params(1271).unwrap();
+        assert_eq!(hqx.weights_luma, &W1_L);
+        assert_eq!(hqx.weights_chroma, &W1_C);
+        assert_ne!(hqx.weights_luma, cid_params(1241).unwrap().weights_luma);
+    }
 
     #[test]
     fn scan_is_a_permutation() {

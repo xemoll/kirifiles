@@ -87,6 +87,7 @@ fn rules_are_grouped_by_folder_whatever_the_spelling() {
     assert!(rules_of_folder(&f, Path::new(r"C:\Users\Ali\Documents")).is_empty());
 }
 
+#[cfg(windows)]
 #[test]
 fn the_plan_of_a_real_folder_uses_the_apps_kinds_and_labels() {
     /// Removes the test's own folder even when an assertion fails.
@@ -208,6 +209,7 @@ fn a_run_comes_off_the_ctrl_z_stack_by_its_token_only_once() {
     assert!(forget_organized(0xfeed_0003));
 }
 
+#[cfg(windows)]
 #[test]
 fn a_junction_to_a_protected_place_is_refused_like_the_place_itself() {
     struct Cleanup(PathBuf, PathBuf);
@@ -244,7 +246,7 @@ fn a_junction_to_a_protected_place_is_refused_like_the_place_itself() {
 #[test]
 fn skipped_files_are_named_by_reason() {
     use rf_win::organize::{Skip, Why};
-    let skip = |n: &str, why| Skip { path: PathBuf::from(format!(r"C:\x\{n}")), why };
+    let skip = |n: &str, why| Skip { path: PathBuf::from(format!(r"C:/x/{n}")), why };
     let lines = super::skipped_lines(&[skip("a.zip", Why::InUse), skip("b.zip", Why::InUse), skip("c.txt", Why::Hidden), skip("d.zip", Why::InUse), skip("e.zip", Why::InUse), skip("f.zip", Why::InUse)]);
     assert_eq!(lines.len(), 2, "one line per reason: {lines:?}");
     assert!(lines[0].contains("a.zip, b.zip, d.zip +2"), "{lines:?}");

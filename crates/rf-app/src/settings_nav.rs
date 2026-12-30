@@ -246,6 +246,9 @@ pub fn cat_of(sub: Sub) -> Cat {
 /// Windows' shell), and their pages were empty: they are left out of the list, the search and the links to them.
 /// An add-on's page is there only while the add-on is installed (design 1.10: the store's row says what it adds).
 pub fn on_this_system(sub: Sub) -> bool {
+    if sub == Sub::Organizer && !crate::organizer::supported() {
+        return false;
+    }
     if crate::addons_page::id_of_page(sub).is_some() {
         return crate::addons_page::has_page(sub);
     }
@@ -780,6 +783,9 @@ mod tests {
             }
             // (spelt with capitals and spaces, as a person types it into a shortcut)
             assert_eq!(place_from_arg(&format!(" {} ", old.to_uppercase())).place, place_from_arg(old).place, "{old} in capitals");
+            if !on_this_system(now) {
+                continue;
+            }
             let addr = new.split('#').next().unwrap();
             let page = New::ALL.iter().copied().find(|p| p.address() == addr).unwrap_or_else(|| panic!("{new} is no address"));
             if whole {

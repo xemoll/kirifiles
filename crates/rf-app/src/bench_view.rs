@@ -1322,6 +1322,7 @@ mod tests {
     }
 
     /// Draws the card from the last results on this machine (when there are any) to %TEMP%.
+    #[cfg(windows)]
     #[test]
     fn card_renders() {
         for (name, r) in [("rf-bench-card.png", crate::bench::last_results().filter(|r| !r.open.is_empty())), ("rf-bench-card-sample.png", Some(sample()))] {

@@ -203,7 +203,9 @@ mod tests {
     #[test]
     fn a_bare_name_is_no_target() {
         use std::path::Path;
-        assert!(is_whole_target(Path::new(r"D:\Backup\new")));
+        let target = if cfg!(windows) { r"D:\Backup\new" } else { "/Backup/new" };
+        assert!(is_whole_target(Path::new(target)));
+        #[cfg(windows)]
         assert!(is_whole_target(Path::new(r"\\server\share\x")));
         assert!(!is_whole_target(Path::new("new folder")));
         assert!(!is_whole_target(Path::new(r"sub\folder")));
@@ -211,7 +213,7 @@ mod tests {
 
     #[test]
     fn the_list_names_each_item_by_its_last_part() {
-        let names = item_names(&[PathBuf::from(r"C:\a\report.txt"), PathBuf::from(r"C:\a\Photos")]);
+        let names = item_names(&[PathBuf::from(r"C:/a/report.txt"), PathBuf::from(r"C:/a/Photos")]);
         assert_eq!(names, vec!["report.txt".to_string(), "Photos".to_string()]);
     }
 }

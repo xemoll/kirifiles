@@ -776,7 +776,7 @@ mod tests {
         assert!(matches!(run(&s("note.txt").replace('\\', "/"), None, true), O::File(_)));
         // relative to the open folder
         assert!(matches!(run("note.txt", Some(&d), true), O::File(p) if p == d.join("note.txt")));
-        assert!(matches!(run("sub\\..\\note.txt", Some(&d), true), O::File(p) if p == d.join("note.txt")));
+        assert!(matches!(run("sub/../note.txt", Some(&d), true), O::File(p) if p == d.join("note.txt")));
         // a folder is entered, as before
         assert!(matches!(run(&s("sub"), None, true), O::Go(p) if p == d.join("sub")));
         // an archive that opens as a folder here still does
@@ -786,7 +786,7 @@ mod tests {
         // environment variables
         // SAFETY: only this test uses the variable
         unsafe { std::env::set_var("RF_ADDR_TEST_DIR", &d) };
-        assert!(matches!(run("%RF_ADDR_TEST_DIR%\\note.txt", None, true), O::File(_)));
+        assert!(matches!(run("%RF_ADDR_TEST_DIR%/note.txt", None, true), O::File(_)));
         // a web address is never opened or started
         assert!(matches!(run("https://example.com/a.txt", None, true), O::Neither));
         let _ = std::fs::remove_dir_all(&d);
@@ -817,16 +817,15 @@ mod tests {
     fn a_relative_name_is_read_against_the_open_folder_only_and_dots_are_folded() {
         use super::place_readings;
         use std::path::Path;
-        let open = Path::new(r"C:\a\b");
-        // the folder of the process is not a second reading (a cmd.exe there must not hide the program)
-        assert_eq!(place_readings(Path::new("cmd.exe"), Some(open)), vec![PathBuf::from(r"C:\a\b\cmd.exe")]);
-        assert_eq!(place_readings(Path::new(".."), Some(open)), vec![PathBuf::from(r"C:\a")]);
-        assert_eq!(place_readings(Path::new(r"..\c"), Some(open)), vec![PathBuf::from(r"C:\a\c")]);
-        assert_eq!(place_readings(Path::new(r"docs\"), Some(open)), place_readings(Path::new("docs"), Some(open)));
-        // no folder open: the text is read as it always was
+        let open = Path::new(if cfg!(windows) { "C:/a/b" } else { "/a/b" });
+        assert_eq!(place_readings(Path::new("cmd.exe"), Some(open)), vec![open.join("cmd.exe")]);
+        assert_eq!(place_readings(Path::new(".."), Some(open)), vec![open.parent().unwrap().to_path_buf()]);
+        assert_eq!(place_readings(Path::new("../c"), Some(open)), vec![open.parent().unwrap().join("c")]);
+        assert_eq!(place_readings(Path::new("docs/"), Some(open)), place_readings(Path::new("docs"), Some(open)));
         assert_eq!(place_readings(Path::new("cmd.exe"), None), vec![PathBuf::from("cmd.exe")]);
-        // an absolute path ignores the open folder
-        assert_eq!(place_readings(Path::new(r"D:\x\..\y"), Some(open)), vec![PathBuf::from(r"D:\y")]);
+        let absolute = Path::new(if cfg!(windows) { "D:/x/../y" } else { "/x/../y" });
+        let expected = PathBuf::from(if cfg!(windows) { "D:/y" } else { "/y" });
+        assert_eq!(place_readings(absolute, Some(open)), vec![expected]);
     }
 
     #[test]
@@ -925,6 +924,7 @@ mod tests {
         }
     }
 
+    #[cfg(windows)]
     #[test]
     fn picker_address_only_checks_disk_for_plausible_file_paths() {
         use super::{picker_file_check_possible, resolve_typed_path};
@@ -951,6 +951,25 @@ mod tests {
         assert!(!check(r"\\nas", r"\\nas", None, false), "server root");
         assert!(!check(r"\\nas\share", r"\\nas\share", None, false), "share root");
         assert!(!check("ftp://host/file.txt", "ftp://host/file.txt", None, false), "FTP path");
+    }
+
+    #[cfg(not(windows))]
+    #[test]
+    fn picker_address_checks_native_paths_without_completion_or_remote_lookups() {
+        use super::{picker_file_check_possible, resolve_typed_path};
+        use std::path::Path;
+
+        let check = |raw: &str, open: Option<&Path>, from_completion: bool| {
+            let typed = Path::new(raw.trim_matches('"'));
+            picker_file_check_possible(typed, &resolve_typed_path(typed, open), raw, from_completion)
+        };
+        assert!(check("/home/user/отчёт.txt", None, false));
+        assert!(check("\"/home/user/a b.zip\"", None, false));
+        assert!(check("file.txt", Some(Path::new("/home/user")), false));
+        for raw in ["file.txt", "/", "/home/user/", "ftp://host/file.txt", "sftp://host/file.txt"] {
+            assert!(!check(raw, None, false), "{raw}");
+        }
+        assert!(!check("/home/user/file.txt", None, true));
     }
 
     #[test]
