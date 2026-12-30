@@ -272,7 +272,7 @@ pub fn has_subfolder(dir: &Path) -> Option<bool> {
 /// (no access, the folder itself gone…). The name comes back as the disk spells it.
 pub fn stat_entry(dir: &Path, name: &str) -> Result<Option<Entry>, ListError> {
     let _see = SeePlaceholders::new();
-    if name.is_empty() || name.contains(['*', '?', '\\', '/']) {
+    if name.is_empty() || name.contains(['\0', '*', '?', '\\', '/']) {
         return Err(ListError::InvalidName);
     }
     let mut pattern = long_path(&dir.join(name));
@@ -489,6 +489,13 @@ fn is_link_tag(tag: u32) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn stat_entry_rejects_invalid_names_before_win32_lookup() {
+        for name in ["", "a*b", "a?b", "a\\b", "a/b", "invalid\0name"] {
+            assert!(matches!(stat_entry(Path::new(r"C:\"), name), Err(ListError::InvalidName)));
+        }
+    }
 
     #[test]
     fn find_record_name_conversion_preserves_names_and_metadata() {
