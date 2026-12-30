@@ -135,7 +135,7 @@ fn collect(dir: &Path) -> Result<String, String> {
     let mut report = Report {
         schema: 1,
         app: "Kiri Files".into(),
-        version: env!("CARGO_PKG_VERSION").into(),
+        version: format!("{}+{}", env!("CARGO_PKG_VERSION"), env!("KIRI_FILES_COMMIT")),
         platform: std::env::consts::OS.into(),
         arch: std::env::consts::ARCH.into(),
         created_at: chrono::Utc::now().to_rfc3339(),
@@ -316,6 +316,7 @@ mod tests {
         record_crash(&dir, &"x".repeat(MAX_CRASH as usize)).unwrap();
         let first = collect(&dir).unwrap();
         let report = validate(&first).unwrap();
+        assert_eq!(report.version, format!("{}+{}", env!("CARGO_PKG_VERSION"), env!("KIRI_FILES_COMMIT")));
         let saved = save(&dir.join("reports"), &first).unwrap();
         assert_eq!(std::fs::read_to_string(saved).unwrap(), first);
         record_crash(&dir, "second crash").unwrap();
