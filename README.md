@@ -32,15 +32,15 @@
 
 ## Скачать
 
-[Kiri Files 0.1.0](https://github.com/xemoll/kirifiles/releases/tag/v0.1.0) для **x86_64** · [Исходный код](https://github.com/xemoll/kirifiles/releases/download/v0.1.0/KiriFiles-0.1.0-source.tar.gz) · [Контрольные суммы](https://github.com/xemoll/kirifiles/releases/download/v0.1.0/SHA256SUMS)
+[Kiri Files 0.1.1](https://github.com/xemoll/kirifiles/releases/tag/v0.1.1) для **x86_64** · [Исходный код](https://github.com/xemoll/kirifiles/releases/download/v0.1.1/KiriFiles-0.1.1-source.tar.gz) · [Контрольные суммы](https://github.com/xemoll/kirifiles/releases/download/v0.1.1/SHA256SUMS)
 
 | Система | Пакет | Как использовать |
 |---|---|---|
-| Windows | [Setup](https://github.com/xemoll/kirifiles/releases/download/v0.1.0/kirifiles-win-Setup.exe) | Установить для текущего пользователя |
-| Windows | [Portable ZIP](https://github.com/xemoll/kirifiles/releases/download/v0.1.0/kirifiles-win-Portable.zip) | Распаковать и запустить `Kiri Files.exe` |
-| Linux | [AppImage](https://github.com/xemoll/kirifiles/releases/download/v0.1.0/kirifiles.AppImage) | Разрешить исполнение и запустить |
-| Linux | [DEB](https://github.com/xemoll/kirifiles/releases/download/v0.1.0/kirifiles_0.1.0_amd64.deb) | Установить через APT в Debian или Ubuntu |
-| Linux | [tar.gz](https://github.com/xemoll/kirifiles/releases/download/v0.1.0/KiriFiles-linux-x86_64.tar.gz) | Распаковать и запустить `KiriFiles/kirifiles` |
+| Windows | [Setup](https://github.com/xemoll/kirifiles/releases/download/v0.1.1/kirifiles-win-Setup.exe) | Установить для текущего пользователя |
+| Windows | [Portable ZIP](https://github.com/xemoll/kirifiles/releases/download/v0.1.1/kirifiles-win-Portable.zip) | Распаковать и запустить `Kiri Files.exe` |
+| Linux | [AppImage](https://github.com/xemoll/kirifiles/releases/download/v0.1.1/kirifiles.AppImage) | Разрешить исполнение и запустить |
+| Linux | [DEB](https://github.com/xemoll/kirifiles/releases/download/v0.1.1/kirifiles_0.1.1_amd64.deb) | Установить через APT в Debian или Ubuntu |
+| Linux | [tar.gz](https://github.com/xemoll/kirifiles/releases/download/v0.1.1/KiriFiles-linux-x86_64.tar.gz) | Распаковать и запустить `KiriFiles/kirifiles` |
 
 Для встроенных обновлений выбирайте Setup, Portable ZIP или AppImage. Пакеты DEB, tar.gz и отдельный EXE обновляются вручную.
 
@@ -68,7 +68,7 @@ Kiri Files использует отдельный профиль и может 
 
 Приложение проверяет [релизы Kiri Files](https://github.com/xemoll/kirifiles/releases) и загружает новую версию в фоне. Для установки нажмите кнопку перезапуска. На Windows обновление также может установиться при следующем запуске. Автоматическую загрузку можно отключить в настройках.
 
-После сбоя Rust приложение предложит открыть отчёт при следующем запуске. В разделе диагностики можно прочитать отчёт, исправить текст и сохранить JSON без подключения к сети. В версии 0.1.0 отправка отключена. Проверьте, остались ли в тексте имена и пути к личным файлам, прежде чем делиться отчётом.
+После сбоя Rust приложение предложит открыть отчёт при следующем запуске. В разделе диагностики можно прочитать отчёт, исправить текст и сохранить JSON без подключения к сети. В версии 0.1.1 отправка отключена. Проверьте, остались ли в тексте имена и пути к личным файлам, прежде чем делиться отчётом.
 
 Подробнее о [данных и сетевых подключениях](PRIVACY.md), [безопасности](SECURITY.md) и [устройстве обновлений](docs/updates.md).
 

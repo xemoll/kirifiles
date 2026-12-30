@@ -1,0 +1,44 @@
+version = "0.1.1"
+
+[title]
+en = "Moving between Windows and Linux"
+tr = "Windows ve Linux arasında geçiş"
+ru-RU = "Переход между Windows и Linux"
+
+[subtitle]
+en = "Keep your settings when you use the same profile on both systems."
+tr = "Aynı profili iki sistemde de kullanırken ayarlarınızı koruyun."
+ru-RU = "Теперь один профиль удобнее использовать на обеих системах."
+
+[[card]]
+icon = "pointer"
+[card.title]
+en = "Right-click on Linux"
+tr = "Linux’ta sağ tıklama"
+ru-RU = "Контекстное меню в Linux"
+[card.text]
+en = "Right-click opens the Kiri Files menu even if you chose the classic Windows menu. Hold Shift while right-clicking to see more actions."
+tr = "Klasik Windows menüsünü seçmiş olsanız bile Linux’ta sağ tıklayınca Kiri Files menüsü açılır. Ek işlemler için Shift tuşunu basılı tutarak sağ tıklayın."
+ru-RU = "Правый клик открывает меню Kiri Files, даже если в Windows вы выбрали классическое меню. Удерживайте Shift при щелчке, чтобы увидеть дополнительные команды."
+
+[[card]]
+icon = "refresh"
+[card.title]
+en = "Reset settings on Linux"
+tr = "Linux’ta ayarları sıfırlama"
+ru-RU = "Сброс настроек в Linux"
+[card.text]
+en = "Search shows options available on your system. Resetting a settings page on Linux preserves preferences specific to Windows, including the update channel."
+tr = "Arama, sisteminizde kullanılabilen seçenekleri gösterir. Linux’ta bir ayar sayfasını sıfırladığınızda güncelleme kanalı dahil Windows’a özgü tercihler korunur."
+ru-RU = "В поиске видны доступные в вашей системе параметры. При сбросе страницы в Linux сохраняются настройки, которые действуют только в Windows, в том числе канал обновлений."
+
+[[card]]
+icon = "hard-drive"
+[card.title]
+en = "Compare Linux folders"
+tr = "Linux klasörlerini karşılaştırma"
+ru-RU = "Сравнение папок в Linux"
+[card.text]
+en = "A backslash in a Linux filename is now treated as part of the name when comparing folders."
+tr = "Linux’ta klasörleri karşılaştırırken dosya adındaki ters eğik çizgi artık adın bir parçası olarak kabul edilir."
+ru-RU = "При сравнении папок Kiri Files различает файл с именем «a\\b» и файл «b» внутри папки «a»."
