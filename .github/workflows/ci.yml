@@ -96,12 +96,14 @@ jobs:
         run: |
           dotnet tool install --tool-path "$env:RUNNER_TEMP/vpk" vpk --version 1.2.161
           ./packaging/windows/build-release.ps1 -OutputDirectory dist/releases -Vpk "$env:RUNNER_TEMP/vpk/vpk.exe"
-      - name: Upgrade published Windows portable
+      - name: Upgrade published Windows portable and Setup
         shell: pwsh
         run: |
           $Previous = Join-Path $env:RUNNER_TEMP 'kirifiles-0.1.1-Portable.zip'
           Invoke-WebRequest -Uri 'https://github.com/xemoll/kirifiles/releases/download/v0.1.1/kirifiles-win-Portable.zip' -OutFile $Previous
-          ./packaging/windows/test-update.ps1 -ReleaseDirectory dist/releases -PreviousPortable $Previous
+          $Setup = Join-Path $env:RUNNER_TEMP 'kirifiles-0.1.1-Setup.exe'
+          Invoke-WebRequest -Uri 'https://github.com/xemoll/kirifiles/releases/download/v0.1.1/kirifiles-win-Setup.exe' -OutFile $Setup
+          ./packaging/windows/test-update.ps1 -ReleaseDirectory dist/releases -PreviousPortable $Previous -PreviousSetup $Setup
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: kirifiles-windows-x86_64

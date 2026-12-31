@@ -1,12 +1,17 @@
 param(
     [Parameter(Mandatory)][string]$ReleaseDirectory,
-    [Parameter(Mandatory)][string]$PreviousPortable
+    [Parameter(Mandatory)][string]$PreviousPortable,
+    [Parameter(Mandatory)][string]$PreviousSetup
 )
 $ErrorActionPreference = 'Stop'
 $ReleaseDirectory = (Resolve-Path -LiteralPath $ReleaseDirectory).Path
 $PreviousPortable = (Resolve-Path -LiteralPath $PreviousPortable).Path
+$PreviousSetup = (Resolve-Path -LiteralPath $PreviousSetup).Path
 if ((Get-FileHash -LiteralPath $PreviousPortable).Hash -ne '475BB30B88D7FA56A8B55F62AE5EDFE9F06DB28C598910FCAC459033B1C7322D') {
     throw 'The baseline must be the published Kiri Files 0.1.1 portable ZIP'
+}
+if ((Get-FileHash -LiteralPath $PreviousSetup).Hash -ne '92BE83559B9C11808F603CDA854682BAC9E5AA4D73E1C81480F89DDAE523AE75') {
+    throw 'The baseline must be the published Kiri Files 0.1.1 Setup'
 }
 $Assets = (Get-Content -LiteralPath (Join-Path $ReleaseDirectory 'releases.win.json') -Raw | ConvertFrom-Json).Assets
 $Full = @($Assets | Where-Object Type -eq 'Full')
@@ -53,4 +58,37 @@ try {
 } catch {
     if (Test-Path -LiteralPath $Log) { Get-Content -LiteralPath $Log | Write-Output }
     throw
+}
+$Installed = Join-Path $Run 'Installed App'
+$InstalledProfile = Join-Path $Run 'Roaming/kirifiles'
+$PreviousConfig = $env:KIRI_FILES_CONFIG_DIR
+$env:KIRI_FILES_CONFIG_DIR = $InstalledProfile
+try {
+    foreach ($Setup in @($PreviousSetup, (Join-Path $ReleaseDirectory 'kirifiles-win-Setup.exe'))) {
+        $SetupLog = Join-Path $Run ('setup-' + [guid]::NewGuid().ToString('N') + '.log')
+        $Process = Start-Process -FilePath $Setup -ArgumentList @('--silent', '--installto', ('"' + $Installed + '"'), '--log', ('"' + $SetupLog + '"')) -Wait -PassThru
+        if ($Process.ExitCode -ne 0) {
+            if (Test-Path -LiteralPath $SetupLog) { Get-Content -LiteralPath $SetupLog | Write-Output }
+            throw "Setup exited with $($Process.ExitCode)"
+        }
+        [xml]$Manifest = Get-Content -LiteralPath (Join-Path $Installed 'current/sq.version') -Raw
+        if ($Setup -eq $PreviousSetup) {
+            if ($Manifest.package.metadata.version -ne '0.1.1') { throw 'Setup baseline has the wrong version' }
+            New-Item -ItemType Directory -Path $InstalledProfile -Force | Out-Null
+            Copy-Item -LiteralPath $Sentinel -Destination $InstalledProfile
+            Copy-Item -LiteralPath (Join-Path $Profile 'settings.toml') -Destination $InstalledProfile
+            Set-Content -LiteralPath (Join-Path $Installed 'current/obsolete-update-fixture.txt') -Value 'Remove this file.'
+        } else {
+            if ($Manifest.package.metadata.version -ne $Full[0].Version) { throw 'Setup migration has the wrong version' }
+        }
+    }
+    foreach ($Name in @('kirifiles.exe', 'kirilook.exe', 'kirifiles_dialog.dll')) {
+        if ((Get-FileHash -LiteralPath (Join-Path $Installed "current/$Name")).Hash -ne (Get-FileHash -LiteralPath (Join-Path $Expected "current/$Name")).Hash) { throw "Setup payload differs: $Name" }
+    }
+    if (Test-Path -LiteralPath (Join-Path $Installed 'current/obsolete-update-fixture.txt')) { throw 'Setup retained obsolete payload' }
+    if ((Get-FileHash -LiteralPath (Join-Path $InstalledProfile 'owner-note.txt')).Hash -ne $Before) { throw 'Setup changed the profile file' }
+    if (-not (Select-String -LiteralPath (Join-Path $InstalledProfile 'settings.toml') -SimpleMatch 'language = "ru-RU"' -Quiet)) { throw 'Setup changed the language setting' }
+    Write-Output "PASS Windows Setup 0.1.1 -> $($Full[0].Version), replaced payload, preserved external profile"
+} finally {
+    $env:KIRI_FILES_CONFIG_DIR = $PreviousConfig
 }

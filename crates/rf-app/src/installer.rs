@@ -639,13 +639,16 @@ pub fn check_quietly(download: bool) {
     check_with(download, true)
 }
 
-/// Whether the feed's newest version `target` is newer than the update `waiting` for the restart, using SemVer precedence.
 pub fn newer_than_waiting(target: &str, waiting: &str) -> bool {
     use std::cmp::Ordering;
 
-    fn split(v: &str) -> Option<([&str; 3], Option<&str>)> {
+    fn split(v: &str) -> Option<([&str; 3], Option<&str>, &str)> {
         let v = v.trim().trim_start_matches('v');
-        let v = v.split_once('+').map_or(v, |(version, _)| version);
+        let (v, metadata) = v.split_once('+').unwrap_or((v, ""));
+        let build = metadata
+            .strip_prefix("build.")
+            .filter(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
+            .unwrap_or("0");
         let (core, prerelease) = v
             .split_once('-')
             .map_or((v, None), |(core, prerelease)| (core, Some(prerelease)));
@@ -664,7 +667,7 @@ pub fn newer_than_waiting(target: &str, waiting: &str) -> bool {
         if parts.next().is_some() {
             return None;
         }
-        Some((core, prerelease))
+        Some((core, prerelease, build))
     }
 
     fn number_cmp(a: &str, b: &str) -> Ordering {
@@ -694,10 +697,10 @@ pub fn newer_than_waiting(target: &str, waiting: &str) -> bool {
         a.len().cmp(&b.len())
     }
 
-    let Some((target_core, target_pre)) = split(target) else {
+    let Some((target_core, target_pre, target_build)) = split(target) else {
         return false;
     };
-    let Some((waiting_core, waiting_pre)) = split(waiting) else {
+    let Some((waiting_core, waiting_pre, waiting_build)) = split(waiting) else {
         return false;
     };
     for (target, waiting) in target_core.iter().zip(waiting_core) {
@@ -707,10 +710,13 @@ pub fn newer_than_waiting(target: &str, waiting: &str) -> bool {
         }
     }
     match (target_pre, waiting_pre) {
-        (None, Some(_)) => true,
-        (Some(target), Some(waiting)) => prerelease_cmp(target, waiting) == Ordering::Greater,
-        _ => false,
+        (None, Some(_)) => Ordering::Greater,
+        (Some(_), None) => Ordering::Less,
+        (Some(target), Some(waiting)) => prerelease_cmp(target, waiting),
+        _ => Ordering::Equal,
     }
+    .then_with(|| number_cmp(target_build, waiting_build))
+        == Ordering::Greater
 }
 
 /// How long a check waits before it asks GitHub again after GitHub said the rate limit is reached (issue 3701). GitHub counts
@@ -1338,6 +1344,20 @@ mod tests {
         assert!(release_feed(REPO, "win", "1.3.5", tags(), |_| panic!("already current")).unwrap().Assets.is_empty());
     }
 
+    #[test]
+    fn the_release_feed_selects_the_highest_maintenance_build() {
+        use super::{REPO, release_feed};
+        let tags = || ["v0.1.1+build.2", "v0.1.1", "v0.1.1+build.10", "v0.1.1+build.3"]
+            .map(str::to_owned).to_vec();
+        let feed = release_feed(REPO, "win", "0.1.1+build.2", tags(), |url| {
+            assert!(url.ends_with("/v0.1.1+build.10/releases.win.json"));
+            Ok(r#"{"Assets":[{"PackageId":"kirifiles","Version":"0.1.1+build.10","Type":"Full","FileName":"build10-full.nupkg"}]}"#.into())
+        }).unwrap();
+        assert_eq!(feed.Assets.len(), 1);
+        assert_eq!(feed.Assets[0].Version, "0.1.1+build.10");
+        assert!(release_feed(REPO, "win", "0.1.1+build.10", tags(), |_| panic!("already current")).unwrap().Assets.is_empty());
+    }
+
     /// The patch step after a delta download has no percent: the card says the update is being
     /// prepared instead of standing at the last download percent (issue 3319).
     #[test]
@@ -1586,12 +1606,34 @@ mod waiting_tests {
     }
 
     #[test]
-    fn build_metadata_does_not_change_precedence() {
+    fn arbitrary_build_metadata_is_ignored() {
         assert!(!newer_than_waiting("1.4.0+newer", "1.4.0+older"));
         assert!(!newer_than_waiting(
             "1.4.0-beta.2+newer",
             "1.4.0-beta.2+older"
         ));
+    }
+
+    #[test]
+    fn numbered_maintenance_builds_follow_numeric_order() {
+        for (newer, older) in [
+            ("0.1.1+build.2", "0.1.1"),
+            ("v0.1.1+build.10", "0.1.1+build.2"),
+            ("0.1.1+build.100000000000000000000", "0.1.1+build.9"),
+            ("0.1.1-beta.1+build.2", "0.1.1-beta.1+build.1"),
+            ("0.1.2", "0.1.1+build.999"),
+            ("0.1.1", "0.1.1-beta.1+build.999"),
+        ] {
+            assert!(newer_than_waiting(newer, older), "{newer} > {older}");
+            assert!(!newer_than_waiting(older, newer), "{older} <= {newer}");
+            assert!(!newer_than_waiting(newer, newer));
+        }
+        for equivalent in ["0.1.1+build.0", "0.1.1+build.", "0.1.1+build.two", "0.1.1+build.2.extra"] {
+            assert!(!newer_than_waiting(equivalent, "0.1.1"));
+            assert!(!newer_than_waiting("0.1.1", equivalent));
+        }
+        assert!(!newer_than_waiting("0.1.1+build.02", "0.1.1+build.2"));
+        assert!(!newer_than_waiting("0.1.1+build.2", "0.1.1+build.02"));
     }
 
     #[test]
