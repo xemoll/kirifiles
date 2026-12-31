@@ -439,7 +439,7 @@ impl UpdateSource for ChannelSource {
 }
 
 /// The two repositories publish v{version} tags. Only take the entry's own release link, never a link in its notes.
-fn atom_release_tags<'a>(repo: &str, atom: &'a str) -> Vec<&'a str> {
+fn atom_release_tags(repo: &str, atom: &str) -> Vec<String> {
     let prefix = format!("{repo}/releases/tag/");
     let mut tags = Vec::new();
     for entry in atom.split("<entry>").skip(1) {
@@ -450,7 +450,9 @@ fn atom_release_tags<'a>(repo: &str, atom: &'a str) -> Vec<&'a str> {
             let Some((_, href)) = link.split_once("href=") else { continue };
             let Some(quote @ ('"' | '\'')) = href.chars().next() else { continue };
             let Some((url, _)) = href[1..].split_once(quote) else { continue };
-            if let Some(tag) = url.strip_prefix(&prefix).filter(|t| release_version(t).is_some()) {
+            if let Some(tag) = url.strip_prefix(&prefix) {
+                let tag = tag.replace("%2B", "+").replace("%2b", "+");
+                if release_version(&tag).is_none() { continue; }
                 if !tags.contains(&tag) {
                     tags.push(tag);
                 }
@@ -504,7 +506,7 @@ fn release_tags(
             if tags.is_empty() {
                 return Err(limit.unwrap_or_else(unreadable_feed));
             }
-            tags.into_iter().map(str::to_owned).collect()
+            tags
         }
     };
     let mut accepted = Vec::new();
@@ -1287,6 +1289,15 @@ mod tests {
         for invalid in ["v1.2.3.extra", "v1.2.3-", "v1.2.3-beta.02", "v1.2.3+", "v1.2.3/../other"] {
             assert!(atom_release_tags(REPO, &format!("<entry>{}</entry>", link(invalid))).is_empty());
         }
+    }
+
+    #[test]
+    fn atom_decodes_encoded_build_separators_and_deduplicates_tags() {
+        use super::{REPO, atom_release_tags};
+        let atom = ["v0.1.1%2Bbuild.2", "v0.1.1+build.2", "v0.1.1%2bbuild.10", "v0.1.1%252Bbuild.3", "v0.1.1%2Fother"]
+            .map(|tag| format!("<entry><link href='{REPO}/releases/tag/{tag}'/></entry>"))
+            .join("");
+        assert_eq!(atom_release_tags(REPO, &atom), ["v0.1.1+build.2", "v0.1.1+build.10"]);
     }
 
     #[test]
