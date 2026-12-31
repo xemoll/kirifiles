@@ -4724,5 +4724,8 @@
  "5af3d2e8": "The private report receiver is not available yet. You can save the report locally.",
  "59960020": "File Organizer is currently available on Windows only.",
  "c4ac8b68": "Voorbereiden…",
- "db1cda3d": "Rapport sturen"
+ "db1cda3d": "Rapport sturen",
+ "bcb16195": "Selecteren op patroon…",
+ "28d10d95": "Alleen bestanden in deze lijst. * staat voor willekeurige tekst en ? voor één teken. Scheid patronen met een puntkomma.",
+ "f755033e": "Voer een bestandsnaampatroon in."
 }

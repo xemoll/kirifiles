@@ -4724,5 +4724,8 @@
  "5af3d2e8": "The private report receiver is not available yet. You can save the report locally.",
  "59960020": "File Organizer is currently available on Windows only.",
  "c4ac8b68": "הכנה לשליחה…",
- "db1cda3d": "שליחת דוח"
+ "db1cda3d": "שליחת דוח",
+ "bcb16195": "בחירה לפי תבנית…",
+ "28d10d95": "רק קבצים ברשימה זו. הסימן * מתאים לכל טקסט והסימן ? לתו אחד. יש להפריד בין תבניות באמצעות ;",
+ "f755033e": "יש להזין תבנית לשם קובץ."
 }

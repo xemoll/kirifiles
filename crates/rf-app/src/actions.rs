@@ -21,6 +21,7 @@ gpui::actions!(
         SelectFirst,
         SelectLast,
         SelectAll,
+        SelectByMask,
         ExtendNext,
         ExtendPrev,
         ExtendFirst,
@@ -312,8 +313,7 @@ fn without_customized(bindings: impl IntoIterator<Item = KeyBinding>, custom: &s
     bindings.into_iter().filter(|b| !custom.contains(short_name(b.action().name()))).collect()
 }
 
-/// Only the locations that render the file list may use parent Backspace.
-pub(crate) fn parent_backspace_list(location: &rf_core::Location) -> bool {
+pub(crate) fn is_file_list(location: &rf_core::Location) -> bool {
     matches!(location, rf_core::Location::Path(_) | rf_core::Location::Search { .. } | rf_core::Location::Tag(_) | rf_core::Location::Library { .. } | rf_core::Location::Shell { .. })
 }
 
@@ -323,7 +323,7 @@ pub(crate) fn parent_backspace_target(
     location: &rf_core::Location, recording: bool, filter_empty_if_focused: Option<bool>,
     list_focused: bool, renaming: bool, query_empty: bool,
 ) -> bool {
-    if recording || !parent_backspace_list(location) || renaming {
+    if recording || !is_file_list(location) || renaming {
         return false;
     }
     filter_empty_if_focused.unwrap_or(list_focused && query_empty)
@@ -455,6 +455,7 @@ fn bind(cx: &mut App) {
         KeyBinding::new("shift-pagedown", ExtendPageDown, f),
         KeyBinding::new("shift-pageup", ExtendPageUp, f),
         KeyBinding::new("ctrl-a", SelectAll, f),
+        KeyBinding::new("ctrl-m", SelectByMask, f),
         KeyBinding::new("shift-down", ExtendNext, f),
         KeyBinding::new("shift-up", ExtendPrev, f),
         KeyBinding::new("pagedown", PageDown, f),

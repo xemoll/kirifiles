@@ -4724,5 +4724,8 @@
  "5af3d2e8": "The private report receiver is not available yet. You can save the report locally.",
  "59960020": "File Organizer is currently available on Windows only.",
  "c4ac8b68": "Προετοιμασία…",
- "db1cda3d": "Αποστολή"
+ "db1cda3d": "Αποστολή",
+ "bcb16195": "Επιλογή με μάσκα…",
+ "28d10d95": "Μόνο αρχεία αυτής της λίστας. Το * αντιστοιχεί σε οποιοδήποτε κείμενο και το ? σε έναν χαρακτήρα. Διαχωρίστε τις μάσκες με το σύμβολο ;",
+ "f755033e": "Εισαγάγετε μια μάσκα αρχείων."
 }

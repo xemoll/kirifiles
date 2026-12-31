@@ -19,17 +19,30 @@ struct Cmd {
     source: &'static str,
     keys: &'static str,
     icon: L,
+    name: &'static str,
     action: fn() -> Box<dyn Action>,
 }
 
+impl Cmd {
+    fn shortcut(&self, bindings: &crate::settings::keybindings::Keybindings) -> SharedString {
+        match bindings.keys_of(self.name) {
+            Some(keys) => crate::keymap_editor::pretty(keys).into(),
+            None => self.keys.into(),
+        }
+    }
+}
+
 macro_rules! cmd {
-    ($label:expr, $keys:expr, $icon:expr, $act:expr) => {
-        Cmd { label: crate::i18n::t($label), source: $label, keys: $keys, icon: $icon, action: || Box::new($act) }
+    ($label:expr, $keys:expr, $icon:expr, $act:ident) => {
+        Cmd { label: crate::i18n::t($label), source: $label, keys: $keys, icon: $icon, name: stringify!($act), action: || Box::new($act) }
     };
 }
 
 /// The commands the palette offers: the two terminal ones only where a terminal can start (`ctx_menu::can_open_terminal`).
-fn offered(mut cmds: Vec<Cmd>, terminal: bool) -> Vec<Cmd> {
+fn offered(mut cmds: Vec<Cmd>, terminal: bool, mask: bool) -> Vec<Cmd> {
+    if !mask {
+        cmds.retain(|c| c.name != "SelectByMask");
+    }
     if !terminal {
         let ours = [crate::i18n::t("Terminalde aç"), crate::i18n::t("Terminalde yönetici olarak aç")];
         cmds.retain(|c| !ours.contains(&c.label));
@@ -133,6 +146,7 @@ fn commands() -> Vec<Cmd> {
         cmd!("Yeni pencerede aç", "Ctrl+Alt+Enter", L::AppWindow, OpenInNewWindow),
         cmd!("Yeni sekmede aç", "Shift+Enter", L::SquarePlus, OpenSelectedInNewTab),
         cmd!("Tümünü seç", "Ctrl+A", L::SquareCheck, SelectAll),
+        cmd!("Maskeye göre seç…", "Ctrl+M", L::ListFilter, SelectByMask),
         cmd!("Seçimi tersine çevir", "", L::ArrowLeftRight, InvertSelection),
         cmd!("Tüm grupları daralt / genişlet", "Ctrl+Shift+G", L::ChevronsDownUp, ToggleAllGroups),
         cmd!("Öğeyi seç/bırak", "Ctrl+Space", L::SquareCheck, ToggleSelection),
@@ -170,21 +184,16 @@ fn shortcut_commands() -> impl Iterator<Item = Cmd> {
 
 /// Every command for the shortcut editor: (label, default keys, action short name).
 pub fn shortcut_entries() -> Vec<(&'static str, &'static str, String)> {
-    shortcut_commands()
-        .map(|c| {
-            let name = (c.action)().name().rsplit("::").next().unwrap_or_default().to_string();
-            (c.label, c.keys, name)
-        })
-        .collect()
+    shortcut_commands().map(|c| (c.label, c.keys, c.name.to_string())).collect()
 }
 
 /// A command's English name, by its action's short name. (not `i18n::english_of` its label: in German "Aktualisieren" is both Refresh
 /// and Update, and that one gives either)
 pub fn english_name(action: &str) -> &'static str {
-    static NAMES: std::sync::LazyLock<std::collections::HashMap<String, &'static str>> = std::sync::LazyLock::new(|| {
+    static NAMES: std::sync::LazyLock<std::collections::HashMap<&'static str, &'static str>> = std::sync::LazyLock::new(|| {
         let english: std::collections::HashMap<_, _> = rf_i18n::i18n_en::EN.iter().copied().collect();
         shortcut_commands()
-            .map(|c| ((c.action)().name().rsplit("::").next().unwrap_or_default().to_string(), english.get(c.source).copied().unwrap_or("")))
+            .map(|c| (c.name, english.get(c.source).copied().unwrap_or("")))
             .collect()
     });
     NAMES.get(action).copied().unwrap_or("")
@@ -357,7 +366,7 @@ fn filter(mode: PaletteMode, cmds: &[Cmd], folders: &[crate::folder_history::Vis
 
 impl CommandPalette {
     /// `folders`: the remembered folders, most recent first (`folder_history::snapshot`); unused when the mode lists none.
-    pub fn new(mode: PaletteMode, folders: Vec<crate::folder_history::Visit>, tabs: Vec<TabEntry>, terminal: bool, window: &mut Window, cx: &mut Context<Self>) -> Self {
+    pub fn new(mode: PaletteMode, folders: Vec<crate::folder_history::Visit>, tabs: Vec<TabEntry>, terminal: bool, mask: bool, window: &mut Window, cx: &mut Context<Self>) -> Self {
         let hint = match mode {
             PaletteMode::Commands { .. } => crate::t!("Komut ara veya yol yaz…"),
             PaletteMode::Folders => crate::t!("Geçmiş klasörlerde ara…"),
@@ -370,7 +379,7 @@ impl CommandPalette {
             _ => {}
         });
         input.update(cx, |s, cx| s.focus(window, cx));
-        let cmds = if matches!(mode, PaletteMode::Folders | PaletteMode::Tabs) { Vec::new() } else { offered(commands(), terminal) };
+        let cmds = if matches!(mode, PaletteMode::Folders | PaletteMode::Tabs) { Vec::new() } else { offered(commands(), terminal, mask) };
         let mut this = Self { input, mode, cmds, folders, tabs, filtered: Vec::new(), path: None, selected: 0, scroll: ScrollHandle::new(), _sub: sub };
         this.refilter(cx);
         this
@@ -474,7 +483,7 @@ impl Render for CommandPalette {
             let (icon, label, keys): (L, String, SharedString) = match r {
                 Row::Cmd(ci) => {
                     let c = &self.cmds[ci];
-                    (c.icon, c.label.to_string(), c.keys.into())
+                    (c.icon, c.label.to_string(), c.shortcut(&cx.global::<crate::settings::Settings>().keybindings))
                 }
                 Row::Folder(path) => (
                     L::Folder,
@@ -571,6 +580,24 @@ mod tests {
     use super::{PALETTE_MAX_W, PALETTE_MIN_W, PaletteMode, Row, as_path, commands, filter, offered, palette_width, score, tab_score};
 
     #[test]
+    fn palette_shows_the_active_shortcut_for_each_action() {
+        let cmds = commands();
+        for cmd in super::shortcut_commands() {
+            assert_eq!((cmd.action)().name().rsplit("::").next(), Some(cmd.name));
+        }
+        let mask = cmds.iter().find(|c| c.name == "SelectByMask").unwrap();
+        let bare = cmds.iter().find(|c| c.keys.is_empty()).unwrap();
+        let mut bindings = crate::settings::keybindings::Keybindings::default();
+        assert_eq!(mask.shortcut(&bindings).as_ref(), "Ctrl+M");
+        bindings.record("ctrl-alt-m", "kirifiles::SelectByMask");
+        bindings.record("f8", bare.name);
+        assert_eq!(mask.shortcut(&bindings).as_ref(), "Ctrl+Alt+M");
+        assert_eq!(bare.shortcut(&bindings).as_ref(), "F8");
+        bindings.record(&crate::keymap_editor::cleared_key(mask.name), mask.name);
+        assert_eq!(mask.shortcut(&bindings).as_ref(), "—");
+    }
+
+    #[test]
     fn palette_width_fits_narrow_windows_and_caps_at_default() {
         assert_eq!(palette_width(1200.), PALETTE_MAX_W);
         assert_eq!(palette_width(400.), 368.);
@@ -617,12 +644,19 @@ mod tests {
     fn the_terminal_commands_are_offered_only_where_a_terminal_can_start() {
         let all = commands().len();
         // (on Linux the administrator one is never offered: there is no such terminal)
-        assert_eq!(offered(commands(), true).len(), all - usize::from(cfg!(target_os = "linux")));
-        let without = offered(commands(), false);
+        assert_eq!(offered(commands(), true, true).len(), all - usize::from(cfg!(target_os = "linux")));
+        let without = offered(commands(), false, true);
         assert_eq!(without.len(), all - 2);
         for key in ["Terminalde aç", "Terminalde yönetici olarak aç"] {
             assert!(without.iter().all(|c| c.label != crate::i18n::t(key)));
         }
+    }
+
+    #[test]
+    fn mask_selection_needs_a_file_list_and_has_an_editable_shortcut() {
+        assert!(offered(commands(), false, false).iter().all(|c| c.source != "Maskeye göre seç…"));
+        assert!(offered(commands(), false, true).iter().any(|c| c.source == "Maskeye göre seç…"));
+        assert!(super::shortcut_entries().iter().any(|(_, keys, action)| *keys == "Ctrl+M" && action == "SelectByMask"));
     }
 
     #[test]

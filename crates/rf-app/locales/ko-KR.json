@@ -4724,5 +4724,8 @@
  "5af3d2e8": "The private report receiver is not available yet. You can save the report locally.",
  "59960020": "File Organizer is currently available on Windows only.",
  "c4ac8b68": "전송 준비…",
- "db1cda3d": "보고서 보내기"
+ "db1cda3d": "보고서 보내기",
+ "bcb16195": "패턴으로 선택…",
+ "28d10d95": "이 목록의 파일만 선택합니다. *는 임의의 문자열에, ?는 한 글자에 해당합니다. 여러 패턴은 세미콜론(;)으로 구분하세요.",
+ "f755033e": "파일 이름 패턴을 입력하세요."
 }

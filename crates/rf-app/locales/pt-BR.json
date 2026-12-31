@@ -4724,5 +4724,8 @@
  "5af3d2e8": "The private report receiver is not available yet. You can save the report locally.",
  "59960020": "File Organizer is currently available on Windows only.",
  "c4ac8b68": "Preparar envio…",
- "db1cda3d": "Enviar relatório"
+ "db1cda3d": "Enviar relatório",
+ "bcb16195": "Selecionar por máscara…",
+ "28d10d95": "Apenas arquivos desta lista. * representa qualquer texto e ? um único caractere. Separe as máscaras com ponto e vírgula.",
+ "f755033e": "Digite uma máscara de arquivo."
 }

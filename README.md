@@ -6,6 +6,16 @@
 
 ![В папке «Киото» выделена фотография Фудзи. Справа видны снимок, размер и разрешение](docs/screenshots/preview-linux.png)
 
+## Выделить файлы по маске
+
+Нужно собрать фотографии из смешанной папки? Нажмите `Ctrl+M`, введите `*.jpg;*.png` и нажмите Enter. Выделятся файлы обоих типов, включая `.JPG`. Остальной список останется на виду.
+
+![В диалоге введены маски *.jpg и *.png. Можно заменить выделение, добавить к нему файлы или убрать их из выборки](docs/screenshots/select-mask-linux.png)
+
+Чтобы добавить `*.webp`, снова откройте диалог и выберите **Добавить**. Для исключения черновиков выберите **Убрать** и введите `Черновик-*.png`. Знак `?` заменяет один символ, например `Кадр-??.jpg`.
+
+В выборку попадают только видимые файлы текущей панели. При отмене, пустой маске или отсутствии совпадений прежнее выделение сохраняется. Команда есть в палитре и меню «…», её можно вынести на панель инструментов.
+
 ## Какие файлы стоит скопировать?
 
 Слева — папка «Отбор», справа — «В печать». Нужно передать новые материалы и при этом сохранить правки, которые уже внесли в типографии.
@@ -32,12 +42,12 @@
 
 | Система | Со встроенным обновлением | Обновление вручную |
 | --- | --- | --- |
-| Linux | [AppImage](https://github.com/xemoll/kirifiles/releases/latest/download/kirifiles.AppImage) | [DEB](https://github.com/xemoll/kirifiles/releases/download/v0.1.1/kirifiles_0.1.1_amd64.deb) · [tar.gz](https://github.com/xemoll/kirifiles/releases/latest/download/KiriFiles-linux-x86_64.tar.gz) |
+| Linux | [AppImage](https://github.com/xemoll/kirifiles/releases/latest/download/kirifiles.AppImage) | [DEB](https://github.com/xemoll/kirifiles/releases/download/v0.1.2/kirifiles_0.1.2_amd64.deb) · [tar.gz](https://github.com/xemoll/kirifiles/releases/latest/download/KiriFiles-linux-x86_64.tar.gz) |
 | Windows | [Установщик](https://github.com/xemoll/kirifiles/releases/latest/download/kirifiles-win-Setup.exe) · [Portable ZIP](https://github.com/xemoll/kirifiles/releases/latest/download/kirifiles-win-Portable.zip) | — |
 
 Для AppImage выполните `chmod +x kirifiles.AppImage` и запустите файл. Для Portable ZIP распакуйте весь архив и откройте `Kiri Files.exe` в корне папки. Сборки Windows пока без подписи издателя, поэтому SmartScreen может показать предупреждение.
 
-Kiri Files загружает обновления в фоне и предлагает перезапустить приложение. Автоматическую загрузку можно отключить. [Как устроены обновления](docs/updates.md) · [Установка и удаление](docs/installation.md) · [Что изменилось в 0.1.1](https://github.com/xemoll/kirifiles/releases/tag/v0.1.1)
+Kiri Files загружает обновления в фоне и предлагает перезапустить приложение. Автоматическую загрузку можно отключить. [Как устроены обновления](docs/updates.md) · [Установка и удаление](docs/installation.md) · [Что изменилось в 0.1.2](https://github.com/xemoll/kirifiles/releases/tag/v0.1.2)
 
 ## Настройки и диагностика
 

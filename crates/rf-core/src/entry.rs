@@ -175,11 +175,7 @@ impl Filter {
     /// cache nor compares the query text for every name.
     pub fn prepare(&self) -> PreparedFilter<'_> {
         let query = (!self.query.is_empty()).then(|| Query::new(&self.query));
-        let patterns = if self.patterns.is_empty() {
-            Vec::new()
-        } else {
-            self.patterns.split(';').map(|p| fold_case(p.trim())).filter(|p| !p.is_empty()).collect()
-        };
+        let patterns = folded_patterns(&self.patterns);
         PreparedFilter { filter: self, query, patterns }
     }
 
@@ -305,7 +301,7 @@ impl Query {
         let has_regex = text.split(';').any(|p| p.trim_start().get(..3).is_some_and(|q| q.eq_ignore_ascii_case("re:")));
         let cond = |p: &str| match regex_query(p) {
             Some(re) => Cond::Regex(re),
-            None if p.contains(['*', '?']) => Cond::Patterns(p.split(';').map(|p| fold_case(p.trim())).filter(|p| !p.is_empty()).collect()),
+            None if p.contains(['*', '?']) => Cond::Patterns(folded_patterns(p)),
             // (folded once here, not once per name)
             None => Cond::Text(fold_case(p)),
         };
@@ -347,10 +343,21 @@ fn with_query<R>(query: &str, f: impl FnOnce(&Query) -> R) -> R {
     })
 }
 
+fn folded_patterns(spec: &str) -> Vec<String> {
+    spec.split(';').map(str::trim).filter(|p| !p.is_empty()).map(fold_case).filter(|p| !p.is_empty()).collect()
+}
+
+pub fn file_mask(spec: &str) -> Option<impl Fn(&Entry) -> bool> {
+    let patterns = folded_patterns(spec);
+    (!patterns.is_empty()).then_some(move |entry: &Entry| !entry.is_dir() && matches_folded(&patterns, &entry.name))
+}
+
 /// The patterns of a list the user wrote ("ZZZZZ*; *.tmp"), folded for [`Filter::hide_names`]. One that says nothing about the name
 /// (`*`, `*.*`) is left out: it would empty every folder.
 pub fn name_patterns(spec: &str) -> Vec<String> {
-    spec.split(';').map(|p| fold_case(p.trim())).filter(|p| p.chars().any(|c| !matches!(c, '*' | '?' | '.'))).collect()
+    let mut patterns = folded_patterns(spec);
+    patterns.retain(|p| p.chars().any(|c| !matches!(c, '*' | '?' | '.')));
+    patterns
 }
 
 /// [`matches_patterns`] with the patterns folded beforehand.
@@ -369,13 +376,13 @@ fn matches_folded(patterns: &[String], name: &str) -> bool {
 fn glob_ascii(p: &[u8], s: &[u8]) -> bool {
     let (mut pi, mut si, mut star, mut mark) = (0, 0, None, 0);
     while si < s.len() {
-        if pi < p.len() && (p[pi] == b'?' || p[pi] == s[si].to_ascii_lowercase()) {
-            pi += 1;
-            si += 1;
-        } else if pi < p.len() && p[pi] == b'*' {
+        if pi < p.len() && p[pi] == b'*' {
             star = Some(pi);
             mark = si;
             pi += 1;
+        } else if pi < p.len() && (p[pi] == b'?' || p[pi] == s[si].to_ascii_lowercase()) {
+            pi += 1;
+            si += 1;
         } else if let Some(st) = star {
             pi = st + 1;
             mark += 1;
@@ -393,21 +400,20 @@ fn glob_ascii(p: &[u8], s: &[u8]) -> bool {
 /// Does `name` match one of the patterns of `spec` ("*.txt;*.md", "*.*", "rapor-??.pdf")?
 /// Case-insensitive, like Windows.
 pub fn matches_patterns(spec: &str, name: &str) -> bool {
-    let name: Vec<char> = fold_case(name).chars().collect();
-    spec.split(';').map(|p| fold_case(p.trim())).filter(|p| !p.is_empty()).any(|p| p == "*" || p == "*.*" || glob(&p.chars().collect::<Vec<_>>(), &name))
+    matches_folded(&folded_patterns(spec), name)
 }
 
 /// '*' any run, '?' one character.
 fn glob(p: &[char], s: &[char]) -> bool {
     let (mut pi, mut si, mut star, mut mark) = (0, 0, None, 0);
     while si < s.len() {
-        if pi < p.len() && (p[pi] == '?' || p[pi] == s[si]) {
-            pi += 1;
-            si += 1;
-        } else if pi < p.len() && p[pi] == '*' {
+        if pi < p.len() && p[pi] == '*' {
             star = Some(pi);
             mark = si;
             pi += 1;
+        } else if pi < p.len() && (p[pi] == '?' || p[pi] == s[si]) {
+            pi += 1;
+            si += 1;
         } else if let Some(st) = star {
             pi = st + 1;
             mark += 1;
@@ -729,6 +735,33 @@ mod tests {
         assert!(!f.accepts(&other));
         let folders = Filter { folders_only: true, ..Default::default() };
         assert!(!folders.accepts(&link));
+    }
+
+    #[test]
+    fn a_star_in_a_linux_filename_does_not_consume_the_wildcard() {
+        for name in ["*draft.txt", "*京都.txt"] {
+            assert!(matches_patterns("*.txt", name), "{name}");
+            assert!(matches_folded(&["*.txt".into()], name), "{name}");
+            assert!(!matches_patterns("*.jpg", name), "{name}");
+        }
+    }
+
+    #[test]
+    fn file_masks_match_whole_names_and_never_include_folders_or_unrelated_shortcuts() {
+        let file = |name| Entry::new(name, EntryKind::File, 0, 0, 0, 0);
+        let matches = file_mask(" *.JpG ; ; отчёт-?.pdf;??.txt ").unwrap();
+        for name in ["Фото.jpg", "ОТЧЁТ-二.PDF", "京都.txt", "🌙a.txt"] {
+            assert!(matches(&file(name)), "{name}");
+        }
+        for name in ["image.jpg.lnk", "notjpg", "отчёт-12.pdf", "京.txt"] {
+            assert!(!matches(&file(name)), "{name}");
+        }
+        for spec in ["*", "*.*"] {
+            let all = file_mask(spec).unwrap();
+            assert!(all(&file("README")));
+            assert!(!all(&Entry::new("folder.jpg", EntryKind::Dir, 0, 0, 0, 0)));
+        }
+        assert!(file_mask("  ; ; ").is_none());
     }
 
     #[test]

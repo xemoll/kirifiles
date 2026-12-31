@@ -4724,5 +4724,8 @@
  "5af3d2e8": "The private report receiver is not available yet. You can save the report locally.",
  "59960020": "File Organizer is currently available on Windows only.",
  "c4ac8b68": "تجهيز للإرسال…",
- "db1cda3d": "إرسال التقرير"
+ "db1cda3d": "إرسال التقرير",
+ "bcb16195": "تحديد حسب النمط…",
+ "28d10d95": "ملفات هذه القائمة فقط. يطابق * أي نص ويطابق ? حرفًا واحدًا. افصل الأنماط بعلامة ;",
+ "f755033e": "أدخل نمط اسم الملف."
 }

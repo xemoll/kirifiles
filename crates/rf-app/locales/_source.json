@@ -28676,5 +28676,23 @@
   "key": "Raporu gönder",
   "tr": "Raporu gönder",
   "en": "Send report"
+ },
+ {
+  "id": "bcb16195",
+  "key": "Maskeye göre seç…",
+  "tr": "Maskeye göre seç…",
+  "en": "Select by mask…"
+ },
+ {
+  "id": "28d10d95",
+  "key": "Yalnızca listedeki dosyalar. * herhangi bir metin, ? tek karakter. Maskeleri ; ile ayırın.",
+  "tr": "Yalnızca listedeki dosyalar. * herhangi bir metin, ? tek karakter. Maskeleri ; ile ayırın.",
+  "en": "Only files in this list. * matches any text, ? matches one character. Separate masks with ;"
+ },
+ {
+  "id": "f755033e",
+  "key": "Bir dosya maskesi girin.",
+  "tr": "Bir dosya maskesi girin.",
+  "en": "Enter a file mask."
  }
 ]

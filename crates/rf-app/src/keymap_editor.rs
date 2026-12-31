@@ -268,6 +268,7 @@ const MENU_KEYS: &[(&str, &str)] = &[
     ("Ctrl+Y", "Redo"),
     ("Ctrl+H", "ToggleHidden"),
     ("Ctrl+A", "SelectAll"),
+    ("Ctrl+M", "SelectByMask"),
     ("Ctrl+,", "GoSettings"),
     ("Ctrl+Shift+1", "ViewDetails"),
     ("Ctrl+Shift+2", "ViewGrid"),

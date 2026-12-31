@@ -4724,5 +4724,8 @@
  "5af3d2e8": "The private report receiver is not available yet. You can save the report locally.",
  "59960020": "File Organizer is currently available on Windows only.",
  "c4ac8b68": "Përgatit…",
- "db1cda3d": "Dërgo raportin"
+ "db1cda3d": "Dërgo raportin",
+ "bcb16195": "Përzgjidh sipas maskës…",
+ "28d10d95": "Vetëm skedarët në këtë listë. * zëvendëson çfarëdo teksti dhe ? një karakter të vetëm. Ndajini maskat me pikëpresje.",
+ "f755033e": "Vendosni një maskë skedari."
 }

@@ -4724,5 +4724,8 @@
  "5af3d2e8": "The private report receiver is not available yet. You can save the report locally.",
  "59960020": "File Organizer is currently available on Windows only.",
  "c4ac8b68": "Prepara l’enviament…",
- "db1cda3d": "Envia l’informe"
+ "db1cda3d": "Envia l’informe",
+ "bcb16195": "Selecciona per patró…",
+ "28d10d95": "Només fitxers d’aquesta llista. * representa qualsevol text i ? un sol caràcter. Separeu els patrons amb punt i coma.",
+ "f755033e": "Introduïu un patró de nom de fitxer."
 }

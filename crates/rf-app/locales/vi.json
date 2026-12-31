@@ -4724,5 +4724,8 @@
  "5af3d2e8": "The private report receiver is not available yet. You can save the report locally.",
  "59960020": "File Organizer is currently available on Windows only.",
  "c4ac8b68": "Chuẩn bị…",
- "db1cda3d": "Gửi báo cáo"
+ "db1cda3d": "Gửi báo cáo",
+ "bcb16195": "Chọn theo mẫu…",
+ "28d10d95": "Chỉ các tệp trong danh sách này. * thay cho văn bản bất kỳ, ? thay cho một ký tự. Phân cách các mẫu bằng dấu chấm phẩy.",
+ "f755033e": "Nhập mẫu tên tệp."
 }

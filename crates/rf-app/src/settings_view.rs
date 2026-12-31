@@ -1981,6 +1981,7 @@ fn toolbar_icon_of(key: &str) -> L {
         "undo" => L::Undo2,
         "redo" => L::Redo2,
         "selectall" => L::SquareCheck,
+        "selectmask" => L::ListFilter,
         "selectnone" => L::Square,
         "invertsel" => L::ArrowLeftRight,
         "selectsame" => L::Files,
@@ -4218,10 +4219,11 @@ fn hidden_drives_card(p: &Palette, s: &Settings) -> AnyElement {
 /// The More menu's commands, each a button that leaves it out of the menu or brings it back (issue 406: a command switched off on the
 /// bar falls into More, as it always did; this is for the ones not wanted anywhere). Exit has its own switch above.
 fn more_hidden_row(p: &Palette, bar_hidden: &[String]) -> AnyElement {
-    const MORE: [(&str, &str); 8] = [
+    const MORE: &[(&str, &str)] = &[
         ("undo", "Geri al"),
         ("redo", "Yinele"),
         ("selectall", "Tümünü seç"),
+        ("selectmask", "Maskeye göre seç…"),
         ("selectnone", "Hiçbirini seçme"),
         ("invertsel", "Seçimi tersine çevir"),
         ("selectsame", "Aynı türdekileri seç"),
@@ -4229,7 +4231,7 @@ fn more_hidden_row(p: &Palette, bar_hidden: &[String]) -> AnyElement {
         ("settings", "Ayarlar"),
     ];
     let mut row = h_flex().flex_wrap().gap_2().items_center().justify_end();
-    for (i, (key, label)) in MORE.into_iter().enumerate() {
+    for (i, &(key, label)) in MORE.iter().enumerate() {
         // the chips are drawn by hand, so the card builders never note them: note each command for the search (issue 3448)
         note_setting(crate::i18n::t(label), None);
         let name = format!("{}{key}", crate::ctx_menu::MORE_HIDE_PREFIX);
@@ -6309,7 +6311,7 @@ fn appearance(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
         move || {
             use crate::toolbar_layout::{Look, SEP};
             // (key, id, label, off unless asked for)
-            const BUTTONS: [(&str, &str, &str, bool); 41] = [
+            const BUTTONS: &[(&str, &str, &str, bool)] = &[
                 ("new", "tb-new", "Yeni", false),
                 ("newfolder", "tb-newfolder", "Yeni klasör", true),
                 ("cut", "tb-cut", "Kes", false),
@@ -6333,6 +6335,7 @@ fn appearance(p: &Palette, s: &Settings, cx: &mut App) -> Vec<AnyElement> {
                 ("undo", "tb-undo", "Geri al", true),
                 ("redo", "tb-redo", "Yinele", true),
                 ("selectall", "tb-selectall", "Tümünü seç", true),
+                ("selectmask", "tb-selectmask", "Maskeye göre seç…", true),
                 ("selectnone", "tb-selectnone", "Hiçbirini seçme", true),
                 ("invertsel", "tb-invertsel", "Seçimi tersine çevir", true),
                 ("selectsame", "tb-selectsame", "Aynı türdekileri seç", true),
@@ -8176,7 +8179,7 @@ fn shortcut_group(action: &str) -> Option<usize> {
         a if a.starts_with("Sort") => 3,
         "ToggleDualPane" | "SwitchPane" | "ComparePanes" | "CompareContents" | "CompareSubfolders" | "SelectCompareDifferences"
         | "SplitPaneSideBySide" | "SplitPaneStacked" | "CloseActivePane" | "ShowInOtherPane" | "OpenSelectedInOtherPane" | "CopyToOtherPane" | "MoveToOtherPane" => 4,
-        "SelectAll" | "InvertSelection" | "ToggleSelection" => 5,
+        "SelectAll" | "SelectByMask" | "InvertSelection" | "ToggleSelection" => 5,
         "NewFolder" | "NewTextFile" | "DownloadFromLink" | "CopyItems" | "CutItems" | "PasteItems" | "PasteIntoSelected" | "PasteShortcut"
         | "DeleteItems" | "DeletePermanently" | "RenameItem" | "DuplicateItems" | "Undo" | "CopyPath" | "CopyName" | "CopyNameWithoutExtension"
         | "OpenWith" | "Properties" | "AddToShelf" | "RotateRight" | "RotateLeft" | "Redo" | "CopyPathQuoted" | "OpenInKiriLook" => 6,

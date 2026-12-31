@@ -4724,5 +4724,8 @@
  "5af3d2e8": "The private report receiver is not available yet. You can save the report locally.",
  "59960020": "File Organizer is currently available on Windows only.",
  "c4ac8b68": "Prepare to send…",
- "db1cda3d": "Send report"
+ "db1cda3d": "Send report",
+ "bcb16195": "Select by mask…",
+ "28d10d95": "Only files in this list. * matches any text, ? matches one character. Separate masks with ;",
+ "f755033e": "Enter a file mask."
 }

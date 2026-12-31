@@ -1093,7 +1093,7 @@ impl FolderView {
             }
         }
         if mp.select {
-            v.push(Item::sub(t!("Seç"), icon(L::SquareCheck), select_items(me, true, self.is_compared(), cx)));
+            v.push(Item::sub(t!("Seç"), icon(L::SquareCheck), select_items(me, true, self.is_compared(), self.can_select_by_mask(), cx)));
         }
         if full && mp.shelf && !in_archive {
             let shelf_items = items.to_vec();
@@ -1239,7 +1239,7 @@ impl FolderView {
             v.push(Item::action(t!("Yenile"), icon(L::RotateCw), act(me, |v, _, cx| v.refresh(cx))).hint(crate::keymap_editor::menu_keys("Ctrl+R", cx)));
         }
         if cx.global::<crate::settings::Settings>().menu.select {
-            v.push(Item::sub(t!("Seç"), icon(L::SquareCheck), select_items(me, !self.selected.is_empty(), self.is_compared(), cx)));
+            v.push(Item::sub(t!("Seç"), icon(L::SquareCheck), select_items(me, !self.selected.is_empty(), self.is_compared(), self.can_select_by_mask(), cx)));
         }
         v.push(Item::Separator);
         // what Ctrl+Z and Ctrl+Y would do, when there is something (issue 55: Explorer's "Undo Delete")
@@ -1674,6 +1674,7 @@ impl FolderView {
                         act(&me, |v, _, cx| v.select_all_items(cx)),
                     )
                     .hint(crate::keymap_editor::menu_keys("Ctrl+A", cx))),
+                    ("selectmask", select_by_mask_item(&me, cx).enabled(self.can_select_by_mask())),
                     ("selectnone", Item::action(
                         t!("Hiçbirini seçme"),
                         icon(L::Square),
@@ -1851,11 +1852,17 @@ fn move_targets<'a>(shown: impl Iterator<Item = &'a str>, selected: &[PathBuf]) 
     names.into_iter().take(MOVE_TO_MAX).map(|(_, n)| n.to_string()).collect()
 }
 
+fn select_by_mask_item(me: &Me, cx: &App) -> Item {
+    Item::action(t!("Maskeye göre seç…"), icon(L::ListFilter), act(me, |v, w, cx| v.select_by_mask(w, cx)))
+        .hint(crate::keymap_editor::menu_keys("Ctrl+M", cx))
+}
+
 /// "Seç": select all, select none, invert (the same commands as the toolbar's "..." menu); `has_selection` enables "Hiçbirini seçme".
 /// In a compared pane (`compared`, Shift+F2) also "Farklı olanları seç".
-fn select_items(me: &Me, has_selection: bool, compared: bool, cx: &App) -> Vec<Item> {
+fn select_items(me: &Me, has_selection: bool, compared: bool, mask: bool, cx: &App) -> Vec<Item> {
     let mut v = vec![
         Item::action(t!("Tümünü seç"), icon(L::SquareCheck), act(me, |v, _, cx| v.select_all_items(cx))).hint(crate::keymap_editor::menu_keys("Ctrl+A", cx)),
+        select_by_mask_item(me, cx).enabled(mask),
         Item::action(t!("Hiçbirini seçme"), icon(L::Square), act(me, |v, _, cx| v.select_no_items(cx))).enabled(has_selection),
         Item::action(t!("Seçimi tersine çevir"), icon(L::ArrowLeftRight), act(me, |v, _, cx| v.invert_selected_items(cx))),
         // (discussion 906)
@@ -3772,7 +3779,7 @@ impl FolderView {
                 menu.items.push(Item::action(t!("Yenile"), icon(L::RotateCw), act(&me, |v, _, cx| v.refresh(cx))).hint(crate::keymap_editor::menu_keys("Ctrl+R", cx)));
             }
             if mp.select {
-                menu.items.push(Item::sub(t!("Seç"), icon(L::SquareCheck), select_items(&me, !self.selected.is_empty(), self.is_compared(), cx)));
+                menu.items.push(Item::sub(t!("Seç"), icon(L::SquareCheck), select_items(&me, !self.selected.is_empty(), self.is_compared(), self.can_select_by_mask(), cx)));
             }
             if mp.show_hidden {
                 menu.items.push(
@@ -3874,7 +3881,7 @@ mod new_menu_tests {
 }
 
 /// The More menu's commands, by the keys the toolbar knows them by (`MORE_EXIT` is the menu's own Exit).
-pub const MORE_KEYS: [&str; 9] = ["undo", "redo", "selectall", "selectnone", "invertsel", "selectsame", "props", "settings", MORE_EXIT];
+pub const MORE_KEYS: [&str; 10] = ["undo", "redo", "selectall", "selectmask", "selectnone", "invertsel", "selectsame", "props", "settings", MORE_EXIT];
 /// The key of the More menu's Exit: listed in `toolbar_hidden` when it is turned off (issue 443).
 pub const MORE_EXIT: &str = "more-exit";
 /// A command left out of the More menu by the user is listed in `toolbar_hidden` under this prefix ("more:undo"); Exit keeps its own
@@ -3933,7 +3940,7 @@ mod more_tests {
         assert!(!super::more_all_disabled(&s, false, false, false), "Settings and the rest are always there");
         // everything but Undo, Redo and Select none elsewhere
         // (Properties stands on the bar by default; Exit is turned off; the others are put on the bar)
-        for k in ["selectall", "invertsel", "settings"] {
+        for k in ["selectall", "selectmask", "invertsel", "settings"] {
             s.toolbar_extra.push(k.into());
         }
         s.toolbar_hidden.push(MORE_EXIT.into());
@@ -3949,7 +3956,7 @@ mod more_tests {
         assert!(!more_left_out(&s, MORE_EXIT), "Exit is there unless turned off");
         s.toolbar_hidden.push(MORE_EXIT.into());
         assert!(more_left_out(&s, MORE_EXIT));
-        for k in ["undo", "redo", "selectall", "selectnone", "invertsel", "selectsame", "settings"] {
+        for k in ["undo", "redo", "selectall", "selectmask", "selectnone", "invertsel", "selectsame", "settings"] {
             s.toolbar_extra.push(k.into());
         }
         s.toolbar_hidden.retain(|h| h != "props");

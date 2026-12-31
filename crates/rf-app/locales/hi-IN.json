@@ -4724,5 +4724,8 @@
  "5af3d2e8": "The private report receiver is not available yet. You can save the report locally.",
  "59960020": "File Organizer is currently available on Windows only.",
  "c4ac8b68": "तैयार करें…",
- "db1cda3d": "रिपोर्ट भेजें"
+ "db1cda3d": "रिपोर्ट भेजें",
+ "bcb16195": "पैटर्न से चुनें…",
+ "28d10d95": "सिर्फ़ इस सूची की फ़ाइलें। * किसी भी टेक्स्ट के लिए और ? एक अक्षर के लिए है। पैटर्न को ; से अलग करें।",
+ "f755033e": "फ़ाइल नाम का पैटर्न डालें।"
 }

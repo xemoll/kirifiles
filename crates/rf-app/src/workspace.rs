@@ -6392,8 +6392,10 @@ impl Workspace {
             Vec::new()
         };
         // (the terminal commands are offered only where a terminal can start)
-        let terminal = self.active_tab().read(cx).location().path().is_some_and(crate::ctx_menu::can_open_terminal);
-        let pal = cx.new(|cx| CommandPalette::new(mode, folders, tabs, terminal, window, cx));
+        let tab = self.active_tab().read(cx);
+        let terminal = tab.location().path().is_some_and(crate::ctx_menu::can_open_terminal);
+        let mask = tab.can_select_by_mask();
+        let pal = cx.new(|cx| CommandPalette::new(mode, folders, tabs, terminal, mask, window, cx));
         self._palette_sub = Some(cx.subscribe_in(&pal, window, |this, _, ev: &PaletteEvent, window, cx| {
             this.palette = None;
             this._palette_sub = None;
@@ -10341,6 +10343,7 @@ impl Workspace {
 
         let tab = bars.read(cx);
         let in_folder = tab.location().path().is_some();
+        let can_select_by_mask = tab.can_select_by_mask();
         // only the count is wanted here: selection_summary walks every selected entry (100,000 after Ctrl+A) on every frame
         let sel = tab.selected.len();
         let has_sel = sel > 0 && tab.location().cloud_address().is_none();
@@ -10663,6 +10666,12 @@ impl Workspace {
                 "selectall" => extra("selectall").then(|| {
                     cmd("cb-selectall", L::SquareCheck, "Tümünü seç", in_folder, look("selectall"), cx, |this, _, cx| {
                         this.active_tab().clone().update(cx, |v, cx| v.select_all_items(cx))
+                    })
+                    .into_any_element()
+                }),
+                "selectmask" => extra("selectmask").then(|| {
+                    cmd("cb-selectmask", L::ListFilter, "Maskeye göre seç…", can_select_by_mask, look("selectmask"), cx, |this, w, cx| {
+                        this.active_tab().clone().update(cx, |v, cx| v.select_by_mask(w, cx))
                     })
                     .into_any_element()
                 }),

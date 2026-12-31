@@ -4724,5 +4724,8 @@
  "5af3d2e8": "The private report receiver is not available yet. You can save the report locally.",
  "59960020": "File Organizer is currently available on Windows only.",
  "c4ac8b68": "เตรียมส่ง…",
- "db1cda3d": "ส่งรายงาน"
+ "db1cda3d": "ส่งรายงาน",
+ "bcb16195": "เลือกตามรูปแบบ…",
+ "28d10d95": "เฉพาะไฟล์ในรายการนี้ * แทนข้อความใดก็ได้ และ ? แทนอักขระหนึ่งตัว คั่นแต่ละรูปแบบด้วย ;",
+ "f755033e": "ป้อนรูปแบบชื่อไฟล์"
 }

@@ -17149,7 +17149,7 @@ impl Render for FolderView {
             .size_full()
             .on_action(cx.listener(|this, _: &BackspaceBack, window, cx| {
                 if this.focus.is_focused(window) && this.renaming.is_none()
-                    && (!cx.global::<crate::settings::Settings>().backspace_to_parent || !parent_backspace_list(this.location()))
+                        && (!cx.global::<crate::settings::Settings>().backspace_to_parent || !is_file_list(this.location()))
                     && crate::keymap_editor::capturing(cx).is_none()
                 {
                     this.back(cx);
@@ -17278,6 +17278,7 @@ impl Render for FolderView {
                 this.focus_walk = false;
                 cx.notify();
             }))
+            .on_action(cx.listener(|this, _: &SelectByMask, window, cx| this.select_by_mask(window, cx)))
             .on_action(cx.listener(|this, _: &ToggleAllGroups, _, cx| this.toggle_all_groups(cx)))
             .on_action(cx.listener(|this, _: &InvertSelection, _, cx| {
                 if matches!(this.location(), Location::RecycleBin) {
@@ -19189,6 +19190,53 @@ impl FolderView {
         cx.notify();
     }
 
+    pub(crate) fn can_select_by_mask(&self) -> bool {
+        !self.picking && self.renaming.is_none() && is_file_list(self.location())
+    }
+
+    pub(crate) fn select_by_mask(&self, window: &mut Window, cx: &mut Context<Self>) {
+        use crate::prompt::{self, Button, Choice, Kind};
+
+        if !self.can_select_by_mask() {
+            return;
+        }
+        let pane = cx.entity().downgrade();
+        let location = self.location().clone();
+        let mode = std::rc::Rc::new(std::cell::Cell::new(0));
+        let mut choices = Vec::new();
+        if !self.selected.is_empty() {
+            choices.push(Choice {
+                label: t!("Seçim").into(),
+                options: vec![t!("Değiştir").into(), t!("Ekle").into(), t!("Kaldır").into()],
+                selected: mode.clone(),
+            });
+        }
+        prompt::show_with(
+            t!("Maskeye göre seç…"),
+            Some(t!("Yalnızca listedeki dosyalar. * herhangi bir metin, ? tek karakter. Maskeleri ; ile ayırın.").to_string()),
+            Some((String::new(), "*.jpg;*.png".into())),
+            choices,
+            vec![
+                Button::new(t!("Uygula"), Kind::Primary, move |input, _, cx| {
+                    let Some(pane) = pane.upgrade() else { return Ok(()) };
+                    pane.update(cx, |view, cx| {
+                        if view.location() != &location || !view.can_select_by_mask() {
+                            return Ok(());
+                        }
+                        apply_mask(&view.entries, &view.visible, &mut view.selected, input.as_deref().unwrap_or_default(), mode.get())?;
+                        view.bump_selection();
+                        view.focus_walk = false;
+                        cx.notify();
+                        Ok(())
+                    })
+                }),
+                Button::cancel(),
+            ],
+            window,
+            cx,
+        );
+    }
+
     /// The shown items that were not selected become the selection.
     pub(crate) fn invert_selected_items(&mut self, cx: &mut Context<Self>) {
         let next: HashSet<u32> = self.visible.iter().copied().filter(|i| !self.selected.contains(i)).collect();
@@ -19208,9 +19256,52 @@ fn same_type_key(name: &str, is_dir: bool) -> Option<String> {
     Some(std::path::Path::new(name).extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_default())
 }
 
+fn apply_mask(entries: &[Entry], visible: &[u32], selected: &mut HashSet<u32>, mask: &str, mode: usize) -> Result<(), String> {
+    let matches = rf_core::entry::file_mask(mask).ok_or_else(|| t!("Bir dosya maskesi girin.").to_string())?;
+    let mut found = visible.iter().copied().filter(|&i| entries.get(i as usize).is_some_and(&matches)).peekable();
+    let none = || t!("Eşleşen öğe yok").to_string();
+    if mode == 2 {
+        let before = selected.len();
+        for index in found {
+            selected.remove(&index);
+        }
+        if selected.len() == before {
+            return Err(none());
+        }
+    } else {
+        found.peek().ok_or_else(none)?;
+        if mode == 0 {
+            selected.clear();
+        }
+        selected.extend(found);
+    }
+    Ok(())
+}
+
 #[cfg(test)]
-mod same_type_tests {
-    use super::same_type_key;
+mod selection_tests {
+    use super::{Entry, HashSet, apply_mask, same_type_key};
+
+    #[test]
+    fn a_mask_only_selects_visible_files_and_an_empty_result_does_not_replace_selection() {
+        use rf_core::entry::EntryKind::{Dir, File};
+        let entries = [("hidden.jpg", File), ("also.jpg", Dir), ("京都.JPG", File), ("notes.txt", File), ("scan.png", File)]
+            .map(|(name, kind)| Entry::new(name, kind, 0, 0, 0, 0));
+        let visible = [4, 1, 3, 2, 99];
+        let mut selected = HashSet::from([1, 3]);
+        apply_mask(&entries, &visible, &mut selected, "*.jpg;*.png", 0).unwrap();
+        assert_eq!(selected, HashSet::from([2, 4]));
+        for (mask, mode) in [("hidden.*", 0), (" ; ", 0), ("*.md", 1), ("*.txt", 2)] {
+            assert!(apply_mask(&entries, &visible, &mut selected, mask, mode).is_err());
+            assert_eq!(selected, HashSet::from([2, 4]));
+        }
+        apply_mask(&entries, &visible, &mut selected, "notes.*", 1).unwrap();
+        assert_eq!(selected, HashSet::from([2, 3, 4]));
+        apply_mask(&entries, &visible, &mut selected, "*.jpg;*.txt", 2).unwrap();
+        assert_eq!(selected, HashSet::from([4]));
+        apply_mask(&entries, &visible, &mut selected, "*", 2).unwrap();
+        assert!(selected.is_empty());
+    }
 
     #[test]
     fn the_same_type_is_the_extension_in_any_case_and_folders_are_one_kind() {

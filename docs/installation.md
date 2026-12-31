@@ -44,7 +44,7 @@ chmod +x kirifiles.AppImage
 В каталоге с пакетом выполните
 
 ```bash
-sudo apt install ./kirifiles_0.1.1_amd64.deb
+sudo apt install ./kirifiles_0.1.2_amd64.deb
 ```
 
 APT установит объявленные системные зависимости. Новые версии DEB устанавливаются тем же способом. Встроенное обновление для этого формата не используется.
