@@ -18,6 +18,8 @@ The Windows installer, launcher and updater, and Linux UpdateNix are official Ve
 The FLAC encoder by Yotaro Kubo is licensed under Apache-2.0. Kiri Files retains its source and license in `vendor/flacenc` and adapts its heapless dependency to 0.9.4. The original crate and changes are identified in `vendor/flacenc/VENDORED.md`.
 
 Binary packages include its license under `licenses/flacenc/LICENSE`.
+## arboard 3.7.0
+The Linux clipboard uses a modified arboard by its upstream contributors, licensed under MIT or Apache-2.0. Its source, both license files and a description of the changes are retained in `vendor/arboard`. Binary packages include its license texts under `licenses/dependencies/arboard-3.7.0`.
 
 ## Bricolage Grotesque and Doto
 

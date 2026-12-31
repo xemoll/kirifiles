@@ -39,6 +39,8 @@ try {
             --signParallel 1 --signTemplate 'pwsh -NoProfile -File vpk-sign.ps1 launcher.exe {{file}}'
     } finally { Pop-Location }
     if ($LASTEXITCODE -ne 0) { throw "Velopack failed with $LASTEXITCODE" }
+    python (Join-Path $Root 'packaging/prepare_release.py') $OutputDirectory win $Version
+    if ($LASTEXITCODE -ne 0) { throw 'Release preparation failed' }
     python (Join-Path $Root 'packaging/verify_release.py') $OutputDirectory win $Version
     if ($LASTEXITCODE -ne 0) { throw 'Release verification failed' }
     $Portable = Join-Path $OutputDirectory 'kirifiles-win-Portable.zip'

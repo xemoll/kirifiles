@@ -6,6 +6,12 @@
 
 ![В папке «Киото» выделена фотография Фудзи. Справа видны снимок, размер и разрешение](docs/screenshots/preview-linux.png)
 
+## Работа с приложениями Linux
+
+Копирование и вырезание файлов используют системный буфер X11 и Wayland. Выделение можно перенести в другой файловый менеджер и обратно. В буфере сохраняются пробелы, Unicode и специальные символы в именах. Текст и изображения PNG тоже можно вставлять из других приложений.
+
+Меню **«Открыть с помощью»** показывает установленные приложения и открывает в выбранной программе сразу несколько файлов. Список загружается в фоне. Приложение по умолчанию можно изменить в свойствах файла.
+
 ## Выделить файлы по маске
 
 Нужно собрать фотографии из смешанной папки? Нажмите `Ctrl+M`, введите `*.jpg;*.png` и нажмите Enter. Выделятся файлы обоих типов, включая `.JPG`. Остальной список останется на виду.
@@ -42,12 +48,12 @@
 
 | Система | Со встроенным обновлением | Обновление вручную |
 | --- | --- | --- |
-| Linux | [AppImage](https://github.com/xemoll/kirifiles/releases/latest/download/kirifiles.AppImage) | [DEB](https://github.com/xemoll/kirifiles/releases/download/v0.1.2/kirifiles_0.1.2_amd64.deb) · [tar.gz](https://github.com/xemoll/kirifiles/releases/latest/download/KiriFiles-linux-x86_64.tar.gz) |
+| Linux | [AppImage](https://github.com/xemoll/kirifiles/releases/latest/download/kirifiles.AppImage) | [DEB](https://github.com/xemoll/kirifiles/releases/download/v0.1.1%2Bbuild.2/kirifiles_0.1.1%2Bbuild.2_amd64.deb) · [tar.gz](https://github.com/xemoll/kirifiles/releases/latest/download/KiriFiles-linux-x86_64.tar.gz) |
 | Windows | [Установщик](https://github.com/xemoll/kirifiles/releases/latest/download/kirifiles-win-Setup.exe) · [Portable ZIP](https://github.com/xemoll/kirifiles/releases/latest/download/kirifiles-win-Portable.zip) | — |
 
 Для AppImage выполните `chmod +x kirifiles.AppImage` и запустите файл. Для Portable ZIP распакуйте весь архив и откройте `Kiri Files.exe` в корне папки. Сборки Windows пока без подписи издателя, поэтому SmartScreen может показать предупреждение.
 
-Kiri Files загружает обновления в фоне и предлагает перезапустить приложение. Автоматическую загрузку можно отключить. [Как устроены обновления](docs/updates.md) · [Установка и удаление](docs/installation.md) · [Что изменилось в 0.1.2](https://github.com/xemoll/kirifiles/releases/tag/v0.1.2)
+Kiri Files загружает обновления в фоне и предлагает перезапустить приложение. Автоматическую загрузку можно отключить. [Как устроены обновления](docs/updates.md) · [Установка и удаление](docs/installation.md) · [Изменения в 0.1.1, сборка 2](https://github.com/xemoll/kirifiles/releases/tag/v0.1.1%2Bbuild.2)
 
 ## Настройки и диагностика
 

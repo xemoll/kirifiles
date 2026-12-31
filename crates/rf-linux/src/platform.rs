@@ -660,63 +660,8 @@ pub mod emoji {
     }
 }
 
-pub mod clipboard {
-    use std::path::PathBuf;
-    use crate::fileops::Transfer;
-
-    pub enum Content {
-        Png(Vec<u8>),
-        Rgba { w: u32, h: u32, rgba: Vec<u8> },
-        Text(String),
-    }
-
-    // The files copied or cut are kept in this process, so Copy, Cut and Paste work between kirifiles' own folders, tabs and
-    // windows. They are not on the desktop's clipboard yet: rf-gpui's Linux clipboard holds text and pictures only (no
-    // text/uri-list), so another program does not see them, nor do they see its files.
-    static FILES: std::sync::Mutex<Option<(Vec<PathBuf>, Transfer)>> = std::sync::Mutex::new(None);
-    static SEQUENCE: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(1);
-
-    fn files() -> std::sync::MutexGuard<'static, Option<(Vec<PathBuf>, Transfer)>> {
-        FILES.lock().unwrap_or_else(|p| p.into_inner())
-    }
-
-    pub fn clear(_owner: isize) -> anyhow::Result<()> {
-        *files() = None;
-        SEQUENCE.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-        Ok(())
-    }
-    pub fn sequence() -> u32 { SEQUENCE.load(std::sync::atomic::Ordering::Relaxed) }
-    pub fn set_files(_owner: isize, paths: &[PathBuf], kind: Transfer) -> anyhow::Result<()> {
-        *files() = (!paths.is_empty()).then(|| (paths.to_vec(), kind));
-        SEQUENCE.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-        Ok(())
-    }
-    /// Nothing to hand to the desktop's clipboard on exit: the copied files stay in this process.
-    pub fn flush_on_exit() {}
-    pub fn has_files() -> bool { files().is_some() }
-    pub fn can_paste() -> bool { has_files() }
-    pub fn get_files(_owner: isize) -> anyhow::Result<Option<(Vec<PathBuf>, Transfer)>> { Ok(files().clone()) }
-    pub fn get_content(_owner: isize) -> anyhow::Result<Option<Content>> { Ok(None) }
-    pub fn set_image(_owner: isize, _w: u32, _h: u32, _rgba: &[u8], _png: &[u8]) -> anyhow::Result<()> { Ok(()) }
-
-    #[cfg(test)]
-    mod tests {
-        use super::*;
-
-        #[test]
-        fn files_put_on_the_clipboard_come_back_with_how_they_go() {
-            let before = sequence();
-            set_files(0, &[PathBuf::from("/a"), PathBuf::from("/b c")], Transfer::Move).unwrap();
-            assert!(sequence() != before && has_files() && can_paste());
-            assert_eq!(get_files(0).unwrap(), Some((vec![PathBuf::from("/a"), PathBuf::from("/b c")], Transfer::Move)));
-            set_files(0, &[], Transfer::Copy).unwrap();
-            assert!(!has_files(), "nothing copied is an empty clipboard");
-            set_files(0, &[PathBuf::from("/a")], Transfer::Copy).unwrap();
-            clear(0).unwrap();
-            assert_eq!(get_files(0).unwrap(), None);
-        }
-    }
-}
+#[path = "clipboard.rs"]
+pub mod clipboard;
 
 pub mod complete {
     use std::path::PathBuf;
@@ -6908,13 +6853,57 @@ pub mod sta {
     pub fn run(f: impl FnOnce(isize) + Send + 'static) { std::thread::spawn(move || f(0)); }
     pub fn run_drag(f: impl FnOnce(isize) + Send + 'static) { std::thread::spawn(move || f(0)); }
     pub fn run_preview(f: impl FnOnce(isize) + Send + 'static) { std::thread::spawn(move || f(0)); }
-    pub fn run_clipboard(f: impl FnOnce(isize) + Send + 'static) { std::thread::spawn(move || f(0)); }
+    pub fn run_clipboard(f: impl FnOnce(isize) + Send + 'static) {
+        type Job = Box<dyn FnOnce(isize) + Send>;
+        static QUEUE: std::sync::OnceLock<std::sync::mpsc::Sender<Job>> = std::sync::OnceLock::new();
+        let queue = QUEUE.get_or_init(|| {
+            let (tx, rx) = std::sync::mpsc::channel::<Job>();
+            if let Err(error) = std::thread::Builder::new().name("kiri-clipboard".into()).spawn(move || {
+                for job in rx {
+                    if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| job(0))).is_err() {
+                        log::error!("clipboard operation panicked");
+                    }
+                }
+            }) {
+                log::error!("start clipboard worker: {error}");
+            }
+            tx
+        });
+        if queue.send(Box::new(f)).is_err() {
+            log::error!("clipboard worker is unavailable");
+        }
+    }
     pub fn run_menu(f: impl FnOnce(isize) + Send + 'static) { std::thread::spawn(move || f(0)); }
     pub fn call<R: Send + 'static>(limit: std::time::Duration, f: impl FnOnce() -> R + Send + 'static) -> Option<R> {
         let (tx, rx) = std::sync::mpsc::channel();
         std::thread::spawn(move || { let _ = tx.send(f()); });
         rx.recv_timeout(limit).ok()
     }
+    #[cfg(test)]
+    mod clipboard_queue_tests {
+        use super::run_clipboard;
+        use std::sync::{Arc, Mutex, mpsc};
+        use std::time::Duration;
+
+        #[test]
+        fn writes_and_cleanup_keep_submission_order() {
+            let order = Arc::new(Mutex::new(Vec::new()));
+            let first = order.clone();
+            run_clipboard(move |_| {
+                std::thread::sleep(Duration::from_millis(30));
+                first.lock().unwrap().push(1);
+            });
+            let second = order.clone();
+            let (tx, rx) = mpsc::channel();
+            run_clipboard(move |_| {
+                second.lock().unwrap().push(2);
+                tx.send(()).unwrap();
+            });
+            rx.recv_timeout(Duration::from_secs(2)).unwrap();
+            assert_eq!(*order.lock().unwrap(), vec![1, 2]);
+        }
+    }
+
 }
 
 pub mod thumbs {

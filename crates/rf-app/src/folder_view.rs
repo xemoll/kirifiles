@@ -17404,7 +17404,7 @@ impl Render for FolderView {
                 }
                 this.properties(cx)
             }))
-            .on_action(cx.listener(|this, _: &OpenWith, _, cx| this.open_with(cx)))
+            .on_action(cx.listener(|this, _: &OpenWith, window, cx| this.open_with(window, cx)))
             .on_action(cx.listener(|this, _: &CopyItems, window, cx| this.copy_to_clipboard(rf_win::fileops::Transfer::Copy, window, cx)))
             .on_action(cx.listener(|this, _: &CutItems, window, cx| this.copy_to_clipboard(rf_win::fileops::Transfer::Move, window, cx)))
             .on_action(cx.listener(|this, _: &PasteItems, window, cx| this.paste(window, cx)))

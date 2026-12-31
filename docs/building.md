@@ -32,9 +32,19 @@ CARGO_BUILD_JOBS=1 scripts/cargo-guard.sh build --release --locked -p rf-app --b
 
 ```bash
 CARGO_BUILD_JOBS=1 scripts/cargo-guard.sh test --locked -p rf-app -p rf-core -p rf-linux -p rf-settings -p rf-i18n -p rf-archive -p rf-convert -p rf-nearby -p rf-player -p rf-jxl -p rustdecoder -p rf-ui
+CARGO_BUILD_JOBS=1 scripts/cargo-guard.sh test --locked --manifest-path vendor/velopack/Cargo.toml --lib cache_tests -- --test-threads=1
+CARGO_BUILD_JOBS=1 scripts/cargo-guard.sh test --locked --manifest-path vendor/arboard/Cargo.toml --no-default-features --features wayland-data-control --lib bounded_reads
 ```
 
 В workspace также находятся Windows-only компоненты. Для Linux используется приведённый список пакетов.
+
+Проверка буфера запускает отдельные процессы и меняет его содержимое. Для X11 используйте изолированный Xvfb. В Ubuntu нужны пакеты `xvfb` и `xauth`.
+
+```bash
+KIRI_FILES_TEST_CLIPBOARD=1 xvfb-run -a scripts/cargo-guard.sh test --locked -p rf-linux --test clipboard -- --exact desktop_clipboard_round_trip --ignored --nocapture --test-threads=1
+```
+
+Тот же тест можно выполнить в отдельном headless-композиторе Wayland с поддержкой data-control. Передайте его `XDG_RUNTIME_DIR` и `WAYLAND_DISPLAY`, удалите `DISPLAY` из окружения. Основной рабочий стол для этого теста не используйте.
 
 ## Windows
 
@@ -47,6 +57,7 @@ CARGO_BUILD_JOBS=1 scripts/cargo-guard.sh test --locked -p rf-app -p rf-core -p 
 
 ```powershell
 .\scripts\cargo-guard.cmd test --workspace --locked
+.\scripts\cargo-guard.cmd test --locked --manifest-path vendor/velopack/Cargo.toml --lib package_cache_tests -- --test-threads=1
 ```
 
 `kirilook.exe` запускает быстрый просмотр. `kirifiles_dialog.dll`, `kirifiles-shellguard.exe` и `kirifiles-elevated.exe` обслуживают соответствующие интеграции Windows.

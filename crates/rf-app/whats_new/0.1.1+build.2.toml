@@ -1,0 +1,90 @@
+version = "0.1.1+build.2"
+
+[title]
+en = "Files, clipboard and everyday work"
+tr = "Dosyalar, pano ve günlük işler"
+ru-RU = "Файлы и повседневная работа"
+
+[subtitle]
+en = "Maintenance build 2 adds desktop clipboard integration on Linux and improves file selection and updates on both systems."
+tr = "İkinci bakım derlemesi Linux masaüstü panosunu destekler, iki sistemde de dosya seçimini ve güncellemeleri iyileştirir."
+ru-RU = "Вторая сборка 0.1.1 добавляет системный буфер в Linux и улучшает выделение файлов и обновления на обеих системах."
+
+[[card]]
+icon = "pointer"
+[card.title]
+en = "Copy between Linux applications"
+tr = "Linux uygulamaları arasında kopyalama"
+ru-RU = "Общий буфер обмена в Linux"
+[card.text]
+en = "Copy and cut files between Kiri Files and other desktop applications on X11 and Wayland. Text and PNG images can also be pasted into a folder."
+tr = "X11 ve Wayland üzerinde Kiri Files ile diğer masaüstü uygulamaları arasında dosya kopyalayıp kesin. Metin ve PNG görüntülerini de bir klasöre yapıştırabilirsiniz."
+ru-RU = "Копируйте и вырезайте файлы между Kiri Files и другими приложениями в X11 и Wayland. Текст и изображения PNG тоже можно вставить в папку."
+
+[[card]]
+icon = "keyboard"
+action = "shortcuts"
+[card.title]
+en = "Select files with Ctrl+M"
+tr = "Ctrl+M ile dosya seçimi"
+ru-RU = "Выделение файлов через Ctrl+M"
+[card.text]
+en = "Enter *.jpg;*.png to select both formats. Replace, extend or reduce your selection. Folders and files hidden by filters stay outside it. Cancel and no matches leave your selection intact."
+tr = "İki biçimi seçmek için *.jpg;*.png yazın. Seçimi değiştirin, genişletin veya daraltın. Klasörler ve filtrelerin gizlediği dosyalar seçilmez. İptal ederseniz veya eşleşme yoksa seçiminiz korunur."
+ru-RU = "Введите *.jpg;*.png, чтобы выделить оба формата. Можно заменить, дополнить или сократить выборку. Папки и скрытые фильтром файлы не выделяются. Отмена и отсутствие совпадений сохраняют прежний выбор."
+
+[[card]]
+icon = "pointer"
+[card.title]
+en = "Open with a Linux application"
+tr = "Linux uygulamasıyla açma"
+ru-RU = "Открыть с помощью в Linux"
+[card.text]
+en = "Choose an application for the selected files. Recommended applications appear first. This leaves your default file association unchanged."
+tr = "Seçili dosyalar için bir uygulama seçin. Önerilen uygulamalar önce gösterilir. Varsayılan dosya ilişkilendirmeniz korunur."
+ru-RU = "Выберите приложение для выделенных файлов. Рекомендуемые программы показаны первыми. Ассоциация файлов по умолчанию сохранится."
+
+[[card]]
+icon = "refresh"
+[card.title]
+en = "Updates verify the cached package"
+tr = "Güncellemelerde önbellekteki paket doğrulanır"
+ru-RU = "Проверка скачанного обновления"
+[card.text]
+en = "Cached packages are checked by size and checksum before reuse. A stale or damaged package is downloaded again. Each maintenance build has a unique update package."
+tr = "Önbellekteki paketler yeniden kullanılmadan önce boyut ve sağlama toplamıyla denetlenir. Eski veya bozuk paket yeniden indirilir. Her bakım derlemesinin güncelleme paketi ayrıdır."
+ru-RU = "Перед использованием кэшированного пакета проверяются размер и контрольная сумма. Старый или повреждённый пакет скачивается заново. У каждой сборки отдельный пакет обновления."
+
+[[card]]
+icon = "keyboard"
+action = "shortcuts"
+[card.title]
+en = "Shortcuts reflect your settings"
+tr = "Kısayollar ayarlarınıza uyar"
+ru-RU = "Подсказки учитывают ваши сочетания"
+[card.text]
+en = "The command palette shows reassigned shortcuts and hides disabled ones. Selection by mask is available from the menu and toolbar as well."
+tr = "Komut paleti yeniden atanan kısayolları gösterir, devre dışı olanları gizler. Maskeyle seçim menüden ve araç çubuğundan da kullanılabilir."
+ru-RU = "Палитра команд показывает переназначенные сочетания и скрывает отключённые. Выделение по маске доступно также из меню и панели инструментов."
+
+[[card]]
+icon = "pointer"
+[card.title]
+en = "Keep platform preferences"
+tr = "Platform tercihlerini koruma"
+ru-RU = "Настройки для каждой системы"
+[card.text]
+en = "Linux right-click opens the Kiri Files menu even with the classic Windows menu selected. Search shows supported settings, and resetting a Linux settings page preserves Windows-specific preferences."
+tr = "Klasik Windows menüsü seçili olsa da Linux’ta sağ tıklama Kiri Files menüsünü açar. Arama desteklenen ayarları gösterir. Linux’ta bir sayfayı sıfırlamak Windows’a özgü tercihleri korur."
+ru-RU = "В Linux правый клик открывает меню Kiri Files и при выбранном классическом меню Windows. Поиск показывает доступные параметры. Сброс страницы в Linux сохраняет настройки, действующие только в Windows."
+
+[[card]]
+icon = "hard-drive"
+[card.title]
+en = "Linux filenames stay distinct"
+tr = "Linux dosya adları birbirinden ayrılır"
+ru-RU = "Особые символы в именах Linux"
+[card.text]
+en = "Folder comparison treats a backslash as part of a Linux filename. Masks also match names that contain a literal asterisk, such as *draft.txt."
+tr = "Klasör karşılaştırması ters eğik çizgiyi Linux dosya adının parçası olarak ele alır. Maskeler *taslak.txt gibi yıldız işareti içeren adları da bulur."
+ru-RU = "Сравнение папок учитывает обратную косую черту как часть имени Linux-файла. Маски находят и имена со звёздочкой, например *черновик.txt."

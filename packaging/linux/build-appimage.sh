@@ -45,4 +45,5 @@ chmod 755 "$APPDIR/AppRun"
     --packAuthors 'Kiri Files contributors, RustyFiles contributors' --packDir "$APPDIR" \
     --mainExe kirifiles --runtime "$RUNTIME" --channel linux --outputDir "$OUT_DIR" \
     --delta None --skip-updates --yes
+python3 packaging/prepare_release.py "$OUT_DIR" linux "$VER"
 python3 packaging/verify_release.py "$OUT_DIR" linux "$VER"

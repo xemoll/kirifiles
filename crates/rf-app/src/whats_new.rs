@@ -38,8 +38,7 @@ use crate::theme::{self, Palette};
 
 /// The bundled pages, one file per release. A new release's file is listed here (a test fails for a file in the folder that is not).
 const FILES: &[&str] = &[
-    include_str!("../whats_new/0.1.2.toml"),
-    include_str!("../whats_new/0.1.1.toml"),
+    include_str!("../whats_new/0.1.1+build.2.toml"),
     include_str!("../whats_new/0.1.0.toml"),
 ];
 
@@ -141,9 +140,17 @@ pub fn core_of(version: &str) -> Option<Core> {
     Some((major, minor, patch, stage, n))
 }
 
-/// The version as it is recorded: without a leading `v` or a build part.
 fn recorded_form(version: &str) -> String {
-    version.trim().trim_start_matches('v').split('+').next().unwrap_or_default().to_string()
+    let version = version.trim().trim_start_matches('v');
+    if build_number(version) > 0 {
+        version.to_string()
+    } else {
+        version.split('+').next().unwrap_or_default().to_string()
+    }
+}
+
+fn build_number(version: &str) -> u32 {
+    version.trim().split_once("+build.").and_then(|(_, number)| number.parse().ok()).unwrap_or(0)
 }
 
 /// What to do at the first main window of a start.
@@ -175,6 +182,7 @@ pub fn decide(seen: &str, current: &str, enabled: bool, existing_install: bool, 
     // 1.3.4 is that old form, so it counts as before the betas' pages.
     let since = core_of(seen).map(|was| if was.3 == 1 && now.3 == 0 && (was.0, was.1, was.2) == (now.0, now.1, now.2) { (was.0, was.1, was.2, 0, 0) } else { was });
     let updated = match since {
+        Some(was) if was == now && build_number(current) > build_number(seen) => true,
         // same or older than the record (a downgrade): nothing to tell, and the record stays so the next update still counts
         Some(was) if was >= now => return nothing,
         Some(_) => true,
@@ -422,7 +430,7 @@ fn hero(p: &Palette, release: &Release, lang: &str) -> AnyElement {
                 .gap_2()
                 .items_center()
                 .child(Icon::new(L::Sparkles).size(icon::MD).text_color(p.accent))
-                .child(div().text_sm().font_weight(FontWeight::MEDIUM).text_color(p.accent).child(format!("Kiri Files {}", release.version))),
+                .child(div().text_sm().font_weight(FontWeight::MEDIUM).text_color(p.accent).child(format!("Kiri Files {}", release.version.split('+').next().unwrap_or(&release.version)))),
         )
         .child(div().text_3xl().font_weight(FontWeight::BOLD).whitespace_normal().child(release.title.shown(lang).to_string()))
         .child(div().text_base().text_color(p.text_secondary).whitespace_normal().child(release.subtitle.shown(lang).to_string()))
@@ -549,6 +557,21 @@ mod tests {
         assert_eq!(core_of("1.3.3.4"), None);
         assert_eq!(core_of(""), None);
         assert!(core_of("1.10.0") > core_of("1.9.9"), "numbers, not text");
+    }
+
+    #[test]
+    fn maintenance_build_shows_its_page_once_and_preserves_downgrade_history() {
+        let all = vec![page("0.1.1+build.2")];
+        let decision = decide("0.1.1", "0.1.1+build.2", true, true, &all);
+        assert!(decision.show);
+        assert_eq!(decision.record.as_deref(), Some("0.1.1+build.2"));
+        assert!(!decide("0.1.1+build.2", "0.1.1+build.2", true, true, &all).show);
+        assert_eq!(decide("0.1.1+build.3", "0.1.1+build.2", true, true, &all).record, None);
+        assert_eq!(decide("0.1.1+build.2", "0.1.1", true, true, &all).record, None);
+        let disabled = decide("0.1.1", "0.1.1+build.2", false, true, &all);
+        assert!(!disabled.show);
+        assert_eq!(disabled.record.as_deref(), Some("0.1.1+build.2"));
+        assert!(!decide("", "0.1.1+build.2", true, false, &all).show);
     }
 
     #[test]

@@ -323,5 +323,19 @@
     "url": "https://raw.githubusercontent.com/velopack/velopack/1.2.161/LICENSE",
     "revision": "92d6a1c91716729d449034df5c50307dcce39493",
     "sha256": "91845db83551c877ebbb1118e0fb92e4e527290d23b995c55dcd438b3293943f"
+  },
+  {
+    "package": "alloc-stdlib-0.2.4",
+    "file": "LICENSE",
+    "url": "https://raw.githubusercontent.com/dropbox/rust-alloc-no-stdlib/ae42d22078b98549e987d2f03d12df7b984fde47/LICENSE",
+    "revision": "ae42d22078b98549e987d2f03d12df7b984fde47",
+    "sha256": "c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae"
+  },
+  {
+    "package": "jxl-image-rs-integration-0.8.0",
+    "file": "LICENSE",
+    "url": "https://raw.githubusercontent.com/libjxl/jxl-rs/72ac5b7ce9d9bc1a55b615b4db3fcb8e91ef8ee8/LICENSE",
+    "revision": "72ac5b7ce9d9bc1a55b615b4db3fcb8e91ef8ee8",
+    "sha256": "8405932022a556380c2d8c272eff154a923feb197233f348ce5f7334fb0a5ede"
   }
 ]

@@ -3433,27 +3433,33 @@ fn open_with_pending(me: &Me, own: Vec<OwnProgram>, ext: Option<String>, apps: V
         let rows_of_others: Vec<Item> = others.iter().map(|app| open_with_row(app, ext.clone(), items.clone(), cx)).collect();
         rows.push(Item::sub(t!("Başka bir uygulama seç"), icon(L::LayoutGrid), rows_of_others));
     } else {
-        rows.push(Item::action(t!("Başka bir uygulama seç"), icon(L::LayoutGrid), act(me, |v, _, cx| v.open_with(cx))));
+        rows.push(Item::action(t!("Başka bir uygulama seç"), icon(L::LayoutGrid), act(me, |v, window, cx| v.open_with(window, cx))));
     }
     Pending::Ready(Rc::new(rows))
 }
 
 /// One program's row of "Open with": it opens `items` with that program.
-fn open_with_row(app: &rf_win::openwith::App, ext: String, items: Vec<PathBuf>, cx: &mut App) -> Item {
+pub(crate) fn open_with_row(app: &rf_win::openwith::App, ext: String, items: Vec<PathBuf>, cx: &mut App) -> Item {
     // (opened by the handler's identity, never by its name: two programs can share one, issue 3725)
     let id = app.id.clone();
     let picture = app.icon.as_ref().map(|i| fluent_menu::shell_menu_icon(i, cx)).unwrap_or_else(|| icon(L::AppWindow));
-    Item::action(app.name.clone(), picture, move |_, cx| {
+    Item::action(app.name.clone(), picture, move |window, cx| {
         let (ext, id, items) = (ext.clone(), id.clone(), items.clone());
+        let (tx, rx) = oneshot::channel();
         // an item inside an archive is extracted first (issue 2995)
         crate::archive_view::with_real_items(cx, items, move |real| {
             rf_win::sta::run(move |_| {
-                if let Err(e) = rf_win::openwith::invoke(&ext, &id, &real) {
-                    log::warn!("open with {id:?}: {e:#}");
-                }
+                let result = rf_win::openwith::invoke(&ext, &id, &real);
+                if let Err(e) = &result { log::warn!("open with {id:?}: {e:#}"); }
+                let _ = tx.send(result);
             });
             Ok(())
         });
+        window.spawn(cx, async move |cx| {
+            if let Ok(Err(error)) = rx.await {
+                let _ = cx.update(|window, cx| crate::prompt::notice(t!("Birlikte aç…"), crate::shellless::op_failure_text(&error), window, cx));
+            }
+        }).detach();
     })
 }
 

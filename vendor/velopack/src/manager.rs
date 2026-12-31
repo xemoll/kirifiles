@@ -419,8 +419,16 @@ impl UpdateManager {
         let partial_file = final_target_file.with_extension("partial");
 
         if final_target_file.exists() {
-            info!("Package already exists on disk, skipping download: '{:?}'", final_target_file);
-            return Ok(());
+            match self.verify_package_checksum(&final_target_file, &update.TargetFullRelease) {
+                Ok(()) => {
+                    info!("Verified package already exists on disk: '{:?}'", final_target_file);
+                    return Ok(());
+                }
+                Err(error) => {
+                    warn!("Replacing invalid cached package '{:?}': {}", final_target_file, error);
+                    fs::remove_file(&final_target_file)?;
+                }
+            }
         }
 
         let old_nupkg_pattern = format!("{}/*.nupkg", packages_dir.to_string_lossy());
@@ -483,6 +491,9 @@ impl UpdateManager {
         }
 
         for path in to_delete {
+            if path == final_target_file {
+                continue;
+            }
             info!("Deleting up old package: '{:?}'", path);
             let _ = fs::remove_file(&path);
         }
@@ -818,4 +829,94 @@ fn an_update_from_a_local_feed() {
     let waiting = um.get_update_pending_restart().expect("the downloaded update waits for the restart");
     assert_eq!(waiting.Version, info.TargetFullRelease.Version);
     println!("waiting for the restart: {}", waiting.Version);
+}
+
+#[cfg(test)]
+mod package_cache_tests {
+    use super::*;
+
+    fn fixture() -> (tempfile::TempDir, UpdateManager, UpdateInfo) {
+        let temp = tempfile::tempdir().unwrap();
+        let root = temp.path();
+        let current = root.join("current");
+        let feed = root.join("feed");
+        fs::create_dir_all(&current).unwrap();
+        fs::create_dir_all(&feed).unwrap();
+        let manifest = current.join("sq.version");
+        fs::write(root.join("Update"), b"test updater").unwrap();
+        fs::write(&manifest, "<package><metadata><id>kirifiles</id><version>0.1.1</version><channel>test</channel><mainExe>kirifiles</mainExe></metadata></package>").unwrap();
+        let name = "kirifiles-0.1.1+build.2-test-full.nupkg";
+        let source = feed.join(name);
+        fs::write(&source, b"the verified release package").unwrap();
+        let (sha1, sha256) = misc::calculate_sha1_sha256(&source).unwrap();
+        let asset = VelopackAsset {
+            PackageId: "kirifiles".into(),
+            Version: "0.1.1+build.2".into(),
+            Type: "Full".into(),
+            FileName: name.into(),
+            SHA1: sha1,
+            SHA256: sha256,
+            Size: source.metadata().unwrap().len(),
+            ..Default::default()
+        };
+        let config = VelopackLocatorConfig {
+            RootAppDir: root.into(),
+            UpdateExePath: root.join("Update"),
+            PackagesDir: root.join("packages"),
+            ManifestPath: manifest,
+            CurrentBinaryDir: current,
+            IsPortable: true,
+        };
+        let manager =
+            UpdateManager::new(crate::sources::FileSource::new(feed), None, Some(config)).unwrap();
+        (temp, manager, UpdateInfo::new_full(asset, false))
+    }
+
+    #[test]
+    fn verified_cache_is_reused_without_download() {
+        let (temp, manager, update) = fixture();
+        let name = &update.TargetFullRelease.FileName;
+        let packages = temp.path().join("packages");
+        fs::create_dir_all(&packages).unwrap();
+        fs::rename(temp.path().join("feed").join(name), packages.join(name)).unwrap();
+        manager.download_updates(&update, None).unwrap();
+        manager
+            .verify_package_checksum(&packages.join(name), &update.TargetFullRelease)
+            .unwrap();
+    }
+
+    #[test]
+    fn stale_and_corrupt_cache_are_replaced() {
+        for same_size in [false, true] {
+            let (temp, manager, update) = fixture();
+            let name = &update.TargetFullRelease.FileName;
+            let packages = temp.path().join("packages");
+            fs::create_dir_all(&packages).unwrap();
+            let length = if same_size {
+                update.TargetFullRelease.Size as usize
+            } else {
+                3
+            };
+            fs::write(packages.join(name), vec![b'x'; length]).unwrap();
+            manager.download_updates(&update, None).unwrap();
+            assert_eq!(
+                fs::read(packages.join(name)).unwrap(),
+                fs::read(temp.path().join("feed").join(name)).unwrap()
+            );
+            assert!(!packages.join(name).with_extension("partial").exists());
+        }
+    }
+
+    #[test]
+    fn corrupt_cache_and_source_cannot_be_applied() {
+        let (temp, manager, update) = fixture();
+        let name = &update.TargetFullRelease.FileName;
+        let packages = temp.path().join("packages");
+        fs::create_dir_all(&packages).unwrap();
+        fs::write(packages.join(name), b"bad cache").unwrap();
+        fs::write(temp.path().join("feed").join(name), b"bad source").unwrap();
+        assert!(manager.download_updates(&update, None).is_err());
+        assert!(!packages.join(name).exists());
+        assert!(manager.get_update_pending_restart().is_none());
+    }
 }

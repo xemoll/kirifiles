@@ -2688,9 +2688,34 @@ impl FolderView {
         .detach();
     }
 
-    /// Windows' own chooser for the selected file. An item inside an archive is extracted
-    /// first so the chooser is given a real file (issue 2995).
-    pub fn open_with(&self, cx: &mut App) {
+    #[cfg(target_os = "linux")]
+    pub fn open_with(&self, window: &mut Window, cx: &mut Context<Self>) {
+        use crate::fluent_menu::{self, Item, Menu};
+        let paths = self.selection_paths();
+        if paths.is_empty() { return }
+        let ext = rf_win::openwith::ext_for_items(&paths).unwrap_or_default();
+        let task = cx.background_spawn({
+            let ext = ext.clone();
+            async move { (rf_win::openwith::handlers(&ext), rf_win::openwith::other_apps(&ext)) }
+        });
+        let at = window.mouse_position();
+        cx.spawn_in(window, async move |this, cx| {
+            let (apps, others) = task.await;
+            let _ = this.update_in(cx, |view, window, cx| {
+                if view.selection_paths() != paths { return }
+                let mut items: Vec<Item> = apps.iter().map(|app| crate::ctx_menu::open_with_row(app, ext.clone(), paths.clone(), cx)).collect();
+                if !items.is_empty() && !others.is_empty() { items.push(Item::Separator); }
+                items.extend(others.iter().map(|app| crate::ctx_menu::open_with_row(app, ext.clone(), paths.clone(), cx)));
+                if items.is_empty() {
+                    crate::prompt::notice(t!("Birlikte aç…"), t!("Öğe bulunamadı").into(), window, cx);
+                } else {
+                    fluent_menu::show(Menu { quick: Vec::new(), items }, at, window, cx);
+                }
+            });
+        }).detach();
+    }
+    #[cfg(not(target_os = "linux"))]
+    pub fn open_with(&self, _window: &mut Window, cx: &mut Context<Self>) {
         if let Some(p) = self.selection_paths().into_iter().next() {
             crate::archive_view::with_real_items(cx, vec![p], move |real| {
                 if let Some(p) = real.into_iter().next() {
